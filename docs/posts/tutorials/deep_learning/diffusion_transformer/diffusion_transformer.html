@@ -132,10 +132,12 @@ div.csl-indent {
 <link rel="stylesheet" href="../../../../assets/about.css">
 <meta property="og:title" content="Diffusion Transformer (DiT) – The Overfitting Club">
 <meta property="og:description" content="Building a Diffusion Transformer from Scratch for Image Generation">
+<meta property="og:image" content="https://overfitting.club/posts/tutorials/deep_learning/diffusion_transformer/assets/thumb.svg">
 <meta property="og:site_name" content="The Overfitting Club">
 <meta name="twitter:title" content="Diffusion Transformer (DiT) – The Overfitting Club">
 <meta name="twitter:description" content="Building a Diffusion Transformer from Scratch for Image Generation">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://overfitting.club/posts/tutorials/deep_learning/diffusion_transformer/assets/thumb.svg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="floating nav-fixed quarto-light">
@@ -387,6 +389,7 @@ div.csl-indent {
 <li><a href="../../../../posts/tutorials/deep_learning/the_diffusion_paradigm/the_diffusion_paradigm.html"><strong>The Diffusion Paradigm</strong></a> — forward noising, noise schedules, DDPM reverse sampling</li>
 </ol>
 <p>In this post we close the loop: we take the DDPM training loop from Part 4 and swap the U-Net denoiser for a full Diffusion Transformer <span class="citation" data-cites="peebles2023scalable">(<a href="#ref-peebles2023scalable" role="doc-biblioref">Peebles and Xiao 2023</a>)</span>. The result is a class-conditional generative model on FashionMNIST that produces noticeably sharper samples and scales more cleanly.</p>
+<p><img src="assets/thumb.svg" class="img-fluid"></p>
 <section id="sec-motivation" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="sec-motivation"><span class="header-section-number">1</span> Why DiT?</h2>
 <section id="the-limits-of-u-net-for-diffusion" class="level3" data-number="1.1">
@@ -999,7 +1002,7 @@ Peebles, William, and Saining Xiao. 2023. <span>“Scalable Diffusion Models wit
 <span id="cb8-4"><a href="#cb8-4"></a><span class="an">author:</span><span class="co"> "Miguel Chitiva Diaz"</span></span>
 <span id="cb8-5"><a href="#cb8-5"></a><span class="an">date:</span><span class="co"> "2026-02-24"</span></span>
 <span id="cb8-6"><a href="#cb8-6"></a><span class="an">categories:</span><span class="co"> [diffusion, transformer, deep-learning, generative-models]</span></span>
-<span id="cb8-7"><a href="#cb8-7"></a><span class="co"># image: assets/thumb.svg  # TODO: author thumbnail for the DiT post</span></span>
+<span id="cb8-7"><a href="#cb8-7"></a><span class="an">image:</span><span class="co"> assets/thumb.svg</span></span>
 <span id="cb8-8"><a href="#cb8-8"></a><span class="an">format:</span></span>
 <span id="cb8-9"><a href="#cb8-9"></a><span class="co">  html:</span></span>
 <span id="cb8-10"><a href="#cb8-10"></a><span class="co">    toc: true</span></span>
@@ -1035,164 +1038,166 @@ Peebles, William, and Saining Xiao. 2023. <span>“Scalable Diffusion Models wit
 <span id="cb8-40"><a href="#cb8-40"></a>The result is a class-conditional generative model on FashionMNIST that</span>
 <span id="cb8-41"><a href="#cb8-41"></a>produces noticeably sharper samples and scales more cleanly.</span>
 <span id="cb8-42"><a href="#cb8-42"></a></span>
-<span id="cb8-43"><a href="#cb8-43"></a><span class="fu">## Why DiT? {#sec-motivation}</span></span>
+<span id="cb8-43"><a href="#cb8-43"></a><span class="al">![](assets/thumb.svg)</span></span>
 <span id="cb8-44"><a href="#cb8-44"></a></span>
-<span id="cb8-45"><a href="#cb8-45"></a><span class="fu">### The Limits of U-Net for Diffusion</span></span>
+<span id="cb8-45"><a href="#cb8-45"></a><span class="fu">## Why DiT? {#sec-motivation}</span></span>
 <span id="cb8-46"><a href="#cb8-46"></a></span>
-<span id="cb8-47"><a href="#cb8-47"></a>TODO</span>
+<span id="cb8-47"><a href="#cb8-47"></a><span class="fu">### The Limits of U-Net for Diffusion</span></span>
 <span id="cb8-48"><a href="#cb8-48"></a></span>
-<span id="cb8-49"><a href="#cb8-49"></a><span class="fu">### Transformers Scale Better</span></span>
+<span id="cb8-49"><a href="#cb8-49"></a>TODO</span>
 <span id="cb8-50"><a href="#cb8-50"></a></span>
-<span id="cb8-51"><a href="#cb8-51"></a>TODO</span>
+<span id="cb8-51"><a href="#cb8-51"></a><span class="fu">### Transformers Scale Better</span></span>
 <span id="cb8-52"><a href="#cb8-52"></a></span>
-<span id="cb8-53"><a href="#cb8-53"></a><span class="fu">### DiT in Context</span></span>
+<span id="cb8-53"><a href="#cb8-53"></a>TODO</span>
 <span id="cb8-54"><a href="#cb8-54"></a></span>
-<span id="cb8-55"><a href="#cb8-55"></a>TODO</span>
+<span id="cb8-55"><a href="#cb8-55"></a><span class="fu">### DiT in Context</span></span>
 <span id="cb8-56"><a href="#cb8-56"></a></span>
-<span id="cb8-57"><a href="#cb8-57"></a><span class="fu">## From Images to Tokens: Patch Embedding {#sec-patch-embed}</span></span>
+<span id="cb8-57"><a href="#cb8-57"></a>TODO</span>
 <span id="cb8-58"><a href="#cb8-58"></a></span>
-<span id="cb8-59"><a href="#cb8-59"></a><span class="fu">### Patchifying an Image</span></span>
+<span id="cb8-59"><a href="#cb8-59"></a><span class="fu">## From Images to Tokens: Patch Embedding {#sec-patch-embed}</span></span>
 <span id="cb8-60"><a href="#cb8-60"></a></span>
-<span id="cb8-61"><a href="#cb8-61"></a>TODO</span>
+<span id="cb8-61"><a href="#cb8-61"></a><span class="fu">### Patchifying an Image</span></span>
 <span id="cb8-62"><a href="#cb8-62"></a></span>
-<span id="cb8-63"><a href="#cb8-63"></a><span class="fu">### Positional Encoding for Images</span></span>
+<span id="cb8-63"><a href="#cb8-63"></a>TODO</span>
 <span id="cb8-64"><a href="#cb8-64"></a></span>
-<span id="cb8-65"><a href="#cb8-65"></a>TODO</span>
+<span id="cb8-65"><a href="#cb8-65"></a><span class="fu">### Positional Encoding for Images</span></span>
 <span id="cb8-66"><a href="#cb8-66"></a></span>
-<span id="cb8-69"><a href="#cb8-69"></a><span class="in">```{python}</span></span>
-<span id="cb8-70"><a href="#cb8-70"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb8-71"><a href="#cb8-71"></a><span class="co">#| label: patch-embed</span></span>
-<span id="cb8-72"><a href="#cb8-72"></a></span>
-<span id="cb8-73"><a href="#cb8-73"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: PatchEmbed module</span></span>
-<span id="cb8-74"><a href="#cb8-74"></a><span class="in">```</span></span>
-<span id="cb8-75"><a href="#cb8-75"></a></span>
-<span id="cb8-76"><a href="#cb8-76"></a><span class="fu">## Conditioning: Timestep &amp; Class Label {#sec-conditioning}</span></span>
+<span id="cb8-67"><a href="#cb8-67"></a>TODO</span>
+<span id="cb8-68"><a href="#cb8-68"></a></span>
+<span id="cb8-71"><a href="#cb8-71"></a><span class="in">```{python}</span></span>
+<span id="cb8-72"><a href="#cb8-72"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb8-73"><a href="#cb8-73"></a><span class="co">#| label: patch-embed</span></span>
+<span id="cb8-74"><a href="#cb8-74"></a></span>
+<span id="cb8-75"><a href="#cb8-75"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: PatchEmbed module</span></span>
+<span id="cb8-76"><a href="#cb8-76"></a><span class="in">```</span></span>
 <span id="cb8-77"><a href="#cb8-77"></a></span>
-<span id="cb8-78"><a href="#cb8-78"></a><span class="fu">### Recap — adaLN from Part 3</span></span>
+<span id="cb8-78"><a href="#cb8-78"></a><span class="fu">## Conditioning: Timestep &amp; Class Label {#sec-conditioning}</span></span>
 <span id="cb8-79"><a href="#cb8-79"></a></span>
-<span id="cb8-80"><a href="#cb8-80"></a>TODO</span>
+<span id="cb8-80"><a href="#cb8-80"></a><span class="fu">### Recap — adaLN from Part 3</span></span>
 <span id="cb8-81"><a href="#cb8-81"></a></span>
-<span id="cb8-82"><a href="#cb8-82"></a><span class="fu">### Timestep Embedding</span></span>
+<span id="cb8-82"><a href="#cb8-82"></a>TODO</span>
 <span id="cb8-83"><a href="#cb8-83"></a></span>
-<span id="cb8-84"><a href="#cb8-84"></a>TODO</span>
+<span id="cb8-84"><a href="#cb8-84"></a><span class="fu">### Timestep Embedding</span></span>
 <span id="cb8-85"><a href="#cb8-85"></a></span>
-<span id="cb8-86"><a href="#cb8-86"></a><span class="fu">### Label Embedding</span></span>
+<span id="cb8-86"><a href="#cb8-86"></a>TODO</span>
 <span id="cb8-87"><a href="#cb8-87"></a></span>
-<span id="cb8-88"><a href="#cb8-88"></a>TODO</span>
+<span id="cb8-88"><a href="#cb8-88"></a><span class="fu">### Label Embedding</span></span>
 <span id="cb8-89"><a href="#cb8-89"></a></span>
-<span id="cb8-90"><a href="#cb8-90"></a><span class="fu">### Fusing Both Signals</span></span>
+<span id="cb8-90"><a href="#cb8-90"></a>TODO</span>
 <span id="cb8-91"><a href="#cb8-91"></a></span>
-<span id="cb8-92"><a href="#cb8-92"></a>TODO</span>
+<span id="cb8-92"><a href="#cb8-92"></a><span class="fu">### Fusing Both Signals</span></span>
 <span id="cb8-93"><a href="#cb8-93"></a></span>
-<span id="cb8-96"><a href="#cb8-96"></a><span class="in">```{python}</span></span>
-<span id="cb8-97"><a href="#cb8-97"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb8-98"><a href="#cb8-98"></a><span class="co">#| label: conditioning-modules</span></span>
-<span id="cb8-99"><a href="#cb8-99"></a></span>
-<span id="cb8-100"><a href="#cb8-100"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: TimestepEmbedder, LabelEmbedder, fusion</span></span>
-<span id="cb8-101"><a href="#cb8-101"></a><span class="in">```</span></span>
-<span id="cb8-102"><a href="#cb8-102"></a></span>
-<span id="cb8-103"><a href="#cb8-103"></a><span class="fu">## The DiT Block {#sec-dit-block}</span></span>
+<span id="cb8-94"><a href="#cb8-94"></a>TODO</span>
+<span id="cb8-95"><a href="#cb8-95"></a></span>
+<span id="cb8-98"><a href="#cb8-98"></a><span class="in">```{python}</span></span>
+<span id="cb8-99"><a href="#cb8-99"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb8-100"><a href="#cb8-100"></a><span class="co">#| label: conditioning-modules</span></span>
+<span id="cb8-101"><a href="#cb8-101"></a></span>
+<span id="cb8-102"><a href="#cb8-102"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: TimestepEmbedder, LabelEmbedder, fusion</span></span>
+<span id="cb8-103"><a href="#cb8-103"></a><span class="in">```</span></span>
 <span id="cb8-104"><a href="#cb8-104"></a></span>
-<span id="cb8-105"><a href="#cb8-105"></a><span class="fu">### adaLN-Zero Explained</span></span>
+<span id="cb8-105"><a href="#cb8-105"></a><span class="fu">## The DiT Block {#sec-dit-block}</span></span>
 <span id="cb8-106"><a href="#cb8-106"></a></span>
-<span id="cb8-107"><a href="#cb8-107"></a>TODO</span>
+<span id="cb8-107"><a href="#cb8-107"></a><span class="fu">### adaLN-Zero Explained</span></span>
 <span id="cb8-108"><a href="#cb8-108"></a></span>
-<span id="cb8-109"><a href="#cb8-109"></a><span class="fu">### Block Architecture</span></span>
+<span id="cb8-109"><a href="#cb8-109"></a>TODO</span>
 <span id="cb8-110"><a href="#cb8-110"></a></span>
-<span id="cb8-111"><a href="#cb8-111"></a>TODO</span>
+<span id="cb8-111"><a href="#cb8-111"></a><span class="fu">### Block Architecture</span></span>
 <span id="cb8-112"><a href="#cb8-112"></a></span>
-<span id="cb8-113"><a href="#cb8-113"></a><span class="fu">### Stacking Blocks</span></span>
+<span id="cb8-113"><a href="#cb8-113"></a>TODO</span>
 <span id="cb8-114"><a href="#cb8-114"></a></span>
-<span id="cb8-115"><a href="#cb8-115"></a>TODO</span>
+<span id="cb8-115"><a href="#cb8-115"></a><span class="fu">### Stacking Blocks</span></span>
 <span id="cb8-116"><a href="#cb8-116"></a></span>
-<span id="cb8-119"><a href="#cb8-119"></a><span class="in">```{python}</span></span>
-<span id="cb8-120"><a href="#cb8-120"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb8-121"><a href="#cb8-121"></a><span class="co">#| label: dit-block</span></span>
-<span id="cb8-122"><a href="#cb8-122"></a></span>
-<span id="cb8-123"><a href="#cb8-123"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: DiTBlock module</span></span>
-<span id="cb8-124"><a href="#cb8-124"></a><span class="in">```</span></span>
-<span id="cb8-125"><a href="#cb8-125"></a></span>
-<span id="cb8-126"><a href="#cb8-126"></a><span class="fu">## The Full DiT Architecture {#sec-full-dit}</span></span>
+<span id="cb8-117"><a href="#cb8-117"></a>TODO</span>
+<span id="cb8-118"><a href="#cb8-118"></a></span>
+<span id="cb8-121"><a href="#cb8-121"></a><span class="in">```{python}</span></span>
+<span id="cb8-122"><a href="#cb8-122"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb8-123"><a href="#cb8-123"></a><span class="co">#| label: dit-block</span></span>
+<span id="cb8-124"><a href="#cb8-124"></a></span>
+<span id="cb8-125"><a href="#cb8-125"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: DiTBlock module</span></span>
+<span id="cb8-126"><a href="#cb8-126"></a><span class="in">```</span></span>
 <span id="cb8-127"><a href="#cb8-127"></a></span>
-<span id="cb8-128"><a href="#cb8-128"></a><span class="fu">### End-to-End Forward Pass</span></span>
+<span id="cb8-128"><a href="#cb8-128"></a><span class="fu">## The Full DiT Architecture {#sec-full-dit}</span></span>
 <span id="cb8-129"><a href="#cb8-129"></a></span>
-<span id="cb8-130"><a href="#cb8-130"></a>TODO</span>
+<span id="cb8-130"><a href="#cb8-130"></a><span class="fu">### End-to-End Forward Pass</span></span>
 <span id="cb8-131"><a href="#cb8-131"></a></span>
-<span id="cb8-132"><a href="#cb8-132"></a><span class="fu">### Final Layer &amp; Unpatchify</span></span>
+<span id="cb8-132"><a href="#cb8-132"></a>TODO</span>
 <span id="cb8-133"><a href="#cb8-133"></a></span>
-<span id="cb8-134"><a href="#cb8-134"></a>TODO</span>
+<span id="cb8-134"><a href="#cb8-134"></a><span class="fu">### Final Layer &amp; Unpatchify</span></span>
 <span id="cb8-135"><a href="#cb8-135"></a></span>
-<span id="cb8-136"><a href="#cb8-136"></a><span class="fu">### Code: Complete `DiT` Module</span></span>
+<span id="cb8-136"><a href="#cb8-136"></a>TODO</span>
 <span id="cb8-137"><a href="#cb8-137"></a></span>
-<span id="cb8-140"><a href="#cb8-140"></a><span class="in">```{python}</span></span>
-<span id="cb8-141"><a href="#cb8-141"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb8-142"><a href="#cb8-142"></a><span class="co">#| label: dit-full</span></span>
-<span id="cb8-143"><a href="#cb8-143"></a></span>
-<span id="cb8-144"><a href="#cb8-144"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: full DiT module</span></span>
-<span id="cb8-145"><a href="#cb8-145"></a><span class="in">```</span></span>
-<span id="cb8-146"><a href="#cb8-146"></a></span>
-<span id="cb8-147"><a href="#cb8-147"></a><span class="fu">## Training on FashionMNIST {#sec-training}</span></span>
+<span id="cb8-138"><a href="#cb8-138"></a><span class="fu">### Code: Complete `DiT` Module</span></span>
+<span id="cb8-139"><a href="#cb8-139"></a></span>
+<span id="cb8-142"><a href="#cb8-142"></a><span class="in">```{python}</span></span>
+<span id="cb8-143"><a href="#cb8-143"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb8-144"><a href="#cb8-144"></a><span class="co">#| label: dit-full</span></span>
+<span id="cb8-145"><a href="#cb8-145"></a></span>
+<span id="cb8-146"><a href="#cb8-146"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: full DiT module</span></span>
+<span id="cb8-147"><a href="#cb8-147"></a><span class="in">```</span></span>
 <span id="cb8-148"><a href="#cb8-148"></a></span>
-<span id="cb8-149"><a href="#cb8-149"></a><span class="fu">### Setup &amp; Configuration</span></span>
+<span id="cb8-149"><a href="#cb8-149"></a><span class="fu">## Training on FashionMNIST {#sec-training}</span></span>
 <span id="cb8-150"><a href="#cb8-150"></a></span>
-<span id="cb8-153"><a href="#cb8-153"></a><span class="in">```{python}</span></span>
-<span id="cb8-154"><a href="#cb8-154"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb8-155"><a href="#cb8-155"></a><span class="co">#| code-summary: "Imports and hyperparameters"</span></span>
-<span id="cb8-156"><a href="#cb8-156"></a></span>
-<span id="cb8-157"><a href="#cb8-157"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: imports, config</span></span>
-<span id="cb8-158"><a href="#cb8-158"></a><span class="in">```</span></span>
-<span id="cb8-159"><a href="#cb8-159"></a></span>
-<span id="cb8-160"><a href="#cb8-160"></a><span class="fu">### Reusing the DDPM Training Loop</span></span>
+<span id="cb8-151"><a href="#cb8-151"></a><span class="fu">### Setup &amp; Configuration</span></span>
+<span id="cb8-152"><a href="#cb8-152"></a></span>
+<span id="cb8-155"><a href="#cb8-155"></a><span class="in">```{python}</span></span>
+<span id="cb8-156"><a href="#cb8-156"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb8-157"><a href="#cb8-157"></a><span class="co">#| code-summary: "Imports and hyperparameters"</span></span>
+<span id="cb8-158"><a href="#cb8-158"></a></span>
+<span id="cb8-159"><a href="#cb8-159"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: imports, config</span></span>
+<span id="cb8-160"><a href="#cb8-160"></a><span class="in">```</span></span>
 <span id="cb8-161"><a href="#cb8-161"></a></span>
-<span id="cb8-162"><a href="#cb8-162"></a>TODO</span>
+<span id="cb8-162"><a href="#cb8-162"></a><span class="fu">### Reusing the DDPM Training Loop</span></span>
 <span id="cb8-163"><a href="#cb8-163"></a></span>
-<span id="cb8-166"><a href="#cb8-166"></a><span class="in">```{python}</span></span>
-<span id="cb8-167"><a href="#cb8-167"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb8-168"><a href="#cb8-168"></a><span class="co">#| label: training-loop</span></span>
-<span id="cb8-169"><a href="#cb8-169"></a></span>
-<span id="cb8-170"><a href="#cb8-170"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: training loop</span></span>
-<span id="cb8-171"><a href="#cb8-171"></a><span class="in">```</span></span>
-<span id="cb8-172"><a href="#cb8-172"></a></span>
-<span id="cb8-173"><a href="#cb8-173"></a><span class="fu">### Training Dynamics</span></span>
+<span id="cb8-164"><a href="#cb8-164"></a>TODO</span>
+<span id="cb8-165"><a href="#cb8-165"></a></span>
+<span id="cb8-168"><a href="#cb8-168"></a><span class="in">```{python}</span></span>
+<span id="cb8-169"><a href="#cb8-169"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb8-170"><a href="#cb8-170"></a><span class="co">#| label: training-loop</span></span>
+<span id="cb8-171"><a href="#cb8-171"></a></span>
+<span id="cb8-172"><a href="#cb8-172"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: training loop</span></span>
+<span id="cb8-173"><a href="#cb8-173"></a><span class="in">```</span></span>
 <span id="cb8-174"><a href="#cb8-174"></a></span>
-<span id="cb8-175"><a href="#cb8-175"></a>TODO</span>
+<span id="cb8-175"><a href="#cb8-175"></a><span class="fu">### Training Dynamics</span></span>
 <span id="cb8-176"><a href="#cb8-176"></a></span>
-<span id="cb8-177"><a href="#cb8-177"></a><span class="fu">## DDPM Sampling with DiT {#sec-sampling}</span></span>
+<span id="cb8-177"><a href="#cb8-177"></a>TODO</span>
 <span id="cb8-178"><a href="#cb8-178"></a></span>
-<span id="cb8-179"><a href="#cb8-179"></a><span class="fu">### Same Algorithm, Different Denoiser</span></span>
+<span id="cb8-179"><a href="#cb8-179"></a><span class="fu">## DDPM Sampling with DiT {#sec-sampling}</span></span>
 <span id="cb8-180"><a href="#cb8-180"></a></span>
-<span id="cb8-181"><a href="#cb8-181"></a>TODO</span>
+<span id="cb8-181"><a href="#cb8-181"></a><span class="fu">### Same Algorithm, Different Denoiser</span></span>
 <span id="cb8-182"><a href="#cb8-182"></a></span>
-<span id="cb8-183"><a href="#cb8-183"></a><span class="fu">### Class-Conditional Generation</span></span>
+<span id="cb8-183"><a href="#cb8-183"></a>TODO</span>
 <span id="cb8-184"><a href="#cb8-184"></a></span>
-<span id="cb8-187"><a href="#cb8-187"></a><span class="in">```{python}</span></span>
-<span id="cb8-188"><a href="#cb8-188"></a><span class="co">#| code-fold: false</span></span>
-<span id="cb8-189"><a href="#cb8-189"></a><span class="co">#| label: sampling</span></span>
-<span id="cb8-190"><a href="#cb8-190"></a></span>
-<span id="cb8-191"><a href="#cb8-191"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: sampling loop + 10-class grid</span></span>
-<span id="cb8-192"><a href="#cb8-192"></a><span class="in">```</span></span>
-<span id="cb8-193"><a href="#cb8-193"></a></span>
-<span id="cb8-194"><a href="#cb8-194"></a><span class="fu">## DiT vs U-Net: Head-to-Head {#sec-comparison}</span></span>
+<span id="cb8-185"><a href="#cb8-185"></a><span class="fu">### Class-Conditional Generation</span></span>
+<span id="cb8-186"><a href="#cb8-186"></a></span>
+<span id="cb8-189"><a href="#cb8-189"></a><span class="in">```{python}</span></span>
+<span id="cb8-190"><a href="#cb8-190"></a><span class="co">#| code-fold: false</span></span>
+<span id="cb8-191"><a href="#cb8-191"></a><span class="co">#| label: sampling</span></span>
+<span id="cb8-192"><a href="#cb8-192"></a></span>
+<span id="cb8-193"><a href="#cb8-193"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: sampling loop + 10-class grid</span></span>
+<span id="cb8-194"><a href="#cb8-194"></a><span class="in">```</span></span>
 <span id="cb8-195"><a href="#cb8-195"></a></span>
-<span id="cb8-196"><a href="#cb8-196"></a>TODO</span>
+<span id="cb8-196"><a href="#cb8-196"></a><span class="fu">## DiT vs U-Net: Head-to-Head {#sec-comparison}</span></span>
 <span id="cb8-197"><a href="#cb8-197"></a></span>
-<span id="cb8-198"><a href="#cb8-198"></a><span class="fu">## Putting It All Together {#sec-full-picture}</span></span>
+<span id="cb8-198"><a href="#cb8-198"></a>TODO</span>
 <span id="cb8-199"><a href="#cb8-199"></a></span>
-<span id="cb8-200"><a href="#cb8-200"></a>TODO</span>
+<span id="cb8-200"><a href="#cb8-200"></a><span class="fu">## Putting It All Together {#sec-full-picture}</span></span>
 <span id="cb8-201"><a href="#cb8-201"></a></span>
-<span id="cb8-202"><a href="#cb8-202"></a><span class="fu">## What's Next? {.unnumbered}</span></span>
+<span id="cb8-202"><a href="#cb8-202"></a>TODO</span>
 <span id="cb8-203"><a href="#cb8-203"></a></span>
-<span id="cb8-204"><a href="#cb8-204"></a>TODO</span>
+<span id="cb8-204"><a href="#cb8-204"></a><span class="fu">## What's Next? {.unnumbered}</span></span>
 <span id="cb8-205"><a href="#cb8-205"></a></span>
-<span id="cb8-206"><a href="#cb8-206"></a><span class="fu">## Acknowledgements {.unnumbered}</span></span>
+<span id="cb8-206"><a href="#cb8-206"></a>TODO</span>
 <span id="cb8-207"><a href="#cb8-207"></a></span>
-<span id="cb8-208"><a href="#cb8-208"></a>This tutorial was researched, written, and illustrated by</span>
-<span id="cb8-209"><a href="#cb8-209"></a><span class="co">[</span><span class="ot">Miguel Chitiva Diaz</span><span class="co">](https://github.com/miguelalexanderdiaz)</span>.</span>
-<span id="cb8-210"><a href="#cb8-210"></a></span>
-<span id="cb8-211"><a href="#cb8-211"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb8-208"><a href="#cb8-208"></a><span class="fu">## Acknowledgements {.unnumbered}</span></span>
+<span id="cb8-209"><a href="#cb8-209"></a></span>
+<span id="cb8-210"><a href="#cb8-210"></a>This tutorial was researched, written, and illustrated by</span>
+<span id="cb8-211"><a href="#cb8-211"></a><span class="co">[</span><span class="ot">Miguel Chitiva Diaz</span><span class="co">](https://github.com/miguelalexanderdiaz)</span>.</span>
 <span id="cb8-212"><a href="#cb8-212"></a></span>
-<span id="cb8-213"><a href="#cb8-213"></a>::: {#refs}</span>
-<span id="cb8-214"><a href="#cb8-214"></a>:::</span>
+<span id="cb8-213"><a href="#cb8-213"></a><span class="fu">## References {.unnumbered}</span></span>
+<span id="cb8-214"><a href="#cb8-214"></a></span>
+<span id="cb8-215"><a href="#cb8-215"></a>::: {#refs}</span>
+<span id="cb8-216"><a href="#cb8-216"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

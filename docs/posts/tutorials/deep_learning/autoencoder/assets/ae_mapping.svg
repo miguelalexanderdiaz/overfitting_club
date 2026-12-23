@@ -1,97 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280"
-     style="font-family:'Segoe UI',system-ui,sans-serif;">
-
-  <rect width="820" height="280" rx="12" fill="#f8fafc"/>
-
-  <!-- ===== PIXEL SPACE (left) ===== -->
-  <ellipse cx="110" cy="140" rx="80" ry="110" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-  <text x="110" y="32" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="700">Pixel Space</text>
-  <text x="110" y="48" text-anchor="middle" fill="#64748b" font-size="11">ℝ⁷⁸⁴</text>
-
-  <!-- pixel elements -->
-  <text x="110" y="85" text-anchor="middle" fill="#334155" font-size="13">x₁</text>
-  <text x="110" y="110" text-anchor="middle" fill="#334155" font-size="13">x₂</text>
-  <text x="110" y="135" text-anchor="middle" fill="#334155" font-size="13">x₃</text>
-  <text x="110" y="155" text-anchor="middle" fill="#94a3b8" font-size="12">⋮</text>
-  <text x="110" y="178" text-anchor="middle" fill="#334155" font-size="13">x₇₈₃</text>
-  <text x="110" y="203" text-anchor="middle" fill="#334155" font-size="13">x₇₈₄</text>
-
-  <!-- ===== LATENT SPACE (center) ===== -->
-  <ellipse cx="410" cy="140" rx="55" ry="80" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-  <text x="410" y="42" text-anchor="middle" fill="#92400e" font-size="13" font-weight="700">Latent Space</text>
-  <text x="410" y="58" text-anchor="middle" fill="#64748b" font-size="11">ℝ³²</text>
-
-  <!-- latent elements -->
-  <text x="410" y="105" text-anchor="middle" fill="#78350f" font-size="13">z₁</text>
-  <text x="410" y="130" text-anchor="middle" fill="#78350f" font-size="13">z₂</text>
-  <text x="410" y="152" text-anchor="middle" fill="#94a3b8" font-size="12">⋮</text>
-  <text x="410" y="175" text-anchor="middle" fill="#78350f" font-size="13">z₃₂</text>
-
-  <!-- ===== PIXEL SPACE (right) ===== -->
-  <ellipse cx="710" cy="140" rx="80" ry="110" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-  <text x="710" y="32" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">Pixel Space</text>
-  <text x="710" y="48" text-anchor="middle" fill="#64748b" font-size="11">ℝ⁷⁸⁴</text>
-
-  <!-- reconstructed elements -->
-  <text x="710" y="85" text-anchor="middle" fill="#334155" font-size="13">x̂₁</text>
-  <text x="710" y="110" text-anchor="middle" fill="#334155" font-size="13">x̂₂</text>
-  <text x="710" y="135" text-anchor="middle" fill="#334155" font-size="13">x̂₃</text>
-  <text x="710" y="155" text-anchor="middle" fill="#94a3b8" font-size="12">⋮</text>
-  <text x="710" y="178" text-anchor="middle" fill="#334155" font-size="13">x̂₇₈₃</text>
-  <text x="710" y="203" text-anchor="middle" fill="#334155" font-size="13">x̂₇₈₄</text>
-
-  <!-- ===== ARROWS: Encoder ===== -->
+<svg id="ae-mapping" viewBox="0 0 820 326" xmlns="http://www.w3.org/2000/svg" width="820" height="326"
+     style="width:100%;max-width:820px;height:auto;display:block;margin:auto;">
   <defs>
-    <marker id="arr" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="7" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#6366f1"/>
-    </marker>
-    <marker id="arr-g" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="7" markerHeight="7" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6"/>
-    </marker>
+    <marker id="aem-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#6366f1"/></marker><marker id="aem-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#8b5cf6"/></marker>
   </defs>
 
-  <!-- Encoder arrows: many pixels → few latent dims (many-to-one style) -->
-  <!-- x1 → z1 -->
-  <line x1="190" y1="80" x2="355" y2="100" stroke="#6366f1" stroke-width="1.3" opacity="0.5" marker-end="url(#arr)"/>
-  <!-- x2 → z1 -->
-  <line x1="190" y1="105" x2="355" y2="102" stroke="#6366f1" stroke-width="1.3" opacity="0.5" marker-end="url(#arr)"/>
-  <!-- x2 → z2 -->
-  <line x1="190" y1="105" x2="355" y2="125" stroke="#6366f1" stroke-width="1.3" opacity="0.35" marker-end="url(#arr)"/>
-  <!-- x3 → z2 -->
-  <line x1="190" y1="130" x2="355" y2="127" stroke="#6366f1" stroke-width="1.3" opacity="0.5" marker-end="url(#arr)"/>
-  <!-- x783 → z32 -->
-  <line x1="190" y1="173" x2="355" y2="170" stroke="#6366f1" stroke-width="1.3" opacity="0.5" marker-end="url(#arr)"/>
-  <!-- x784 → z32 -->
-  <line x1="190" y1="198" x2="355" y2="172" stroke="#6366f1" stroke-width="1.3" opacity="0.5" marker-end="url(#arr)"/>
-  <!-- cross connections for "many-to-one" feel -->
-  <line x1="190" y1="130" x2="355" y2="170" stroke="#6366f1" stroke-width="1.3" opacity="0.2" marker-end="url(#arr)"/>
-  <line x1="190" y1="173" x2="355" y2="125" stroke="#6366f1" stroke-width="1.3" opacity="0.2" marker-end="url(#arr)"/>
-
-  <!-- Encoder label -->
-  <rect x="232" y="230" width="90" height="28" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-  <text x="277" y="249" text-anchor="middle" fill="#4338ca" font-size="14" font-weight="700">f(x) = z</text>
-  <text x="277" y="268" text-anchor="middle" fill="#6366f1" font-size="11">encoder</text>
-
-  <!-- ===== ARROWS: Decoder ===== -->
-  <!-- z1 → x̂1 -->
-  <line x1="465" y1="100" x2="630" y2="80" stroke="#8b5cf6" stroke-width="1.3" opacity="0.5" marker-end="url(#arr-g)"/>
-  <!-- z1 → x̂2 -->
-  <line x1="465" y1="102" x2="630" y2="105" stroke="#8b5cf6" stroke-width="1.3" opacity="0.5" marker-end="url(#arr-g)"/>
-  <!-- z2 → x̂2 -->
-  <line x1="465" y1="125" x2="630" y2="105" stroke="#8b5cf6" stroke-width="1.3" opacity="0.35" marker-end="url(#arr-g)"/>
-  <!-- z2 → x̂3 -->
-  <line x1="465" y1="127" x2="630" y2="130" stroke="#8b5cf6" stroke-width="1.3" opacity="0.5" marker-end="url(#arr-g)"/>
-  <!-- z32 → x̂783 -->
-  <line x1="465" y1="170" x2="630" y2="173" stroke="#8b5cf6" stroke-width="1.3" opacity="0.5" marker-end="url(#arr-g)"/>
-  <!-- z32 → x̂784 -->
-  <line x1="465" y1="172" x2="630" y2="198" stroke="#8b5cf6" stroke-width="1.3" opacity="0.5" marker-end="url(#arr-g)"/>
-  <!-- cross connections -->
-  <line x1="465" y1="170" x2="630" y2="130" stroke="#8b5cf6" stroke-width="1.3" opacity="0.2" marker-end="url(#arr-g)"/>
-  <line x1="465" y1="125" x2="630" y2="173" stroke="#8b5cf6" stroke-width="1.3" opacity="0.2" marker-end="url(#arr-g)"/>
-
-  <!-- Decoder label -->
-  <rect x="498" y="230" width="90" height="28" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
-  <text x="543" y="249" text-anchor="middle" fill="#5b21b6" font-size="14" font-weight="700">g(z) = x̂</text>
-  <text x="543" y="268" text-anchor="middle" fill="#8b5cf6" font-size="11">decoder</text>
-
+  <rect x="0.5" y="0.5" width="819" height="325" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <ellipse cx="110" cy="164" rx="80" ry="110" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <ellipse cx="410" cy="164" rx="60" ry="84" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <ellipse cx="710" cy="164" rx="80" ry="110" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+  <text x="110" y="26" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#1e40af">Pixel Space</text>
+  <text x="110" y="44" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">ℝ⁷⁸⁴</text>
+  <text x="410" y="52" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#92400e">Latent Space</text>
+  <text x="410" y="70" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">ℝ⁴⁹</text>
+  <text x="710" y="26" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#166534">Pixel Space</text>
+  <text x="710" y="44" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">ℝ⁷⁸⁴</text>
+  <path d="M130,95.5 L390,113.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.7"/>
+  <path d="M130,121.5 L390,113.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.7"/>
+  <path d="M130,121.5 L390,141.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.7"/>
+  <path d="M130,147.5 L390,141.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.7"/>
+  <path d="M130,195.5 L390,189.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.7"/>
+  <path d="M130,221.5 L390,189.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.7"/>
+  <path d="M130,147.5 L390,189.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.3"/>
+  <path d="M130,195.5 L390,141.5" fill="none" stroke="#6366f1" stroke-width="1.3" marker-end="url(#aem-e)" stroke-opacity="0.3"/>
+  <path d="M430,113.5 L690,95.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.7"/>
+  <path d="M430,113.5 L690,121.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.7"/>
+  <path d="M430,141.5 L690,121.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.7"/>
+  <path d="M430,141.5 L690,147.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.7"/>
+  <path d="M430,189.5 L690,195.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.7"/>
+  <path d="M430,189.5 L690,221.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.7"/>
+  <path d="M430,189.5 L690,147.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.3"/>
+  <path d="M430,141.5 L690,195.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" marker-end="url(#aem-d)" stroke-opacity="0.3"/>
+  <text x="110" y="100" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x₁</text>
+  <g><text x="704" y="100" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x</text><path d="M700.5,90.48 L704,86.98 L707.5,90.48" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="709" y="100" text-anchor="start" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">₁</text></g>
+  <text x="110" y="126" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x₂</text>
+  <g><text x="704" y="126" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x</text><path d="M700.5,116.48 L704,112.98 L707.5,116.48" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="709" y="126" text-anchor="start" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">₂</text></g>
+  <text x="110" y="152" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x₃</text>
+  <g><text x="704" y="152" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x</text><path d="M700.5,142.48 L704,138.98 L707.5,142.48" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="709" y="152" text-anchor="start" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">₃</text></g>
+  <text x="110" y="200" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x₇₈₃</text>
+  <g><text x="704" y="200" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x</text><path d="M700.5,190.48 L704,186.98 L707.5,190.48" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="709" y="200" text-anchor="start" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">₇₈₃</text></g>
+  <text x="110" y="226" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x₇₈₄</text>
+  <g><text x="704" y="226" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">x</text><path d="M700.5,216.48 L704,212.98 L707.5,216.48" fill="none" stroke="#334155" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><text x="709" y="226" text-anchor="start" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">₇₈₄</text></g>
+  <text x="410" y="118" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#78350f">z₁</text>
+  <text x="410" y="146" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#78350f">z₂</text>
+  <text x="410" y="194" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#78350f">z₄₉</text>
+  <text x="110" y="178" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8">⋮</text>
+  <text x="410" y="172" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8">⋮</text>
+  <text x="710" y="178" text-anchor="middle" style="font:400 14px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8">⋮</text>
+  <rect x="215" y="262" width="90" height="28" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="260" y="281" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#4338ca">f(x) = z</text>
+  <text x="260" y="307" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#6366f1">encoder</text>
+  <rect x="515" y="262" width="90" height="28" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="551" y="281" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#5b21b6">g(z) =</text>
+  <g><text x="583" y="281" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#5b21b6">x</text><path d="M579.5,271.48 L583,267.98 L586.5,271.48" fill="none" stroke="#5b21b6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="560" y="307" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#8b5cf6">decoder</text>
 </svg>

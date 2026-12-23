@@ -841,39 +841,32 @@ if (outputEl) {{
 <div id="fig-bottleneck" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bottleneck-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<svg id="bottleneck-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 280" style="max-width:900px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="bottleneck-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 296" style="max-width:900px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
     <style>
       @keyframes pulseGlow {
         0%, 100% { filter: drop-shadow(0 0 4px #f59e0b); }
         50%      { filter: drop-shadow(0 0 14px #fbbf24); }
       }
-      @keyframes flowRight {
-        0%   { offset-distance: 0%; opacity: 0; }
-        5%   { opacity: 1; }
-        95%  { opacity: 1; }
-        100% { offset-distance: 100%; opacity: 0; }
-      }
-      .bn-label { font-size: 13px; fill: #64748b; text-anchor: middle; }
-      .bn-title { font-size: 15px; fill: #334155; font-weight: 600; text-anchor: middle; }
-      .bn-layer { stroke-width: 1.5; rx: 4; ry: 4; }
+      #bottleneck-svg .bn-label { font-size: 13px; fill: #64748b; text-anchor: middle; }
+      #bottleneck-svg .bn-title { font-size: 15px; fill: #334155; font-weight: 600; text-anchor: middle; }
+      #bottleneck-svg .bn-layer { stroke-width: 1.5; rx: 4; ry: 4; }
     </style>
+    <marker id="bn-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" markerunits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#94a3b8"></path></marker>
     <lineargradient id="bgGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#eff6ff"></stop>
       <stop offset="50%" stop-color="#fffbeb"></stop>
       <stop offset="100%" stop-color="#ecfdf5"></stop>
     </lineargradient>
-    <!-- Flow path for particles: through the hourglass shape -->
-    <path id="flowPath" d="M 50,140 C 200,140 250,140 370,140 C 420,140 440,140 450,140 C 460,140 480,140 530,140 C 650,140 700,140 850,140" fill="none"></path>
   </defs>
 
   <!-- Background -->
-  <rect width="900" height="280" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+  <rect width="900" height="296" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
 
   <!-- Section labels at top -->
-  <text x="200" y="28" class="bn-title" fill="#3b82f6">Encoder</text>
-  <text x="450" y="28" class="bn-title" fill="#d97706">Bottleneck (z)</text>
-  <text x="700" y="28" class="bn-title" fill="#10b981">Decoder</text>
+  <text x="200" y="28" class="bn-title" style="fill:#3b82f6">Encoder</text>
+  <text x="450" y="28" class="bn-title" style="fill:#d97706">Bottleneck (z)</text>
+  <text x="700" y="28" class="bn-title" style="fill:#10b981">Decoder</text>
 
   <!-- Encoder layers: 784 → 256 → 64 -->
   <rect x="70" y="50" width="65" height="180" class="bn-layer" fill="#dbeafe" stroke="#3b82f6"></rect>
@@ -896,12 +889,12 @@ if (outputEl) {{
   <text x="798" y="252" class="bn-label">Reconstruction</text>
 
   <!-- Connector arrows (subtle) -->
-  <line x1="135" y1="140" x2="175" y2="140" stroke="#94a3b8" stroke-width="1.2"></line>
-  <line x1="230" y1="140" x2="275" y2="140" stroke="#94a3b8" stroke-width="1.2"></line>
-  <line x1="320" y1="140" x2="400" y2="140" stroke="#94a3b8" stroke-width="1.2"></line>
-  <line x1="500" y1="140" x2="580" y2="140" stroke="#94a3b8" stroke-width="1.2"></line>
-  <line x1="625" y1="140" x2="670" y2="140" stroke="#94a3b8" stroke-width="1.2"></line>
-  <line x1="725" y1="140" x2="765" y2="140" stroke="#94a3b8" stroke-width="1.2"></line>
+  <line x1="135" y1="140" x2="173" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#bn-arrow)"></line>
+  <line x1="230" y1="140" x2="273" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#bn-arrow)"></line>
+  <line x1="320" y1="140" x2="398" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#bn-arrow)"></line>
+  <line x1="500" y1="140" x2="578" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#bn-arrow)"></line>
+  <line x1="625" y1="140" x2="668" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#bn-arrow)"></line>
+  <line x1="725" y1="140" x2="763" y2="140" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#bn-arrow)"></line>
 
   <!-- Dimension labels on every layer -->
   <text x="102" y="44" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="600">784</text>
@@ -913,38 +906,38 @@ if (outputEl) {{
   <text x="798" y="44" font-size="11" fill="#059669" text-anchor="middle" font-weight="600">784</text>
 
   <!-- Animated flowing particles (7 stops: 3 enc + bottleneck + 3 dec) -->
-  <circle r="4" fill="#3b82f6" opacity="0">
+  <circle r="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5" opacity="0">
     <animate attributename="cx" values="102;202;298;450;602;698;798" dur="3.5s" repeatcount="indefinite"></animate>
     <animate attributename="opacity" values="0;1;1;1;1;1;0" dur="3.5s" repeatcount="indefinite"></animate>
-    <animate attributename="r" values="5;4;3;2;3;4;5" dur="3.5s" repeatcount="indefinite"></animate>
+    <animate attributename="r" values="7;6;5;4;5;6;7" dur="3.5s" repeatcount="indefinite"></animate>
     <animate attributename="fill" values="#3b82f6;#3b82f6;#3b82f6;#f59e0b;#10b981;#10b981;#10b981" dur="3.5s" repeatcount="indefinite"></animate>
     <animate attributename="cy" values="130;140;140;140;140;140;130" dur="3.5s" repeatcount="indefinite"></animate>
   </circle>
-  <circle r="4" fill="#3b82f6" opacity="0">
+  <circle r="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5" opacity="0">
     <animate attributename="cx" values="102;202;298;450;602;698;798" dur="3.5s" begin="0.7s" repeatcount="indefinite"></animate>
     <animate attributename="opacity" values="0;1;1;1;1;1;0" dur="3.5s" begin="0.7s" repeatcount="indefinite"></animate>
-    <animate attributename="r" values="5;4;3;2;3;4;5" dur="3.5s" begin="0.7s" repeatcount="indefinite"></animate>
+    <animate attributename="r" values="7;6;5;4;5;6;7" dur="3.5s" begin="0.7s" repeatcount="indefinite"></animate>
     <animate attributename="fill" values="#3b82f6;#3b82f6;#3b82f6;#f59e0b;#10b981;#10b981;#10b981" dur="3.5s" begin="0.7s" repeatcount="indefinite"></animate>
     <animate attributename="cy" values="150;140;140;140;140;140;150" dur="3.5s" begin="0.7s" repeatcount="indefinite"></animate>
   </circle>
-  <circle r="4" fill="#3b82f6" opacity="0">
+  <circle r="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5" opacity="0">
     <animate attributename="cx" values="102;202;298;450;602;698;798" dur="3.5s" begin="1.4s" repeatcount="indefinite"></animate>
     <animate attributename="opacity" values="0;1;1;1;1;1;0" dur="3.5s" begin="1.4s" repeatcount="indefinite"></animate>
-    <animate attributename="r" values="5;4;3;2;3;4;5" dur="3.5s" begin="1.4s" repeatcount="indefinite"></animate>
+    <animate attributename="r" values="7;6;5;4;5;6;7" dur="3.5s" begin="1.4s" repeatcount="indefinite"></animate>
     <animate attributename="fill" values="#3b82f6;#3b82f6;#3b82f6;#f59e0b;#10b981;#10b981;#10b981" dur="3.5s" begin="1.4s" repeatcount="indefinite"></animate>
     <animate attributename="cy" values="140;140;140;140;140;140;140" dur="3.5s" begin="1.4s" repeatcount="indefinite"></animate>
   </circle>
-  <circle r="4" fill="#3b82f6" opacity="0">
+  <circle r="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5" opacity="0">
     <animate attributename="cx" values="102;202;298;450;602;698;798" dur="3.5s" begin="2.1s" repeatcount="indefinite"></animate>
     <animate attributename="opacity" values="0;1;1;1;1;1;0" dur="3.5s" begin="2.1s" repeatcount="indefinite"></animate>
-    <animate attributename="r" values="5;4;3;2;3;4;5" dur="3.5s" begin="2.1s" repeatcount="indefinite"></animate>
+    <animate attributename="r" values="7;6;5;4;5;6;7" dur="3.5s" begin="2.1s" repeatcount="indefinite"></animate>
     <animate attributename="fill" values="#3b82f6;#3b82f6;#3b82f6;#f59e0b;#10b981;#10b981;#10b981" dur="3.5s" begin="2.1s" repeatcount="indefinite"></animate>
     <animate attributename="cy" values="135;140;140;140;140;140;135" dur="3.5s" begin="2.1s" repeatcount="indefinite"></animate>
   </circle>
-  <circle r="4" fill="#3b82f6" opacity="0">
+  <circle r="4" fill="#3b82f6" stroke="#fff" stroke-width="1.5" opacity="0">
     <animate attributename="cx" values="102;202;298;450;602;698;798" dur="3.5s" begin="2.8s" repeatcount="indefinite"></animate>
     <animate attributename="opacity" values="0;1;1;1;1;1;0" dur="3.5s" begin="2.8s" repeatcount="indefinite"></animate>
-    <animate attributename="r" values="5;4;3;2;3;4;5" dur="3.5s" begin="2.8s" repeatcount="indefinite"></animate>
+    <animate attributename="r" values="7;6;5;4;5;6;7" dur="3.5s" begin="2.8s" repeatcount="indefinite"></animate>
     <animate attributename="fill" values="#3b82f6;#3b82f6;#3b82f6;#f59e0b;#10b981;#10b981;#10b981" dur="3.5s" begin="2.8s" repeatcount="indefinite"></animate>
     <animate attributename="cy" values="145;140;140;140;140;140;145" dur="3.5s" begin="2.8s" repeatcount="indefinite"></animate>
   </circle>
@@ -1291,201 +1284,151 @@ if (outputEl) {{
 <div id="fig-conv-vs-fc" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-conv-vs-fc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<svg id="conv-vs-fc-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 350" style="max-width:900px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<div style="margin:1.5rem 0;">
+<svg id="conv-vs-fc-svg" viewbox="0 0 900 326" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;height:auto;display:block;margin:auto;">
   <defs>
     <style>
-      .cvf-title { font-size: 15px; font-weight: 700; text-anchor: middle; }
-      .cvf-label { font-size: 11px; fill: #64748b; text-anchor: middle; }
-      .cvf-note  { font-size: 10px; fill: #94a3b8; text-anchor: middle; font-style: italic; }
-      @keyframes fadeFlicker {
-        0%, 100% { opacity: 1; }
-        50%      { opacity: 0.5; }
-      }
-      @keyframes shuffleWarn {
-        0%, 80%, 100% { fill: #fca5a5; }
-        90% { fill: #f87171; }
-      }
-      @keyframes flowDown {
-        0%   { opacity: 0; transform: translateY(-8px); }
-        30%  { opacity: 1; transform: translateY(0); }
-        100% { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes pulseCheck {
-        0%, 100% { opacity: 0.7; }
-        50%      { opacity: 1; }
-      }
+      @keyframes cvfKernel { 0%,24.9% { transform:translate(0,0) } 25%,49.9% { transform:translate(44px,0) } 50%,74.9% { transform:translate(0,44px) } 75%,100% { transform:translate(44px,44px) } }
+      @keyframes cvfFeat { 0%,20% { opacity:1; stroke-width:3 } 27%,97% { opacity:.45; stroke-width:1 } 100% { opacity:1; stroke-width:3 } }
+      @keyframes cvfScan { 0% { transform:translateY(0) } 45%,55% { transform:translateY(82.5px) } 100% { transform:translateY(0) } }
+      #conv-vs-fc-svg .cvf-kernel { animation:cvfKernel 6s linear infinite }
+      #conv-vs-fc-svg .cvf-feat { animation:cvfFeat 6s linear infinite backwards }
+      #conv-vs-fc-svg .cvf-f0 { animation-delay:-6s }
+      #conv-vs-fc-svg .cvf-f1 { animation-delay:-4.5s }
+      #conv-vs-fc-svg .cvf-f2 { animation-delay:-3s }
+      #conv-vs-fc-svg .cvf-f3 { animation-delay:-1.5s }
+      #conv-vs-fc-svg .cvf-scan { animation:cvfScan 6s linear infinite }
+      #conv-vs-fc-svg .cvf-panel:hover * { animation-play-state:paused }
+      @media (prefers-reduced-motion: reduce) { #conv-vs-fc-svg * { animation: none !important; } }
     </style>
+    <marker id="cvf-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" markerunits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#94a3b8"></path></marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="900" height="350" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
-
-  <!-- Divider -->
-  <line x1="450" y1="15" x2="450" y2="335" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,4"></line>
-
-  <!-- ===== LEFT PANEL: Fully Connected ===== -->
-  <text x="225" y="35" class="cvf-title" fill="#f43f5e">Fully Connected Autoencoder</text>
-
-  <!-- Input 4x4 grid -->
-  <g id="fc-input">
-    <text x="100" y="65" class="cvf-label">Input (4x4)</text>
-    <!-- Row 0 -->
-    <rect x="62" y="75" width="20" height="20" rx="2" fill="#f43f5e"></rect>
-    <rect x="84" y="75" width="20" height="20" rx="2" fill="#3b82f6"></rect>
-    <rect x="106" y="75" width="20" height="20" rx="2" fill="#10b981"></rect>
-    <rect x="128" y="75" width="20" height="20" rx="2" fill="#f59e0b"></rect>
-    <!-- Row 1 -->
-    <rect x="62" y="97" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
-    <rect x="84" y="97" width="20" height="20" rx="2" fill="#ec4899"></rect>
-    <rect x="106" y="97" width="20" height="20" rx="2" fill="#06b6d4"></rect>
-    <rect x="128" y="97" width="20" height="20" rx="2" fill="#84cc16"></rect>
-    <!-- Row 2 -->
-    <rect x="62" y="119" width="20" height="20" rx="2" fill="#f97316"></rect>
-    <rect x="84" y="119" width="20" height="20" rx="2" fill="#14b8a6"></rect>
-    <rect x="106" y="119" width="20" height="20" rx="2" fill="#a855f7"></rect>
-    <rect x="128" y="119" width="20" height="20" rx="2" fill="#6366f1"></rect>
-    <!-- Row 3 -->
-    <rect x="62" y="141" width="20" height="20" rx="2" fill="#e11d48"></rect>
-    <rect x="84" y="141" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
-    <rect x="106" y="141" width="20" height="20" rx="2" fill="#22c55e"></rect>
-    <rect x="128" y="141" width="20" height="20" rx="2" fill="#eab308"></rect>
+  <rect x="0.5" y="0.5" width="899" height="325" rx="10" fill="#f8fafc" stroke="#e2e8f0"></rect>
+  <path d="M450,16 V282" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,4"></path>
+  <g class="cvf-panel">
+    <rect x="16" y="12" width="420" height="268" rx="0" fill="transparent"></rect>
+    <text x="225" y="34" text-anchor="middle" style="font:700 15px/1 'Segoe UI',system-ui,sans-serif;fill:#f43f5e">Fully Connected Autoencoder</text>
+    <text x="97" y="65" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Input (4x4)</text>
+    <rect x="54" y="76" width="20" height="20" rx="2" fill="#f43f5e"></rect>
+    <rect x="76" y="76" width="20" height="20" rx="2" fill="#3b82f6"></rect>
+    <rect x="98" y="76" width="20" height="20" rx="2" fill="#10b981"></rect>
+    <rect x="120" y="76" width="20" height="20" rx="2" fill="#f59e0b"></rect>
+    <rect x="54" y="98" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
+    <rect x="76" y="98" width="20" height="20" rx="2" fill="#ec4899"></rect>
+    <rect x="98" y="98" width="20" height="20" rx="2" fill="#06b6d4"></rect>
+    <rect x="120" y="98" width="20" height="20" rx="2" fill="#84cc16"></rect>
+    <rect x="54" y="120" width="20" height="20" rx="2" fill="#f97316"></rect>
+    <rect x="76" y="120" width="20" height="20" rx="2" fill="#14b8a6"></rect>
+    <rect x="98" y="120" width="20" height="20" rx="2" fill="#a855f7"></rect>
+    <rect x="120" y="120" width="20" height="20" rx="2" fill="#6366f1"></rect>
+    <rect x="54" y="142" width="20" height="20" rx="2" fill="#e11d48"></rect>
+    <rect x="76" y="142" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
+    <rect x="98" y="142" width="20" height="20" rx="2" fill="#22c55e"></rect>
+    <rect x="120" y="142" width="20" height="20" rx="2" fill="#eab308"></rect>
+    <path d="M150,119 H198" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#cvf-arrow)"></path>
+    <text x="172" y="136" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">flatten</text>
+    <text x="225" y="65" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">1D Vector</text>
+    <rect x="215" y="76" width="20" height="4.8" rx="0.8" fill="#f43f5e"></rect>
+    <rect x="215" y="81.5" width="20" height="4.8" rx="0.8" fill="#3b82f6"></rect>
+    <rect x="215" y="87" width="20" height="4.8" rx="0.8" fill="#10b981"></rect>
+    <rect x="215" y="92.5" width="20" height="4.8" rx="0.8" fill="#f59e0b"></rect>
+    <rect x="215" y="98" width="20" height="4.8" rx="0.8" fill="#8b5cf6"></rect>
+    <rect x="215" y="103.5" width="20" height="4.8" rx="0.8" fill="#ec4899"></rect>
+    <rect x="215" y="109" width="20" height="4.8" rx="0.8" fill="#06b6d4"></rect>
+    <rect x="215" y="114.5" width="20" height="4.8" rx="0.8" fill="#84cc16"></rect>
+    <rect x="215" y="120" width="20" height="4.8" rx="0.8" fill="#f97316"></rect>
+    <rect x="215" y="125.5" width="20" height="4.8" rx="0.8" fill="#14b8a6"></rect>
+    <rect x="215" y="131" width="20" height="4.8" rx="0.8" fill="#a855f7"></rect>
+    <rect x="215" y="136.5" width="20" height="4.8" rx="0.8" fill="#6366f1"></rect>
+    <rect x="215" y="142" width="20" height="4.8" rx="0.8" fill="#e11d48"></rect>
+    <rect x="215" y="147.5" width="20" height="4.8" rx="0.8" fill="#0ea5e9"></rect>
+    <rect x="215" y="153" width="20" height="4.8" rx="0.8" fill="#22c55e"></rect>
+    <rect x="215" y="158.5" width="20" height="4.8" rx="0.8" fill="#eab308"></rect>
+    <rect class="cvf-scan" x="212" y="74.5" width="26" height="7.5" rx="1.5" fill="none" stroke="#334155" stroke-width="1.5"></rect>
+    <path d="M252,119 H300" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#cvf-arrow)"></path>
+    <text x="274" y="136" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">reshape</text>
+    <text x="353" y="65" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Output (shuffled!)</text>
+    <rect x="310" y="76" width="20" height="20" rx="2" fill="#06b6d4"></rect>
+    <rect x="332" y="76" width="20" height="20" rx="2" fill="#f59e0b"></rect>
+    <rect x="354" y="76" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
+    <rect x="376" y="76" width="20" height="20" rx="2" fill="#f43f5e"></rect>
+    <rect x="310" y="98" width="20" height="20" rx="2" fill="#10b981"></rect>
+    <rect x="332" y="98" width="20" height="20" rx="2" fill="#e11d48"></rect>
+    <rect x="354" y="98" width="20" height="20" rx="2" fill="#84cc16"></rect>
+    <rect x="376" y="98" width="20" height="20" rx="2" fill="#3b82f6"></rect>
+    <rect x="310" y="120" width="20" height="20" rx="2" fill="#eab308"></rect>
+    <rect x="332" y="120" width="20" height="20" rx="2" fill="#a855f7"></rect>
+    <rect x="354" y="120" width="20" height="20" rx="2" fill="#ec4899"></rect>
+    <rect x="376" y="120" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
+    <rect x="310" y="142" width="20" height="20" rx="2" fill="#22c55e"></rect>
+    <rect x="332" y="142" width="20" height="20" rx="2" fill="#6366f1"></rect>
+    <rect x="354" y="142" width="20" height="20" rx="2" fill="#f97316"></rect>
+    <rect x="376" y="142" width="20" height="20" rx="2" fill="#14b8a6"></rect>
+    <text x="225" y="193" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#dc2626">✘ Spatial structure lost</text>
+    <text x="225" y="210" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">FC layers treat pixels as independent features.</text>
+    <text x="225" y="225" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Neighboring relationships are destroyed.</text>
+    <rect x="30" y="240" width="395" height="38" rx="6" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"></rect>
+    <text x="227" y="263" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#be123c">FC: flattens input → loses which pixels are neighbors</text>
   </g>
-
-  <!-- Arrow: grid to flatten -->
-  <text x="188" y="120" font-size="20" fill="#94a3b8">→</text>
-  <text x="188" y="136" class="cvf-note">flatten</text>
-
-  <!-- Flattened column (1D) -->
-  <g id="fc-flat">
-    <text x="240" y="65" class="cvf-label">1D Vector</text>
-    <rect x="232" y="75" width="16" height="10" rx="1" fill="#f43f5e"></rect>
-    <rect x="232" y="87" width="16" height="10" rx="1" fill="#3b82f6"></rect>
-    <rect x="232" y="99" width="16" height="10" rx="1" fill="#10b981"></rect>
-    <rect x="232" y="111" width="16" height="10" rx="1" fill="#f59e0b"></rect>
-    <rect x="232" y="123" width="16" height="10" rx="1" fill="#8b5cf6"></rect>
-    <rect x="232" y="135" width="16" height="10" rx="1" fill="#ec4899"></rect>
-    <rect x="232" y="147" width="16" height="10" rx="1" fill="#06b6d4"></rect>
-    <rect x="232" y="159" width="16" height="10" rx="1" fill="#84cc16"></rect>
+  <g class="cvf-panel">
+    <rect x="464" y="12" width="420" height="268" rx="0" fill="transparent"></rect>
+    <text x="675" y="34" text-anchor="middle" style="font:700 15px/1 'Segoe UI',system-ui,sans-serif;fill:#059669">Convolutional Autoencoder</text>
+    <text x="537" y="65" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Input (4x4)</text>
+    <rect x="494" y="76" width="20" height="20" rx="2" fill="#f43f5e"></rect>
+    <rect x="516" y="76" width="20" height="20" rx="2" fill="#3b82f6"></rect>
+    <rect x="538" y="76" width="20" height="20" rx="2" fill="#10b981"></rect>
+    <rect x="560" y="76" width="20" height="20" rx="2" fill="#f59e0b"></rect>
+    <rect x="494" y="98" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
+    <rect x="516" y="98" width="20" height="20" rx="2" fill="#ec4899"></rect>
+    <rect x="538" y="98" width="20" height="20" rx="2" fill="#06b6d4"></rect>
+    <rect x="560" y="98" width="20" height="20" rx="2" fill="#84cc16"></rect>
+    <rect x="494" y="120" width="20" height="20" rx="2" fill="#f97316"></rect>
+    <rect x="516" y="120" width="20" height="20" rx="2" fill="#14b8a6"></rect>
+    <rect x="538" y="120" width="20" height="20" rx="2" fill="#a855f7"></rect>
+    <rect x="560" y="120" width="20" height="20" rx="2" fill="#6366f1"></rect>
+    <rect x="494" y="142" width="20" height="20" rx="2" fill="#e11d48"></rect>
+    <rect x="516" y="142" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
+    <rect x="538" y="142" width="20" height="20" rx="2" fill="#22c55e"></rect>
+    <rect x="560" y="142" width="20" height="20" rx="2" fill="#eab308"></rect>
+    <rect class="cvf-kernel" x="491.5" y="73.5" width="47" height="47" rx="4" fill="none" stroke="#4c1d95" stroke-width="2.5" stroke-dasharray="5,3"></rect>
+    <path d="M590,119 H640" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#cvf-arrow)"></path>
+    <text x="613" y="136" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">conv</text>
+    <text x="613" y="149" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">filters</text>
+    <text x="675" y="85" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Feature Map</text>
+    <rect class="cvf-feat cvf-f0" x="652" y="96" width="22" height="22" rx="2" fill="#a78bfa" stroke="#7c3aed" stroke-width="1"></rect>
+    <rect class="cvf-feat cvf-f1" x="676" y="96" width="22" height="22" rx="2" fill="#67e8f9" stroke="#06b6d4" stroke-width="1"></rect>
+    <rect class="cvf-feat cvf-f2" x="652" y="120" width="22" height="22" rx="2" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"></rect>
+    <rect class="cvf-feat cvf-f3" x="676" y="120" width="22" height="22" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"></rect>
+    <text x="675" y="158" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">2x2 spatial</text>
+    <path d="M710,119 H760" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#cvf-arrow)"></path>
+    <text x="733" y="136" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">deconv</text>
+    <text x="813" y="65" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Output (correct!)</text>
+    <rect x="770" y="76" width="20" height="20" rx="2" fill="#f43f5e"></rect>
+    <rect x="792" y="76" width="20" height="20" rx="2" fill="#3b82f6"></rect>
+    <rect x="814" y="76" width="20" height="20" rx="2" fill="#10b981"></rect>
+    <rect x="836" y="76" width="20" height="20" rx="2" fill="#f59e0b"></rect>
+    <rect x="770" y="98" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
+    <rect x="792" y="98" width="20" height="20" rx="2" fill="#ec4899"></rect>
+    <rect x="814" y="98" width="20" height="20" rx="2" fill="#06b6d4"></rect>
+    <rect x="836" y="98" width="20" height="20" rx="2" fill="#84cc16"></rect>
+    <rect x="770" y="120" width="20" height="20" rx="2" fill="#f97316"></rect>
+    <rect x="792" y="120" width="20" height="20" rx="2" fill="#14b8a6"></rect>
+    <rect x="814" y="120" width="20" height="20" rx="2" fill="#a855f7"></rect>
+    <rect x="836" y="120" width="20" height="20" rx="2" fill="#6366f1"></rect>
+    <rect x="770" y="142" width="20" height="20" rx="2" fill="#e11d48"></rect>
+    <rect x="792" y="142" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
+    <rect x="814" y="142" width="20" height="20" rx="2" fill="#22c55e"></rect>
+    <rect x="836" y="142" width="20" height="20" rx="2" fill="#eab308"></rect>
+    <text x="675" y="193" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#059669">✔ Spatial structure preserved</text>
+    <text x="675" y="210" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Conv filters operate on local neighborhoods.</text>
+    <text x="675" y="225" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Pixel relationships are maintained throughout.</text>
+    <rect x="475" y="240" width="395" height="38" rx="6" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="1"></rect>
+    <text x="672" y="263" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#047857">Conv: processes spatial patches → neighbors stay neighbors</text>
   </g>
-
-  <!-- Arrow: flatten to output -->
-  <text x="280" y="120" font-size="20" fill="#94a3b8">→</text>
-  <text x="280" y="136" class="cvf-note">reshape</text>
-
-  <!-- Output 4x4 grid — SHUFFLED colors (spatial structure lost) -->
-  <g id="fc-output">
-    <text x="362" y="65" class="cvf-label">Output (shuffled!)</text>
-    <!-- Row 0 — wrong order -->
-    <rect x="324" y="75" width="20" height="20" rx="2" fill="#06b6d4" style="animation: shuffleWarn 3s infinite;"></rect>
-    <rect x="346" y="75" width="20" height="20" rx="2" fill="#f59e0b"></rect>
-    <rect x="368" y="75" width="20" height="20" rx="2" fill="#8b5cf6" style="animation: shuffleWarn 3s 0.2s infinite;"></rect>
-    <rect x="390" y="75" width="20" height="20" rx="2" fill="#f43f5e"></rect>
-    <!-- Row 1 -->
-    <rect x="324" y="97" width="20" height="20" rx="2" fill="#10b981"></rect>
-    <rect x="346" y="97" width="20" height="20" rx="2" fill="#e11d48" style="animation: shuffleWarn 3s 0.4s infinite;"></rect>
-    <rect x="368" y="97" width="20" height="20" rx="2" fill="#84cc16"></rect>
-    <rect x="390" y="97" width="20" height="20" rx="2" fill="#3b82f6"></rect>
-    <!-- Row 2 -->
-    <rect x="324" y="119" width="20" height="20" rx="2" fill="#eab308"></rect>
-    <rect x="346" y="119" width="20" height="20" rx="2" fill="#a855f7"></rect>
-    <rect x="368" y="119" width="20" height="20" rx="2" fill="#ec4899" style="animation: shuffleWarn 3s 0.6s infinite;"></rect>
-    <rect x="390" y="119" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
-    <!-- Row 3 -->
-    <rect x="324" y="141" width="20" height="20" rx="2" fill="#22c55e"></rect>
-    <rect x="346" y="141" width="20" height="20" rx="2" fill="#6366f1" style="animation: shuffleWarn 3s 0.8s infinite;"></rect>
-    <rect x="368" y="141" width="20" height="20" rx="2" fill="#f97316"></rect>
-    <rect x="390" y="141" width="20" height="20" rx="2" fill="#14b8a6"></rect>
-  </g>
-
-  <!-- X mark for FC -->
-  <text x="225" y="195" font-size="13" fill="#ef4444" text-anchor="middle" font-weight="700">✘ Spatial structure lost</text>
-  <text x="225" y="212" class="cvf-note">FC layers treat pixels as independent features.</text>
-  <text x="225" y="226" class="cvf-note">Neighboring relationships are destroyed.</text>
-
-  <!-- ===== RIGHT PANEL: Convolutional ===== -->
-  <text x="675" y="35" class="cvf-title" fill="#10b981">Convolutional Autoencoder</text>
-
-  <!-- Input 4x4 grid (same as left) -->
-  <g id="conv-input">
-    <text x="545" y="65" class="cvf-label">Input (4x4)</text>
-    <rect x="507" y="75" width="20" height="20" rx="2" fill="#f43f5e"></rect>
-    <rect x="529" y="75" width="20" height="20" rx="2" fill="#3b82f6"></rect>
-    <rect x="551" y="75" width="20" height="20" rx="2" fill="#10b981"></rect>
-    <rect x="573" y="75" width="20" height="20" rx="2" fill="#f59e0b"></rect>
-    <rect x="507" y="97" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
-    <rect x="529" y="97" width="20" height="20" rx="2" fill="#ec4899"></rect>
-    <rect x="551" y="97" width="20" height="20" rx="2" fill="#06b6d4"></rect>
-    <rect x="573" y="97" width="20" height="20" rx="2" fill="#84cc16"></rect>
-    <rect x="507" y="119" width="20" height="20" rx="2" fill="#f97316"></rect>
-    <rect x="529" y="119" width="20" height="20" rx="2" fill="#14b8a6"></rect>
-    <rect x="551" y="119" width="20" height="20" rx="2" fill="#a855f7"></rect>
-    <rect x="573" y="119" width="20" height="20" rx="2" fill="#6366f1"></rect>
-    <rect x="507" y="141" width="20" height="20" rx="2" fill="#e11d48"></rect>
-    <rect x="529" y="141" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
-    <rect x="551" y="141" width="20" height="20" rx="2" fill="#22c55e"></rect>
-    <rect x="573" y="141" width="20" height="20" rx="2" fill="#eab308"></rect>
-  </g>
-
-  <!-- Arrow: conv processing -->
-  <text x="628" y="110" font-size="20" fill="#94a3b8">→</text>
-  <text x="628" y="126" class="cvf-note">conv</text>
-  <text x="628" y="138" class="cvf-note">filters</text>
-
-  <!-- Feature map 2x2 (downsampled, preserving spatial) -->
-  <g id="conv-feat">
-    <text x="695" y="85" class="cvf-label">Feature Map</text>
-    <rect x="672" y="95" width="22" height="22" rx="2" fill="#a78bfa" stroke="#7c3aed" stroke-width="1"></rect>
-    <rect x="696" y="95" width="22" height="22" rx="2" fill="#67e8f9" stroke="#06b6d4" stroke-width="1"></rect>
-    <rect x="672" y="119" width="22" height="22" rx="2" fill="#fbbf24" stroke="#f59e0b" stroke-width="1"></rect>
-    <rect x="696" y="119" width="22" height="22" rx="2" fill="#86efac" stroke="#22c55e" stroke-width="1"></rect>
-    <text x="695" y="155" class="cvf-note">2x2 spatial</text>
-  </g>
-
-  <!-- Arrow: feature map to output -->
-  <text x="748" y="120" font-size="20" fill="#94a3b8">→</text>
-  <text x="748" y="136" class="cvf-note">deconv</text>
-
-  <!-- Output 4x4 grid — CORRECT colors (spatial structure preserved) -->
-  <g id="conv-output">
-    <text x="815" y="65" class="cvf-label">Output (correct!)</text>
-    <rect x="777" y="75" width="20" height="20" rx="2" fill="#f43f5e"></rect>
-    <rect x="799" y="75" width="20" height="20" rx="2" fill="#3b82f6"></rect>
-    <rect x="821" y="75" width="20" height="20" rx="2" fill="#10b981"></rect>
-    <rect x="843" y="75" width="20" height="20" rx="2" fill="#f59e0b"></rect>
-    <rect x="777" y="97" width="20" height="20" rx="2" fill="#8b5cf6"></rect>
-    <rect x="799" y="97" width="20" height="20" rx="2" fill="#ec4899"></rect>
-    <rect x="821" y="97" width="20" height="20" rx="2" fill="#06b6d4"></rect>
-    <rect x="843" y="97" width="20" height="20" rx="2" fill="#84cc16"></rect>
-    <rect x="777" y="119" width="20" height="20" rx="2" fill="#f97316"></rect>
-    <rect x="799" y="119" width="20" height="20" rx="2" fill="#14b8a6"></rect>
-    <rect x="821" y="119" width="20" height="20" rx="2" fill="#a855f7"></rect>
-    <rect x="843" y="119" width="20" height="20" rx="2" fill="#6366f1"></rect>
-    <rect x="777" y="141" width="20" height="20" rx="2" fill="#e11d48"></rect>
-    <rect x="799" y="141" width="20" height="20" rx="2" fill="#0ea5e9"></rect>
-    <rect x="821" y="141" width="20" height="20" rx="2" fill="#22c55e"></rect>
-    <rect x="843" y="141" width="20" height="20" rx="2" fill="#eab308"></rect>
-  </g>
-
-  <!-- Checkmark for Conv -->
-  <text x="675" y="195" font-size="13" fill="#10b981" text-anchor="middle" font-weight="700">✔ Spatial structure preserved</text>
-  <text x="675" y="212" class="cvf-note">Conv filters operate on local neighborhoods.</text>
-  <text x="675" y="226" class="cvf-note">Pixel relationships are maintained throughout.</text>
-
-  <!-- Sliding kernel highlight on conv input (animated) -->
-  <rect x="507" y="75" width="42" height="42" rx="3" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,3" opacity="0.8">
-    <animate attributename="x" values="507;529;551;507;529;551;507;529;551" dur="4s" repeatcount="indefinite"></animate>
-    <animate attributename="y" values="75;75;75;97;97;97;119;119;119" dur="4s" repeatcount="indefinite"></animate>
-  </rect>
-  <text x="450" y="310" font-size="11" fill="#64748b" text-anchor="middle" font-weight="600" style="font-style: italic;">
-    Hover over each panel to pause and inspect
-  </text>
-
-  <!-- Bottom comparison summary -->
-  <rect x="30" y="245" width="395" height="40" rx="6" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"></rect>
-  <text x="227" y="270" font-size="11" fill="#be123c" text-anchor="middle">FC: flattens input → loses which pixels are neighbors</text>
-  <rect x="475" y="245" width="395" height="40" rx="6" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="1"></rect>
-  <text x="672" y="270" font-size="11" fill="#047857" text-anchor="middle">Conv: processes spatial patches → neighbors stay neighbors</text>
+  <text x="450" y="308" text-anchor="middle" style="font:italic 600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Hover over each panel to pause and inspect</text>
 </svg>
+</div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-conv-vs-fc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Fully connected autoencoders flatten the spatial structure of images, while convolutional autoencoders preserve spatial relationships through feature maps.
@@ -1977,18 +1920,18 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 <svg id="vae-reparam-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 900 580" style="max-width:900px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
     <style>
-      .vr-math {
+      #vae-reparam-svg .vr-math {
         font-family: 'Times New Roman', 'Georgia', serif;
         font-style: italic;
         text-anchor: middle;
       }
-      .vr-label {
+      #vae-reparam-svg .vr-label {
         font-size: 10px;
         text-anchor: middle;
         fill: #64748b;
         font-weight: 600;
       }
-      .vr-section {
+      #vae-reparam-svg .vr-section {
         font-size: 13px;
         font-weight: 700;
         text-anchor: start;
@@ -2009,39 +1952,39 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
         0%, 100% { opacity: 0.7; }
         50%      { opacity: 1; }
       }
-      .grad-flow {
+      #vae-reparam-svg .grad-flow {
         stroke-dasharray: 6,4;
         animation: dashFlow 1.5s linear infinite;
       }
-      .grad-back {
+      #vae-reparam-svg .grad-back {
         stroke-dasharray: 6,4;
         animation: dashFlowBack 1.2s linear infinite;
       }
-      .eps-pulse {
+      #vae-reparam-svg .eps-pulse {
         animation: pulseSample 2s ease-in-out infinite;
       }
-      .block-pulse {
+      #vae-reparam-svg .block-pulse {
         animation: pulseBlock 1.5s ease-in-out infinite;
       }
     </style>
     <!-- Forward arrow (dark) -->
-    <marker id="arr" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto">
+    <marker id="arr" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" markerunits="userSpaceOnUse" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
     </marker>
     <!-- Green forward arrow (for differentiable paths) -->
-    <marker id="arrGrad" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto">
+    <marker id="arrGrad" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" markerunits="userSpaceOnUse" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"></path>
     </marker>
     <!-- Red blocked arrow (for &#x3B5; path) -->
-    <marker id="arrStop" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto">
+    <marker id="arrStop" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" markerunits="userSpaceOnUse" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"></path>
     </marker>
     <!-- Green backward arrow (pointing left) — uses orient="auto" so path direction determines orientation -->
-    <marker id="arrBackG" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="5" markerheight="5" orient="auto">
+    <marker id="arrBackG" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" markerunits="userSpaceOnUse" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"></path>
     </marker>
     <!-- Red backward arrow (pointing left) -->
-    <marker id="arrBackR" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="5" markerheight="5" orient="auto">
+    <marker id="arrBackR" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="9" markerheight="9" markerunits="userSpaceOnUse" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"></path>
     </marker>
   </defs>
@@ -2075,27 +2018,25 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 
   <!-- Encoder trapezoid -->
   <polygon points="88,82 195,95 195,145 88,158" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" stroke-linejoin="round"></polygon>
-  <text x="136" y="118" class="vr-math" fill="#3730a3" font-size="13">f</text>
-  <text x="144" y="124" font-size="8" fill="#3730a3" font-style="italic" font-family="'Times New Roman', serif">θ</text>
-  <text x="153" y="118" class="vr-math" fill="#3730a3" font-size="13">(x)</text>
+  <text x="142" y="118" class="vr-math" fill="#3730a3" font-size="15">f<tspan dy="4" font-size="10">θ</tspan><tspan dy="-4">(x)</tspan></text>
   <text x="142" y="135" class="vr-label" fill="#6366f1">Encoder</text>
 
   <!-- Encoder → μ (upper branch) -->
-  <line x1="199" y1="108" x2="232" y2="97" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
+  <line x1="199" y1="108" x2="232" y2="92" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
 
   <!-- μ box -->
-  <rect x="237" y="75" width="28" height="48" rx="3" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"></rect>
-  <text x="251" y="104" class="vr-math" fill="#3730a3" font-size="14">μ</text>
+  <rect x="237" y="68" width="28" height="44" rx="3" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"></rect>
+  <text x="251" y="95" class="vr-math" fill="#3730a3" font-size="14">μ</text>
 
   <!-- Encoder → σ (lower branch) -->
-  <line x1="199" y1="132" x2="232" y2="143" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
+  <line x1="199" y1="132" x2="232" y2="148" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
 
   <!-- σ box -->
-  <rect x="237" y="125" width="28" height="48" rx="3" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"></rect>
-  <text x="251" y="154" class="vr-math" fill="#3730a3" font-size="14">σ</text>
+  <rect x="237" y="128" width="28" height="44" rx="3" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"></rect>
+  <text x="251" y="155" class="vr-math" fill="#3730a3" font-size="14">σ</text>
 
   <!-- μ → sample node -->
-  <line x1="269" y1="99" x2="334" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
+  <line x1="269" y1="92" x2="334" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
 
   <!-- σ → sample node -->
   <line x1="269" y1="149" x2="334" y2="130" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
@@ -2117,9 +2058,7 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 
   <!-- Decoder trapezoid -->
   <polygon points="515,95 625,82 625,158 515,145" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" stroke-linejoin="round"></polygon>
-  <text x="565" y="118" class="vr-math" fill="#047857" font-size="13">g</text>
-  <text x="574" y="124" font-size="8" fill="#047857" font-style="italic" font-family="'Times New Roman', serif">φ</text>
-  <text x="583" y="118" class="vr-math" fill="#047857" font-size="13">(z)</text>
+  <text x="570" y="118" class="vr-math" fill="#047857" font-size="15">g<tspan dy="4" font-size="10">φ</tspan><tspan dy="-4">(z)</tspan></text>
   <text x="570" y="135" class="vr-label" fill="#047857">Decoder</text>
 
   <!-- Arrow decoder → x' -->
@@ -2134,11 +2073,11 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 
   <!-- Loss L -->
   <rect x="730" y="95" width="48" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"></rect>
-  <text x="754" y="118" class="vr-math" fill="#92400e" font-size="15" font-weight="700">L</text>
-  <text x="754" y="86" class="vr-label" fill="#92400e">loss</text>
+  <text x="754" y="125" class="vr-math" fill="#92400e" font-size="15" font-weight="700">L</text>
+  <text x="754" y="160" class="vr-label" fill="#92400e">loss</text>
 
   <!-- ===== BACKPROP PATH (RED): single continuous line from L backward, blocked at sample ===== -->
-  <path d="M 748,95 L 748,72 L 388,72" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#arrBackR)" class="grad-back"></path>
+  <path d="M 754,95 L 754,72 L 388,72" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#arrBackR)" class="grad-back"></path>
 
   <!-- Big red X at end of backprop line, above sample circle -->
   <line x1="368" y1="62" x2="388" y2="82" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"></line>
@@ -2167,6 +2106,7 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
   <!-- Section label -->
   <text x="30" y="273" class="vr-section" fill="#047857">Solution: reparameterization trick — z = μ + σ · ε</text>
 
+  <g transform="translate(0,12)">
   <!-- Forward pass row at y=335 -->
 
   <!-- x input -->
@@ -2178,17 +2118,15 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 
   <!-- Encoder trapezoid -->
   <polygon points="88,295 195,308 195,362 88,375" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5" stroke-linejoin="round"></polygon>
-  <text x="136" y="333" class="vr-math" fill="#3730a3" font-size="13">f</text>
-  <text x="144" y="339" font-size="8" fill="#3730a3" font-style="italic" font-family="'Times New Roman', serif">θ</text>
-  <text x="153" y="333" class="vr-math" fill="#3730a3" font-size="13">(x)</text>
+  <text x="142" y="333" class="vr-math" fill="#3730a3" font-size="15">f<tspan dy="4" font-size="10">θ</tspan><tspan dy="-4">(x)</tspan></text>
   <text x="142" y="350" class="vr-label" fill="#6366f1">Encoder</text>
 
   <!-- Encoder → μ (upper branch) -->
   <line x1="199" y1="320" x2="238" y2="307" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
 
   <!-- μ rect -->
-  <rect x="242" y="285" width="28" height="48" rx="3" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"></rect>
-  <text x="256" y="314" class="vr-math" fill="#3730a3" font-size="14">μ</text>
+  <rect x="242" y="289" width="28" height="44" rx="3" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"></rect>
+  <text x="256" y="316" class="vr-math" fill="#3730a3" font-size="14">μ</text>
 
   <!-- Encoder → σ (lower branch) -->
   <line x1="199" y1="350" x2="238" y2="363" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"></line>
@@ -2235,9 +2173,7 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 
   <!-- Decoder trapezoid -->
   <polygon points="560,308 670,295 670,375 560,362" fill="#d1fae5" stroke="#10b981" stroke-width="1.5" stroke-linejoin="round"></polygon>
-  <text x="610" y="333" class="vr-math" fill="#047857" font-size="13">g</text>
-  <text x="619" y="339" font-size="8" fill="#047857" font-style="italic" font-family="'Times New Roman', serif">φ</text>
-  <text x="628" y="333" class="vr-math" fill="#047857" font-size="13">(z)</text>
+  <text x="615" y="333" class="vr-math" fill="#047857" font-size="15">g<tspan dy="4" font-size="10">φ</tspan><tspan dy="-4">(z)</tspan></text>
   <text x="615" y="350" class="vr-label" fill="#047857">Decoder</text>
 
   <!-- Arrow decoder → x' -->
@@ -2252,20 +2188,20 @@ p(\mathbf{x}) = \frac{p(\mathbf{x}, \mathbf{z})}{p(\mathbf{z} \mid \mathbf{x})}
 
   <!-- Loss L -->
   <rect x="775" y="310" width="48" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"></rect>
-  <text x="799" y="333" class="vr-math" fill="#92400e" font-size="15" font-weight="700">L</text>
-  <text x="799" y="301" class="vr-label" fill="#92400e">loss</text>
+  <text x="799" y="340" class="vr-math" fill="#92400e" font-size="15" font-weight="700">L</text>
+  <text x="799" y="375" class="vr-label" fill="#92400e">loss</text>
 
   <!-- ===== BACKPROP PATH (GREEN): single continuous line from L backward through all components ===== -->
-  <path d="M 793,310 L 793,280 L 58,280" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#arrBackG)" class="grad-back"></path>
+  <path d="M 799,310 L 799,280 L 58,280" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5,3" fill="none" marker-end="url(#arrBackG)" class="grad-back"></path>
 
   <!-- Green checkmark at the encoder side -->
   <rect x="44" y="276" width="14" height="14" rx="3" fill="#10b981"></rect>
   <text x="51" y="287" font-size="11" fill="white" text-anchor="middle" font-weight="700">✓</text>
 
-  <!-- Backprop label above the green path -->
+  </g>
 
   <!-- Explanation below the row -->
-  <text x="450" y="525" font-size="11" fill="#047857" text-anchor="middle" font-weight="700">
+  <text x="450" y="526" font-size="11" fill="#047857" text-anchor="middle" font-weight="700">
     ✓ z = μ + σ·ε is deterministic w.r.t. θ → ∂L/∂θ is well-defined → we can train the encoder!
   </text>
 
@@ -2681,23 +2617,24 @@ if (outputEl) {{
 <div id="fig-resnet-vae-arch" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-resnet-vae-arch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<svg id="resnet-vae-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 760 360" style="width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="resnet-vae-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 760 352" style="width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
-    <marker id="ra" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse">
+    <marker id="ra" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" markerunits="userSpaceOnUse" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#475569"></path></marker>
-    <marker id="ri" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse">
+    <marker id="ri" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" markerunits="userSpaceOnUse" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#6366f1"></path></marker>
-    <marker id="rg" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="5" markerheight="5" orient="auto-start-reverse">
+    <marker id="rg" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" markerunits="userSpaceOnUse" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#10b981"></path></marker>
   </defs>
 
-  <rect width="760" height="360" rx="10" fill="#f8fafc" stroke="#e2e8f0"></rect>
+  <rect x="0.5" y="0.5" width="759" height="351" rx="10" fill="#f8fafc" stroke="#e2e8f0"></rect>
 
   <!-- Title -->
   <text x="380" y="22" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">ResNet VAE Architecture</text>
 
   <!-- Center line y=175 -->
 
+  <g transform="translate(50,8)">
   <!-- ===== ENCODER TRAPEZOID ===== -->
   <!-- Trapezoidal outline (encoder) -->
   <path d="M28,65 L28,285 L268,235 L268,115 Z" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1" opacity="0.5"></path>
@@ -2705,54 +2642,54 @@ if (outputEl) {{
 
   <!-- Input block -->
   <rect x="34" y="75" width="36" height="200" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"></rect>
-  <text x="52" y="180" font-size="10" fill="#1e40af" text-anchor="middle" font-weight="600" transform="rotate(-90,52,175)">Input</text>
+  <text x="52" y="180" font-size="12" fill="#1e40af" text-anchor="middle" font-weight="600" transform="rotate(-90,52,175)">Input</text>
 
   <!-- Encoder Block 1 (tall) -->
   <rect x="92" y="85" width="40" height="180" rx="4" fill="#818cf8" stroke="#6366f1" stroke-width="1.5"></rect>
-  <text x="112" y="180" font-size="9" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,112,175)">ResBlock</text>
+  <text x="112" y="180" font-size="11" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,112,175)">ResBlock</text>
   <!-- Skip arc over block 1 -->
-  <path d="M92,90 C80,60 124,60 132,90" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
+  <path d="M98,84 C98,61 126,61 126,83" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
 
   <!-- Arrow -->
   <line x1="138" y1="175" x2="152" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- Encoder Block 2 (medium) -->
   <rect x="158" y="110" width="40" height="130" rx="4" fill="#818cf8" stroke="#6366f1" stroke-width="1.5"></rect>
-  <text x="178" y="180" font-size="9" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,178,175)">ResBlock</text>
+  <text x="178" y="180" font-size="11" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,178,175)">ResBlock</text>
   <!-- Skip arc over block 2 -->
-  <path d="M158,115 C146,85 190,85 198,115" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
+  <path d="M164,109 C164,86 192,86 192,108" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
 
   <!-- Arrow -->
   <line x1="204" y1="175" x2="218" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- Encoder Block 3 (short) -->
   <rect x="224" y="135" width="40" height="80" rx="4" fill="#818cf8" stroke="#6366f1" stroke-width="1.5"></rect>
-  <text x="244" y="180" font-size="9" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,244,175)">ResBlock</text>
+  <text x="244" y="180" font-size="11" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,244,175)">ResBlock</text>
   <!-- Skip arc over block 3 -->
-  <path d="M224,140 C212,110 256,110 264,140" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
+  <path d="M230,134 C230,111 258,111 258,133" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
 
   <!-- Arrow to z -->
   <line x1="270" y1="175" x2="296" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- Dimension labels under encoder blocks -->
-  <text x="52" y="292" font-size="9" fill="#94a3b8" text-anchor="middle">28×28</text>
-  <text x="112" y="282" font-size="9" fill="#94a3b8" text-anchor="middle">14×14</text>
-  <text x="178" y="256" font-size="9" fill="#94a3b8" text-anchor="middle">7×7</text>
-  <text x="244" y="232" font-size="9" fill="#94a3b8" text-anchor="middle">7×7</text>
+  <text x="52" y="300" font-size="11" fill="#64748b" text-anchor="middle">28×28</text>
+  <text x="112" y="300" font-size="11" fill="#64748b" text-anchor="middle">14×14</text>
+  <text x="178" y="300" font-size="11" fill="#64748b" text-anchor="middle">7×7</text>
+  <text x="244" y="300" font-size="11" fill="#64748b" text-anchor="middle">7×7</text>
 
   <!-- ===== LATENT Z ===== -->
   <rect x="302" y="150" width="56" height="50" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"></rect>
   <text x="330" y="172" font-size="16" fill="#92400e" text-anchor="middle" font-weight="700" font-style="italic" font-family="'Times New Roman','Georgia',serif">z</text>
-  <text x="330" y="188" font-size="9" fill="#92400e" text-anchor="middle">1×7×7</text>
-  <text x="330" y="214" font-size="9" fill="#92400e" text-anchor="middle" font-weight="600">μ + σ·ε</text>
+  <text x="330" y="188" font-size="11" fill="#92400e" text-anchor="middle">1×7×7</text>
+  <text x="330" y="214" font-size="11" fill="#92400e" text-anchor="middle" font-weight="600">μ + σ·ε</text>
 
   <!-- Arrow z to decoder -->
   <line x1="364" y1="175" x2="390" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- ===== RED "NO SKIP" between encoder and decoder ===== -->
   <path d="M270,100 Q330,50 390,100" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" opacity="0.6"></path>
-  <rect x="305" y="56" width="50" height="16" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="0.7"></rect>
-  <text x="330" y="67" font-size="8" fill="#dc2626" text-anchor="middle" font-weight="700">no skip ✗</text>
+  <rect x="300" y="66" width="60" height="18" rx="3" fill="#fef2f2" stroke="#fca5a5" stroke-width="0.7"></rect>
+  <text x="330" y="79" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="700">no skip ✗</text>
 
   <!-- ===== DECODER TRAPEZOID ===== -->
   <path d="M392,115 L392,235 L632,285 L632,65 Z" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="1" opacity="0.5"></path>
@@ -2760,49 +2697,50 @@ if (outputEl) {{
 
   <!-- Decoder Block 1 (short) -->
   <rect x="396" y="135" width="40" height="80" rx="4" fill="#34d399" stroke="#10b981" stroke-width="1.5"></rect>
-  <text x="416" y="180" font-size="9" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,416,175)">ResBlock</text>
+  <text x="416" y="180" font-size="11" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,416,175)">ResBlock</text>
   <!-- Skip arc -->
-  <path d="M396,140 C384,110 428,110 436,140" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rg)"></path>
+  <path d="M402,134 C402,111 430,111 430,133" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rg)"></path>
 
   <!-- Arrow -->
   <line x1="442" y1="175" x2="456" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- Decoder Block 2 (medium) -->
   <rect x="462" y="110" width="40" height="130" rx="4" fill="#34d399" stroke="#10b981" stroke-width="1.5"></rect>
-  <text x="482" y="180" font-size="9" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,482,175)">ResBlock</text>
+  <text x="482" y="180" font-size="11" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,482,175)">ResBlock</text>
   <!-- Skip arc -->
-  <path d="M462,115 C450,85 494,85 502,115" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rg)"></path>
+  <path d="M468,109 C468,86 496,86 496,108" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rg)"></path>
 
   <!-- Arrow -->
   <line x1="508" y1="175" x2="522" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- Decoder Block 3 (tall) -->
   <rect x="528" y="85" width="40" height="180" rx="4" fill="#34d399" stroke="#10b981" stroke-width="1.5"></rect>
-  <text x="548" y="180" font-size="9" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,548,175)">ResBlock</text>
+  <text x="548" y="180" font-size="11" fill="white" text-anchor="middle" font-weight="600" transform="rotate(-90,548,175)">ResBlock</text>
   <!-- Skip arc -->
-  <path d="M528,90 C516,60 560,60 568,90" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rg)"></path>
+  <path d="M534,84 C534,61 562,61 562,83" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#rg)"></path>
 
   <!-- Arrow to output -->
   <line x1="574" y1="175" x2="588" y2="175" stroke="#475569" stroke-width="1.5" marker-end="url(#ra)"></line>
 
   <!-- Output block -->
   <rect x="594" y="75" width="36" height="200" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"></rect>
-  <text x="612" y="180" font-size="10" fill="#047857" text-anchor="middle" font-weight="600" transform="rotate(-90,612,175)">Output</text>
+  <text x="612" y="180" font-size="12" fill="#047857" text-anchor="middle" font-weight="600" transform="rotate(-90,612,175)">Output</text>
 
   <!-- Dimension labels under decoder blocks -->
-  <text x="416" y="232" font-size="9" fill="#94a3b8" text-anchor="middle">7×7</text>
-  <text x="482" y="256" font-size="9" fill="#94a3b8" text-anchor="middle">14×14</text>
-  <text x="548" y="282" font-size="9" fill="#94a3b8" text-anchor="middle">28×28</text>
-  <text x="612" y="292" font-size="9" fill="#94a3b8" text-anchor="middle">28×28</text>
+  <text x="416" y="300" font-size="11" fill="#64748b" text-anchor="middle">7×7</text>
+  <text x="482" y="300" font-size="11" fill="#64748b" text-anchor="middle">14×14</text>
+  <text x="548" y="300" font-size="11" fill="#64748b" text-anchor="middle">28×28</text>
+  <text x="612" y="300" font-size="11" fill="#64748b" text-anchor="middle">28×28</text>
+
+  </g>
 
   <!-- ===== LEGEND ===== -->
-  <g transform="translate(30,310)">
-    <path d="M0,8 C-4,-4 20,-4 24,8" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
-    <text x="32" y="12" font-size="10" fill="#475569">Residual skip connection (within each block)</text>
-
-    <path d="M340,8 Q370,-5 400,8" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" opacity="0.6"></path>
-    <text x="340" y="2" font-size="8" fill="#dc2626" text-anchor="middle">✗</text>
-    <text x="408" y="12" font-size="10" fill="#475569">No encoder → decoder skip (decoder works from z alone)</text>
+  <g transform="translate(40,322)">
+    <path d="M0,10 C0,-8 28,-8 28,9" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#ri)"></path>
+    <text x="40" y="9" font-size="11" fill="#475569">Residual skip connection (within each block)</text>
+    <path d="M318,10 Q344,-8 370,10" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,3" opacity="0.6"></path>
+    <text x="344" y="6" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">✗</text>
+    <text x="380" y="9" font-size="11" fill="#475569">No encoder → decoder skip (decoder works from z alone)</text>
   </g>
 </svg>
 </div>
@@ -2820,11 +2758,11 @@ Figure&nbsp;7: The ResNet VAE architecture. The encoder compresses 1×28×28 ima
 <div id="fig-resblock-detail" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-resblock-detail-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<svg id="resblock-detail-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 540 210" style="width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="resblock-detail-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 540 210" style="width:100%;max-width:720px;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
-    <marker id="rb-a" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+    <marker id="rb-a" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" markerunits="userSpaceOnUse" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#475569"></path></marker>
-    <marker id="rb-ai" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse">
+    <marker id="rb-ai" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" markerunits="userSpaceOnUse" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#6366f1"></path></marker>
   </defs>
 
@@ -2841,48 +2779,48 @@ Figure&nbsp;7: The ResNet VAE architecture. The encoder compresses 1×28×28 ima
   <text x="40" y="107" font-size="14" fill="#1e40af" text-anchor="middle" font-weight="600" font-family="'Times New Roman','Georgia',serif" font-style="italic">x</text>
 
   <!-- Arrow to fork -->
-  <line x1="66" y1="102" x2="84" y2="102" stroke="#475569" stroke-width="1.5"></line>
+  <line x1="61" y1="102" x2="86" y2="102" stroke="#475569" stroke-width="1.5"></line>
 
   <!-- Fork dot -->
   <circle cx="88" cy="102" r="3" fill="#475569"></circle>
 
   <!-- ===== IDENTITY PATH (top) ===== -->
-  <line x1="88" y1="102" x2="88" y2="62" stroke="#6366f1" stroke-width="2"></line>
+  <line x1="88" y1="99" x2="88" y2="62" stroke="#6366f1" stroke-width="2" stroke-dasharray="6,3"></line>
   <line x1="88" y1="62" x2="432" y2="62" stroke="#6366f1" stroke-width="2" stroke-dasharray="6,3"></line>
   <line x1="432" y1="62" x2="432" y2="88" stroke="#6366f1" stroke-width="2" marker-end="url(#rb-ai)"></line>
 
   <!-- Identity label -->
-  <rect x="220" y="46" width="60" height="16" rx="3" fill="#eef2ff"></rect>
-  <text x="250" y="57" font-size="10" fill="#6366f1" text-anchor="middle" font-weight="600" font-style="italic">identity</text>
+  <rect x="228" y="53" width="64" height="18" rx="3" fill="#eef2ff"></rect>
+  <text x="260" y="65.5" font-size="10" fill="#6366f1" text-anchor="middle" font-weight="600" font-style="italic">identity</text>
 
   <!-- ===== TRANSFORM PATH F(x) (bottom) ===== -->
   <line x1="88" y1="102" x2="88" y2="142" stroke="#475569" stroke-width="1.5"></line>
-  <line x1="88" y1="142" x2="108" y2="142" stroke="#475569" stroke-width="1.5" marker-end="url(#rb-a)"></line>
+  <line x1="88" y1="142" x2="112" y2="142" stroke="#475569" stroke-width="1.5" marker-end="url(#rb-a)"></line>
 
   <!-- Block 1: GN → SiLU → Conv -->
   <rect x="114" y="122" width="130" height="40" rx="5" fill="#c7d2fe" stroke="#818cf8" stroke-width="1.5"></rect>
   <text x="179" y="146" font-size="11" fill="#3730a3" text-anchor="middle" font-weight="600">GN → SiLU → Conv</text>
 
   <!-- Arrow between blocks -->
-  <line x1="250" y1="142" x2="268" y2="142" stroke="#475569" stroke-width="1.5" marker-end="url(#rb-a)"></line>
+  <line x1="245" y1="142" x2="272" y2="142" stroke="#475569" stroke-width="1.5" marker-end="url(#rb-a)"></line>
 
   <!-- Block 2: GN → SiLU → Conv -->
   <rect x="274" y="122" width="130" height="40" rx="5" fill="#c7d2fe" stroke="#818cf8" stroke-width="1.5"></rect>
   <text x="339" y="146" font-size="11" fill="#3730a3" text-anchor="middle" font-weight="600">GN → SiLU → Conv</text>
 
   <!-- Arrow from block 2 up to merge -->
-  <line x1="410" y1="142" x2="432" y2="142" stroke="#475569" stroke-width="1.5"></line>
-  <line x1="432" y1="142" x2="432" y2="116" stroke="#475569" stroke-width="1.5"></line>
+  <line x1="405" y1="142" x2="432" y2="142" stroke="#475569" stroke-width="1.5"></line>
+  <line x1="432" y1="142" x2="432" y2="117" stroke="#475569" stroke-width="1.5" marker-end="url(#rb-a)"></line>
 
   <!-- F(x) label -->
   <text x="260" y="178" font-size="10" fill="#64748b" text-anchor="middle" font-style="italic">F(x)</text>
 
   <!-- ===== MERGE ⊕ ===== -->
   <circle cx="432" cy="102" r="13" fill="white" stroke="#6366f1" stroke-width="2"></circle>
-  <text x="432" y="107" font-size="16" fill="#6366f1" text-anchor="middle" font-weight="700">+</text>
+  <path d="M426,102 H438 M432,96 V108" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"></path>
 
   <!-- Arrow to output -->
-  <line x1="450" y1="102" x2="472" y2="102" stroke="#475569" stroke-width="2" marker-end="url(#rb-a)"></line>
+  <line x1="446" y1="102" x2="476" y2="102" stroke="#475569" stroke-width="1.5" marker-end="url(#rb-a)"></line>
 
   <!-- Output -->
   <rect x="478" y="82" width="44" height="40" rx="5" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"></rect>
@@ -3308,13 +3246,13 @@ if (outputEl) {{
 <div id="fig-smooth-space" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-smooth-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<svg id="vae-smooth-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 600 450" style="max-width:600px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="vae-smooth-svg" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 600 474" style="max-width:600px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
     <style>
       .vs-title { font-size: 15px; font-weight: 700; fill: #334155; text-anchor: middle; }
-      .vs-label { font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .vs-label { font-size: 12px; fill: #64748b; text-anchor: middle; }
       .vs-axis  { stroke: #cbd5e1; stroke-width: 1; }
-      .vs-annot { font-size: 10px; fill: #047857; font-weight: 600; text-anchor: middle; }
+      .vs-annot { font-size: 12px; fill: #047857; font-weight: 600; text-anchor: middle; }
     </style>
     <!-- Smooth radial gradients for class blobs -->
     <radialgradient id="blob0" cx="50%" cy="50%" r="50%">
@@ -3340,7 +3278,7 @@ if (outputEl) {{
   </defs>
 
   <!-- Background -->
-  <rect width="600" height="450" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
+  <rect width="600" height="474" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"></rect>
 
   <!-- Title -->
   <text x="300" y="28" class="vs-title">VAE Latent Space — Smooth &amp; Continuous</text>
@@ -3348,12 +3286,12 @@ if (outputEl) {{
   <!-- Axes -->
   <line x1="50" y1="390" x2="560" y2="390" class="vs-axis"></line>
   <line x1="50" y1="45" x2="50" y2="390" class="vs-axis"></line>
-  <text x="305" y="408" class="vs-label">z₁</text>
+  <text x="305" y="412" class="vs-label">z₁</text>
   <text x="28" y="218" class="vs-label" transform="rotate(-90,28,218)">z₂</text>
 
   <!-- Smooth background blobs (overlapping for continuity) -->
-  <circle cx="160" cy="130" r="90" fill="url(#blob0)"></circle>
-  <circle cx="400" cy="110" r="85" fill="url(#blob1)"></circle>
+  <circle cx="158" cy="126" r="84" fill="url(#blob0)"></circle>
+  <circle cx="403" cy="110" r="68" fill="url(#blob1)"></circle>
   <circle cx="130" cy="290" r="80" fill="url(#blob2)"></circle>
   <circle cx="420" cy="310" r="85" fill="url(#blob3)"></circle>
   <circle cx="280" cy="220" r="95" fill="url(#blob4)"></circle>
@@ -3427,11 +3365,8 @@ if (outputEl) {{
   </g>
 
   <!-- "Decoded output" preview box -->
-  <rect x="470" y="415" width="110" height="25" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"></rect>
-  <text x="525" y="432" font-size="9" fill="#64748b" text-anchor="middle">Decoded preview</text>
+  <text x="515" y="461" font-size="11" fill="#64748b" text-anchor="middle">Decoded preview</text>
 
-  <rect id="vs-preview-box" x="470" y="370" width="110" height="42" rx="6" stroke="#cbd5e1" stroke-width="1">
-  </rect>
   <!-- Gradient fill for the preview (updated dynamically) -->
   <defs>
     <lineargradient id="previewGrad" x1="0" y1="0" x2="1" y2="1">
@@ -3440,22 +3375,22 @@ if (outputEl) {{
       <stop id="pg-stop3" offset="100%" stop-color="#818cf8"></stop>
     </lineargradient>
   </defs>
-  <rect x="470" y="370" width="110" height="42" rx="6" fill="url(#previewGrad)" opacity="0.8"></rect>
+  <rect id="vs-preview-box" x="460" y="402" width="110" height="44" rx="6" fill="url(#previewGrad)" stroke="#fff" stroke-width="2"></rect>
 
   <!-- Annotation -->
-  <rect x="90" y="418" width="280" height="22" rx="4" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="0.5"></rect>
-  <text x="230" y="433" class="vs-annot">Nearby points → similar outputs</text>
+  <rect x="65" y="428" width="280" height="26" rx="4" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="0.5"></rect>
+  <text x="205" y="445" class="vs-annot">Nearby points → similar outputs</text>
 
   <!-- Annotation arrow from crosshair to preview -->
-  <line id="vs-link-line" x1="290" y1="180" x2="470" y2="391" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"></line>
+  <line id="vs-link-line" x1="290" y1="180" x2="515" y2="402" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"></line>
 
   <!-- Legend -->
-  <g transform="translate(65, 403)">
-    <circle cx="0" cy="0" r="4" fill="#f43f5e"></circle> <text x="8" y="4" font-size="9" fill="#475569">0</text>
-    <circle cx="30" cy="0" r="4" fill="#3b82f6"></circle> <text x="38" y="4" font-size="9" fill="#475569">1</text>
-    <circle cx="60" cy="0" r="4" fill="#10b981"></circle> <text x="68" y="4" font-size="9" fill="#475569">2</text>
-    <circle cx="90" cy="0" r="4" fill="#f59e0b"></circle> <text x="98" y="4" font-size="9" fill="#475569">3</text>
-    <circle cx="120" cy="0" r="4" fill="#6366f1"></circle> <text x="128" y="4" font-size="9" fill="#475569">4</text>
+  <g transform="translate(65, 410)">
+    <circle cx="0" cy="0" r="4" fill="#f43f5e"></circle> <text x="8" y="4" font-size="11" fill="#475569">0</text>
+    <circle cx="30" cy="0" r="4" fill="#3b82f6"></circle> <text x="38" y="4" font-size="11" fill="#475569">1</text>
+    <circle cx="60" cy="0" r="4" fill="#10b981"></circle> <text x="68" y="4" font-size="11" fill="#475569">2</text>
+    <circle cx="90" cy="0" r="4" fill="#f59e0b"></circle> <text x="98" y="4" font-size="11" fill="#475569">3</text>
+    <circle cx="120" cy="0" r="4" fill="#6366f1"></circle> <text x="128" y="4" font-size="11" fill="#475569">4</text>
   </g>
 
   <script type="text/javascript">
@@ -3531,6 +3466,21 @@ if (outputEl) {{
         stop2.setAttribute('stop-color', 'rgb(' + c2.join(',') + ')');
         stop3.setAttribute('stop-color', 'rgb(' + c3.join(',') + ')');
       }
+
+      // Drift through the latent space until the reader takes over
+      var hovering = false, t0 = null;
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function drift(ts) {
+        if (t0 === null) t0 = ts;
+        if (!hovering) {
+          var a = (ts - t0) / 1000 * 0.45;
+          moveTo(280 + 150 * Math.sin(a), 212 + 95 * Math.sin(2 * a + 0.6));
+        }
+        requestAnimationFrame(drift);
+      }
+      if (!still) requestAnimationFrame(drift);
+      svg.addEventListener('mouseenter', function() { hovering = true; });
+      svg.addEventListener('mouseleave', function() { hovering = false; });
 
       // Follow mouse movement across the SVG
       svg.style.cursor = 'crosshair';
@@ -3835,15 +3785,15 @@ if (outputEl) {{
   <defs>
     <style>
       .lh-title { font-size: 15px; font-weight: 700; fill: #334155; text-anchor: middle; }
-      .lh-label { font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .lh-label { font-size: 12px; fill: #64748b; text-anchor: middle; }
       .lh-axis  { stroke: #cbd5e1; stroke-width: 1; }
       .lh-point { }
-      .lh-arrow-label { font-size: 9px; fill: #dc2626; font-weight: 600; }
-      .lh-legend-text { font-size: 10px; fill: #475569; }
+      .lh-arrow-label { font-size: 11px; fill: #dc2626; font-weight: 600; }
+      .lh-legend-text { font-size: 11px; fill: #475569; }
       .hole-icon  { font-size: 18px; text-anchor: middle; fill: #dc2626; }
-      .hole-label { font-size: 9px; fill: #dc2626; text-anchor: middle; font-weight: 600; }
+      .hole-label { font-size: 10px; fill: #dc2626; text-anchor: middle; font-weight: 600; }
       @keyframes blinkHole {
-        0%, 100% { opacity: 0.15; }
+        0%, 100% { opacity: 0.35; }
         50%      { opacity: 1; }
       }
       .hole-blink {
@@ -3927,34 +3877,32 @@ if (outputEl) {{
 
   <!-- Hole regions (blinking labels) -->
   <g class="hole-blink">
-    <circle cx="250" cy="130" r="28" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
-    <text x="250" y="127" class="hole-icon">✗</text>
-    <text x="250" y="145" class="hole-label">Undefined region</text>
+    <circle cx="250" cy="143" r="43" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
+    <text x="250" y="142" class="hole-icon">✗</text>
+    <text x="250" y="159" class="hole-label">Undefined region</text>
   </g>
   <g class="hole-blink hole-blink-delay1">
-    <circle cx="370" cy="240" r="32" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
-    <text x="370" y="237" class="hole-icon">✗</text>
-    <text x="370" y="255" class="hole-label">No training data</text>
+    <circle cx="372" cy="246" r="42" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
+    <text x="372" y="245" class="hole-icon">✗</text>
+    <text x="372" y="262" class="hole-label">No training data</text>
   </g>
   <g class="hole-blink hole-blink-delay2">
-    <circle cx="200" cy="330" r="25" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
-    <text x="200" y="327" class="hole-icon" font-size="16">✗</text>
-    <text x="200" y="345" class="hole-label">Undefined</text>
+    <circle cx="225" cy="316" r="33" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
+    <text x="225" y="315" class="hole-icon" font-size="16">✗</text>
+    <text x="225" y="331" class="hole-label">Undefined</text>
   </g>
   <g class="hole-blink hole-blink-delay3">
-    <circle cx="500" cy="180" r="26" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
-    <text x="500" y="177" class="hole-icon" font-size="16">✗</text>
-    <text x="500" y="195" class="hole-label">Undefined</text>
+    <circle cx="500" cy="186" r="33" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"></circle>
+    <text x="500" y="185" class="hole-icon" font-size="16">✗</text>
+    <text x="500" y="201" class="hole-label">Undefined</text>
   </g>
 
   <!-- Arrow pointing at holes -->
-  <line x1="250" y1="60" x2="250" y2="100" stroke="#dc2626" stroke-width="1.5" marker-end="url(#redArrow)"></line>
+  <line x1="250" y1="60" x2="250" y2="97" stroke="#dc2626" stroke-width="1.5" marker-end="url(#redArrow)"></line>
   <text x="250" y="55" class="lh-arrow-label" text-anchor="middle">Gaps → poor generation</text>
 
-  <line x1="530" y1="165" x2="528" y2="172" stroke="#dc2626" stroke-width="1.5" marker-end="url(#redArrow)"></line>
-
   <!-- Legend -->
-  <g transform="translate(475, 350)">
+  <g transform="translate(424, 381)">
     <circle cx="0" cy="0" r="4" fill="#f43f5e"></circle> <text x="8" y="4" class="lh-legend-text">0</text>
     <circle cx="30" cy="0" r="4" fill="#3b82f6"></circle> <text x="38" y="4" class="lh-legend-text">1</text>
     <circle cx="60" cy="0" r="4" fill="#10b981"></circle> <text x="68" y="4" class="lh-legend-text">2</text>
@@ -4042,12 +3990,12 @@ if (outputEl) {{
   <defs>
     <style>
       .ca-title { font-size: 15px; font-weight: 700; fill: #334155; text-anchor: middle; }
-      .ca-label { font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .ca-label { font-size: 12px; fill: #64748b; text-anchor: middle; }
       .ca-axis  { stroke: #cbd5e1; stroke-width: 1; }
       .ca-annot { font-size: 10px; fill: #475569; font-weight: 600; text-anchor: middle; }
       .ca-legend-text { font-size: 10px; fill: #475569; }
-      .ca-mu { font-size: 11px; font-weight: 700; text-anchor: middle; }
-      .ca-formula { font-size: 10px; fill: #334155; text-anchor: middle; font-style: italic;
+      .ca-mu { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .ca-formula { font-size: 13px; fill: #334155; text-anchor: middle; font-style: italic;
                     font-family: 'Times New Roman', 'Georgia', serif; }
       @keyframes ca-pulse {
         0%, 100% { r: 3.5; opacity: 1; }
@@ -4171,27 +4119,27 @@ if (outputEl) {{
   <!-- Class 0 mean -->
   <line x1="133" y1="104" x2="147" y2="118" stroke="#f43f5e" stroke-width="2.5"></line>
   <line x1="147" y1="104" x2="133" y2="118" stroke="#f43f5e" stroke-width="2.5"></line>
-  <text x="100" y="72" class="ca-mu" fill="#f43f5e">μ₀</text>
+  <text x="217" y="114" class="ca-mu" fill="#f43f5e">μ₀</text>
 
   <!-- Class 1 mean -->
   <line x1="413" y1="93" x2="427" y2="107" stroke="#3b82f6" stroke-width="2.5"></line>
   <line x1="427" y1="93" x2="413" y2="107" stroke="#3b82f6" stroke-width="2.5"></line>
-  <text x="455" y="74" class="ca-mu" fill="#3b82f6">μ₁</text>
+  <text x="487" y="104" class="ca-mu" fill="#3b82f6">μ₁</text>
 
   <!-- Class 2 mean -->
   <line x1="133" y1="273" x2="147" y2="287" stroke="#10b981" stroke-width="2.5"></line>
   <line x1="147" y1="273" x2="133" y2="287" stroke="#10b981" stroke-width="2.5"></line>
-  <text x="100" y="258" class="ca-mu" fill="#10b981">μ₂</text>
+  <text x="212" y="284" class="ca-mu" fill="#10b981">μ₂</text>
 
   <!-- Class 3 mean -->
   <line x1="433" y1="293" x2="447" y2="307" stroke="#f59e0b" stroke-width="2.5"></line>
   <line x1="447" y1="293" x2="433" y2="307" stroke="#f59e0b" stroke-width="2.5"></line>
-  <text x="478" y="280" class="ca-mu" fill="#f59e0b">μ₃</text>
+  <text x="507" y="304" class="ca-mu" fill="#f59e0b">μ₃</text>
 
   <!-- Class 4 mean -->
   <line x1="283" y1="193" x2="297" y2="207" stroke="#6366f1" stroke-width="2.5"></line>
   <line x1="297" y1="193" x2="283" y2="207" stroke="#6366f1" stroke-width="2.5"></line>
-  <text x="325" y="178" class="ca-mu" fill="#6366f1">μ₄</text>
+  <text x="373" y="204" class="ca-mu" fill="#6366f1">μ₄</text>
 
   <!-- ===== New samples (pulsing stars) ===== -->
   <!-- Samples from class 0 -->
@@ -4216,10 +4164,10 @@ if (outputEl) {{
 
   <!-- ===== Annotation: formula ===== -->
   <rect x="160" y="420" width="280" height="24" rx="5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="0.7"></rect>
-  <text x="300" y="436" class="ca-formula" font-size="11">z ~ N(μ_c , Σ_c)  — sample where class c lives</text>
+  <text x="300" y="436" class="ca-formula" font-size="11">z ~ N(μ<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3">​</tspan>, Σ<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3">​</tspan>)  — sample where class c lives</text>
 
   <!-- ===== Legend (class colors) ===== -->
-  <g transform="translate(65, 390)">
+  <g transform="translate(65, 392)">
     <circle cx="0" cy="0" r="4" fill="#f43f5e"></circle> <text x="8" y="4" class="ca-legend-text">0</text>
     <circle cx="30" cy="0" r="4" fill="#3b82f6"></circle> <text x="38" y="4" class="ca-legend-text">1</text>
     <circle cx="60" cy="0" r="4" fill="#10b981"></circle> <text x="68" y="4" class="ca-legend-text">2</text>
@@ -4228,15 +4176,15 @@ if (outputEl) {{
   </g>
 
   <!-- Legend: symbol key (bottom-right, below plot area) -->
-  <g transform="translate(310, 390)">
+  <g transform="translate(290, 392)">
     <circle cx="0" cy="0" r="3.5" fill="#94a3b8" opacity="0.5"></circle>
-    <text x="10" y="4" font-size="9" fill="#64748b">Encoded data</text>
+    <text x="10" y="4" font-size="10.5" fill="#64748b">Encoded data</text>
     <circle cx="100" cy="0" r="4" fill="#94a3b8" stroke="white" stroke-width="1.5"></circle>
-    <text x="110" y="4" font-size="9" fill="#64748b">New sample</text>
+    <text x="110" y="4" font-size="10.5" fill="#64748b">New sample</text>
     <g transform="translate(200, 0)">
       <line x1="-5" y1="-5" x2="5" y2="5" stroke="#94a3b8" stroke-width="2"></line>
       <line x1="5" y1="-5" x2="-5" y2="5" stroke="#94a3b8" stroke-width="2"></line>
-      <text x="10" y="4" font-size="9" fill="#64748b">Class mean</text>
+      <text x="10" y="4" font-size="10.5" fill="#64748b">Class mean</text>
     </g>
   </g>
 </svg>

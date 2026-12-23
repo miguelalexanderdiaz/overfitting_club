@@ -1,99 +1,97 @@
-<svg id="encoder-arch-simple" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg"
-     style="width:100%;max-width:500px;display:block;margin:auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="tf-hero" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" width="900" height="380"
+     style="width:100%;max-width:900px;height:auto;display:block;margin:auto;">
   <defs>
-    <marker id="arrow-simple" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="6" markerHeight="6" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
-    </marker>
+    <style>
+      @keyframes tfTok { 0% { transform:translateX(60px);opacity:0 } 3% { transform:translateX(60px);opacity:1 } 8% { transform:translateX(60px) } 16%,20% { transform:translateX(166px) } 27% { transform:translateX(238px) } 37%,53% { transform:translateX(367px) } 62%,64% { transform:translateX(514px) } 72%,75% { transform:translateX(623px) } 82%,84% { transform:translateX(729px) } 93% { transform:translateX(844px);opacity:1 } 97% { transform:translateX(844px);opacity:0 } 100% { transform:translateX(60px);opacity:0 } }
+      @keyframes tfR1 { 0%,30% { offset-distance:0%;opacity:0 } 32% { offset-distance:0%;opacity:1 } 60% { offset-distance:100%;opacity:1 } 62%,100% { offset-distance:100%;opacity:0 } }
+      @keyframes tfR2 { 0%,66% { offset-distance:0%;opacity:0 } 68% { offset-distance:0%;opacity:1 } 80% { offset-distance:100%;opacity:1 } 82%,100% { offset-distance:100%;opacity:0 } }
+      @keyframes tfPop { 0%,30%,100% { transform:none } 10% { transform:scale(1.05) } }
+      @keyframes tfHead { 0%,30% { opacity:1 } 34%,96% { opacity:0 } 100% { opacity:1 } }
+      @keyframes tfDraw { 0% { stroke-dashoffset:1 } 14%,100% { stroke-dashoffset:0 } }
+      #tf-hero .bx { transform-box:fill-box; transform-origin:center }
+      #tf-hero .tk { transform:translateX(60px); opacity:0; animation:tfTok 9s ease-in-out infinite }
+      #tf-hero .r1 { offset-path:path('M272,208 V306 Q272,318 284,318 H502 Q514,318 514,306 V239'); offset-rotate:0deg; opacity:0; animation:tfR1 9s ease-in-out infinite }
+      #tf-hero .r2 { offset-path:path('M564,208 V306 Q564,318 576,318 H717 Q729,318 729,306 V239'); offset-rotate:0deg; opacity:0; animation:tfR2 9s ease-in-out infinite }
+      #tf-hero .hd { opacity:0; animation:tfHead 4.5s linear infinite }
+      #tf-hero .h0 { opacity:1 }
+      #tf-hero .ar { stroke-dasharray:1; animation:tfDraw 4.5s ease-out infinite }
+      #tf-hero .b-emb { animation:tfPop 3s ease-in-out 1.17s infinite }
+      #tf-hero .b-an1 { animation:tfPop 3s ease-in-out 2.31s infinite }
+      #tf-hero .b-ff { animation:tfPop 3s ease-in-out 0.21s infinite }
+      #tf-hero .b-an2 { animation:tfPop 3s ease-in-out 1.11s infinite }
+      #tf-hero .b-out { animation:tfPop 3s ease-in-out 2.1s infinite }
+      #tf-hero .h0,#tf-hero .h0 .ar { animation-delay:-4.5s }
+      #tf-hero .w0 { animation-delay:0s }
+      #tf-hero .h1,#tf-hero .h1 .ar { animation-delay:-3s }
+      #tf-hero .w1 { animation-delay:-3s }
+      #tf-hero .h2,#tf-hero .h2 .ar { animation-delay:-1.5s }
+      #tf-hero .w2 { animation-delay:-6s }
+      @media (prefers-reduced-motion: reduce) { #tf-hero * { animation: none !important; } }
+    </style>
+    <marker id="tf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#64748b"/></marker>
   </defs>
 
-  <!-- Background -->
-  <rect x="0" y="0" width="500" height="600" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-
-  <!-- Encoder Block Boundary (drawn in background) -->
-  <rect x="120" y="100" width="260" height="285" rx="10" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4" />
-  <text x="370" y="115" style="font:italic 600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:end;">Nx Blocks</text>
-
-  <!-- Title -->
-  <text x="250" y="25" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">
-    Transformer Encoder Architecture
-  </text>
-  <text x="250" y="45" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">
-    Simplified Overview
-  </text>
-
-  <!-- Connecting Arrows (drawn before nodes so they sit behind) -->
-  
-  <!-- Inputs to Embeddings -->
-  <path d="M 250,530 L 250,500" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-  
-  <!-- Embeddings to Plus -->
-  <path d="M 250,460 L 250,422" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Positional Encoding to Plus -->
-  <path d="M 310,410 L 262,410" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Plus to Block/MHA -->
-  <path d="M 250,398 L 250,355" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Inside Block: MHA to Add&Norm -->
-  <path d="M 250,305 L 250,275" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Inside Block: Add&Norm to FFN -->
-  <path d="M 250,245 L 250,220" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Inside Block: FFN to Add&Norm 2 -->
-  <path d="M 250,180 L 250,145" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Block to Output -->
-  <path d="M 250,115 L 250,90" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-  <!-- Residual Connections -->
-  <!-- Residual 1 -->
-  <!-- Starts at y=375 (below MHA), ends at Add&Norm1 y=260 -->
-  <path d="M 250,375 L 150,375 A 10 10 0 0 1 140 365 L 140,270 A 10 10 0 0 1 150 260 L 180,260" fill="none" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-  
-  <!-- Residual 2 -->
-  <!-- Starts at y=230 (below FFN), ends at Add&Norm2 y=130 -->
-  <path d="M 250,230 L 150,230 A 10 10 0 0 1 140 220 L 140,140 A 10 10 0 0 1 150 130 L 180,130" fill="none" stroke="#cbd5e1" stroke-width="3" marker-end="url(#arrow-simple)" />
-
-
-  <!-- Nodes -->
-
-  <!-- Output Section -->
-  <rect x="180" y="50" width="140" height="40" rx="6" fill="#bbf7d0" stroke="#10b981" stroke-width="2" />
-  <text x="250" y="75" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#047857;text-anchor:middle;">Encoded Features</text>
-
-  <!-- Add & Norm 2 -->
-  <rect x="180" y="115" width="140" height="30" rx="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
-  <text x="250" y="135" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">Add &amp; Norm</text>
-
-  <!-- Feed Forward -->
-  <rect x="180" y="180" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
-  <text x="250" y="205" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#1d4ed8;text-anchor:middle;">Feed Forward</text>
-
-  <!-- Add & Norm 1 -->
-  <rect x="180" y="245" width="140" height="30" rx="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
-  <text x="250" y="265" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">Add &amp; Norm</text>
-
-  <!-- Multi-Head Attention -->
-  <rect x="180" y="305" width="140" height="50" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="250" y="330" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309;text-anchor:middle;">Multi-Head</text>
-  <text x="250" y="345" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309;text-anchor:middle;">Attention</text>
-
-  <!-- Plus Circle -->
-  <circle cx="250" cy="410" r="12" fill="#fff" stroke="#94a3b8" stroke-width="2" />
-  <text x="250" y="416" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">+</text>
-
-  <!-- Positional Encoding -->
-  <rect x="310" y="390" width="150" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="385" y="415" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309;text-anchor:middle;">Positional Encoding</text>
-
-  <!-- Input Embedding -->
-  <rect x="180" y="460" width="140" height="40" rx="6" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2" />
-  <text x="250" y="485" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#be123c;text-anchor:middle;">Input Embedding</text>
-
-  <!-- Input Section -->
-  <rect x="180" y="530" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" />
-  <text x="250" y="555" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">Inputs</text>
-
+  <rect x="0.5" y="0.5" width="899" height="379" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="450" y="38" text-anchor="middle" style="font:700 22px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">Transformer Encoder Architecture</text>
+  <text x="450" y="62" text-anchor="middle" style="font:italic 400 16px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Simplified Overview</text>
+  <rect x="260" y="100" width="520" height="236" rx="12" fill="none" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <text x="768" y="123" text-anchor="end" style="font:italic 600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Nx Blocks</text>
+  <path d="M98,208 H115" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M214,208 H224" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M251,208 H281" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M451,208 H472" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M554,208 H575" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M669,208 H690" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M770,208 H799" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M272,208 V306 Q272,318 284,318 H502 Q514,318 514,306 V239" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M564,208 V306 Q564,318 576,318 H717 Q729,318 729,306 V239" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <path d="M238,296 V223" fill="none" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#tf-a)"/>
+  <g class="tk w0"><rect x="-10" y="198" width="20" height="20" rx="5" fill="#f43f5e" stroke="#fff" stroke-width="2"/></g><g class="r1 w0"><circle r="8" fill="#f43f5e" stroke="#fff" stroke-width="2"/></g><g class="r2 w0"><circle r="8" fill="#f43f5e" stroke="#fff" stroke-width="2"/></g>
+  <g class="tk w1"><rect x="-10" y="198" width="20" height="20" rx="5" fill="#f59e0b" stroke="#fff" stroke-width="2"/></g><g class="r1 w1"><circle r="8" fill="#f59e0b" stroke="#fff" stroke-width="2"/></g><g class="r2 w1"><circle r="8" fill="#f59e0b" stroke="#fff" stroke-width="2"/></g>
+  <g class="tk w2"><rect x="-10" y="198" width="20" height="20" rx="5" fill="#3b82f6" stroke="#fff" stroke-width="2"/></g><g class="r1 w2"><circle r="8" fill="#3b82f6" stroke="#fff" stroke-width="2"/></g><g class="r2 w2"><circle r="8" fill="#3b82f6" stroke="#fff" stroke-width="2"/></g>
+  <g class="bx b-in">
+    <rect x="22" y="186" width="76" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2.2"/>
+    <text x="60" y="213.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">Inputs</text>
+  </g>
+  <g class="bx b-emb">
+    <rect x="118" y="176" width="96" height="64" rx="8" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2.2"/>
+    <text x="166" y="203.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#be123c">Input</text>
+    <text x="166" y="223.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#be123c">Embedding</text>
+  </g>
+  <circle cx="238" cy="208" r="13" fill="#fff" stroke="#94a3b8" stroke-width="2.2"/>
+  <path d="M231,208 H245 M238,201 V215" fill="none" stroke="#64748b" stroke-width="2.2"/>
+  <rect x="144" y="298" width="104" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <text x="196" y="320" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309">Positional</text>
+  <text x="196" y="340" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309">Encoding</text>
+  <rect x="284" y="140" width="166" height="136" rx="9" fill="#fef9e7" stroke="#d97706" stroke-width="2.2"/>
+  <text x="367" y="162" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309">Multi-Head</text>
+  <text x="367" y="181" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#b45309">Attention</text>
+  <g class="hd h0"><path class="ar" pathLength="1" d="M399,241 Q351,189 303,241" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-opacity="0.54" stroke-linecap="round"/><path class="ar" pathLength="1" d="M399,241 Q367,202 335,241" fill="none" stroke="#e11d48" stroke-width="5" stroke-opacity="1" stroke-linecap="round"/><path class="ar" pathLength="1" d="M399,241 Q383,215 367,241" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-opacity="0.44" stroke-linecap="round"/><path class="ar" pathLength="1" d="M399,241 Q415,215 431,241" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-opacity="0.51" stroke-linecap="round"/><circle cx="399" cy="250" r="12" fill="none" stroke="#e11d48" stroke-width="2.5"/></g>
+  <g class="hd h1"><path class="ar" pathLength="1" d="M431,241 Q367,176 303,241" fill="none" stroke="#d97706" stroke-width="1.8" stroke-opacity="0.44" stroke-linecap="round"/><path class="ar" pathLength="1" d="M431,241 Q383,189 335,241" fill="none" stroke="#d97706" stroke-width="2" stroke-opacity="0.47" stroke-linecap="round"/><path class="ar" pathLength="1" d="M431,241 Q399,202 367,241" fill="none" stroke="#d97706" stroke-width="2.6" stroke-opacity="0.58" stroke-linecap="round"/><path class="ar" pathLength="1" d="M431,241 Q415,215 399,241" fill="none" stroke="#d97706" stroke-width="5" stroke-opacity="1" stroke-linecap="round"/><circle cx="431" cy="250" r="12" fill="none" stroke="#d97706" stroke-width="2.5"/></g>
+  <g class="hd h2"><path class="ar" pathLength="1" d="M303,241 Q319,215 335,241" fill="none" stroke="#2563eb" stroke-width="3" stroke-opacity="0.65" stroke-linecap="round"/><path class="ar" pathLength="1" d="M303,241 Q335,202 367,241" fill="none" stroke="#2563eb" stroke-width="5" stroke-opacity="1" stroke-linecap="round"/><path class="ar" pathLength="1" d="M303,241 Q351,189 399,241" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-opacity="0.58" stroke-linecap="round"/><path class="ar" pathLength="1" d="M303,241 Q367,176 431,241" fill="none" stroke="#2563eb" stroke-width="3.8" stroke-opacity="0.79" stroke-linecap="round"/><circle cx="303" cy="250" r="12" fill="none" stroke="#2563eb" stroke-width="2.5"/></g>
+  <circle cx="303" cy="250" r="7.5" fill="#fff" stroke="#92400e" stroke-width="2"/>
+  <circle cx="335" cy="250" r="7.5" fill="#fff" stroke="#92400e" stroke-width="2"/>
+  <circle cx="367" cy="250" r="7.5" fill="#fff" stroke="#92400e" stroke-width="2"/>
+  <circle cx="399" cy="250" r="7.5" fill="#fff" stroke="#92400e" stroke-width="2"/>
+  <circle cx="431" cy="250" r="7.5" fill="#fff" stroke="#92400e" stroke-width="2"/>
+  <g class="bx b-an1">
+    <rect x="475" y="179" width="78" height="58" rx="22" fill="#f1f5f9" stroke="#64748b" stroke-width="2.2"/>
+    <text x="514" y="203.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">Add &amp;</text>
+    <text x="514" y="223.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">Norm</text>
+  </g>
+  <g class="bx b-ff">
+    <rect x="578" y="176" width="90" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="623" y="203.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#1d4ed8">Feed</text>
+    <text x="623" y="223.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#1d4ed8">Forward</text>
+  </g>
+  <g class="bx b-an2">
+    <rect x="693" y="179" width="76" height="58" rx="22" fill="#f1f5f9" stroke="#64748b" stroke-width="2.2"/>
+    <text x="731" y="203.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">Add &amp;</text>
+    <text x="731" y="223.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">Norm</text>
+  </g>
+  <g class="bx b-out">
+    <rect x="802" y="176" width="84" height="64" rx="8" fill="#bbf7d0" stroke="#10b981" stroke-width="2.2"/>
+    <text x="844" y="203.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#047857">Encoded</text>
+    <text x="844" y="223.5" text-anchor="middle" style="font:600 16px/1 'Segoe UI',system-ui,sans-serif;fill:#047857">Features</text>
+  </g>
 </svg>
