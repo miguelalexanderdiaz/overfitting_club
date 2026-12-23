@@ -1,6 +1,6 @@
 # Multivariate Regression: Sunspot Prediction
 
-This project demonstrates multivariate regression using TensorFlow to predict sunspot activity. It's designed as a self-contained uv project for reproducible analysis.
+This project demonstrates multivariate regression using TensorFlow to predict sunspot activity one year ahead. It's designed as a self-contained uv project for reproducible analysis.
 
 ## Features
 
@@ -16,10 +16,10 @@ From the quarto_blog root directory:
 
 ```bash
 # Test the environment
-uv run --project blog/posts/multivariate_regression python -c "import tensorflow as tf; print('Environment ready!')"
+uv run --project blog/posts/tutorials/deep_learning/multivariate_regression python -c "import tensorflow as tf; print('Environment ready!')"
 
 # Run the analysis
-uv run --project blog/posts/multivariate_regression jupyter notebook multivariate_regression_tf.qmd
+uv run --project blog/posts/tutorials/deep_learning/multivariate_regression jupyter notebook multivariate_regression_tf.qmd
 ```
 
 ## Dependencies
@@ -28,8 +28,8 @@ All dependencies are defined in `pyproject.toml`:
 - Python 3.13 and TensorFlow 2.22+ (CPU on macOS, NVIDIA GPU on Linux and Colab)
 - Kagglehub for dataset download
 - Pandas, NumPy for data manipulation
-- Matplotlib, Seaborn for visualization
-- Scikit-learn for preprocessing
+- Matplotlib for visualization
+- Scikit-learn for the linear model
 - Statsmodels for time series analysis
 
 ## Project Structure
@@ -47,4 +47,12 @@ multivariate_regression/
 
 ## Results
 
-The model achieves a validation MAE of about 10.8 sunspots, roughly the same as repeating the previous month (10.6). The post explains why, and looks at the errors and uncertainty in more detail.
+Predicting each of the next 12 months, on the test years 1999-2021 (average error in sunspots):
+
+| Method | Error |
+|---|---|
+| Repeating the last month | 22.0 |
+| Linear model | 17.0 |
+| CNN + LSTM network | 16.8 |
+
+The linear model does about as well as the network. The post explains why.
