@@ -693,12 +693,13 @@ for name, weights in training_weights.items():
 score_table(['network', *training_weights])
 ```
 
-Giving extra weight to the active years does what we asked: the error at the peaks goes from
-47.9 to 43.7, and the overall error stays at 16.8. The price is a slightly worse result
-in the busy months just below the peaks. Weighting both sides changes even less.
+At first sight, giving extra weight to the active years works: the error at the peaks goes
+from 47.9 to 43.7, and the overall error stays at 16.8. But when I ran the same code on an
+NVIDIA GPU, with the same seeds, it only went from 47.6 to 46.6. With just 14 peak months,
+**most of that gain was probably luck**.
 
-So it helps a little, but it doesn't solve the problem. The weights can tell the network
-that peaks matter, but they can't add information about when a spike will come.
+So weighting the loss doesn't solve the problem. The weights can tell the network that
+peaks matter, but they can't add information about when a spike will come.
 
 ## How Sure Is the Model? {#sec-uncertainty}
 
@@ -790,17 +791,18 @@ years. If the Sun changed its behavior, the band would be wrong too.
 
 ### All Methods Side by Side
 
-Average error in sunspots over the test years (1999 to 2021), with the best result of each
-column in bold:
+Average error in sunspots over the test years (1999 to 2021). The best result of each column
+is in bold, leaving out the last row, because its gain at the peaks mostly disappeared in a
+second run:
 
 | Method | All 12 months | Month 1 | Month 12 | Weighted | Peaks |
 |:---|---:|---:|---:|---:|---:|
 | One cycle ago | 38.3 | 38.9 | 37.5 | – | – |
 | Repeating the last month | 22.0 | 15.2 | 28.3 | 23.6 | 50.1 |
 | 3-month average | 21.2 | 14.9 | 27.7 | 22.6 | 46.8 |
-| Linear model | 17.0 | **14.3** | 19.5 | 19.1 | 45.0 |
-| Network | **16.8** | **14.3** | **18.8** | 18.8 | 47.9 |
-| Network, extra weight above average | **16.8** | – | – | **18.5** | **43.7** |
+| Linear model | 17.0 | **14.3** | 19.5 | 19.1 | **45.0** |
+| Network | **16.8** | **14.3** | **18.8** | **18.8** | 47.9 |
+| Network, extra weight above average | 16.8 | – | – | 18.5 | 43.7 |
 
 ### What Made the Difference
 
