@@ -604,6 +604,50 @@ simple forecast**, and the table shows why:
 
 Only 9 months are in the top group, so treat that number as a hint, not a proof.
 
+### Weighting the Training Loss
+
+So far the weights only change how we *score* the network. We can also use them while
+it *learns*, so that missing an extreme month costs more than missing an ordinary one.
+Keras does this for us when the dataset returns a third value, the weight of each
+example:
+
+```{python}
+#| echo: true
+#| eval: false
+train_mean = train_df['normalized_sunspots'].mean()
+train_std = train_df['normalized_sunspots'].std()
+
+def add_weight(x, y):
+    z = (y - train_mean) / train_std
+    return x, y, 1 + tf.floor(tf.maximum(z, 0.0))  # use tf.abs(z) to weight both sides
+
+weighted_train_ds = train_ds.map(add_weight)
+model.fit(weighted_train_ds, validation_data=val_ds, epochs=100, callbacks=[early_stop])
+```
+
+This time the average and standard deviation come from the **training** months, because
+here the weights do influence the model.
+
+I tried two versions: one that gives extra weight to months far from the average in
+*both* directions, and one that only does so *above* it. Each number is the average of
+three networks trained with different random seeds, in a separate experiment on an
+NVIDIA GPU:
+
+| Average error, in sunspots | Peaks (2+ std above) | All months | All months, weighted |
+|:---|---:|---:|---:|
+| Normal loss | 33.1 | 10.6 | 11.4 |
+| Extra weight on both sides | 27.1 | **10.2** | **10.7** |
+| Extra weight above average only | 22.3 | 10.6 | 10.8 |
+| Repeating last month | **19.3** | 10.6 | 10.9 |
+
+It helps where we wanted it to. Both versions reduced the error at the peaks with all
+three seeds, and the average over all months didn't get worse.
+
+It isn't a full solution, though. The network still guesses too low at the peaks, and
+repeating last month is still better there. Weights tell the network which months
+matter, but they can't add information about when a sudden jump will come. With only 9
+peak months and three seeds, the size of the improvement is also uncertain.
+
 ## Error Analysis {#sec-error-analysis}
 
 So far the model gives a single number per month. But a forecast of "80 sunspots"
@@ -716,8 +760,6 @@ model has little room to shine. Some ideas to take it further:
 
 - **Forecast further ahead.** Repeating the last value should get much worse at 12 or
   24 months, and that is where knowing the cycle could pay off.
-- **Make the peaks count during training.** Using weights like the ones above in the
-  loss, not only in the score, could push the network to take the peaks more seriously.
 - **Predict a distribution.** Training the network to output quantiles directly would
   include the noise in the data, not only the model's own doubts.
 - **Keep a test set.** Better still, evaluate over several solar cycles, because our
