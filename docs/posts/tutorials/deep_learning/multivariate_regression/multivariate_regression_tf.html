@@ -1278,8 +1278,8 @@ network, weighted above       16.8   |   14.2   15.7   16.6   18.7</code></pre>
 </div>
 </div>
 </div>
-<p>Giving extra weight to the active years does what we asked: the error at the peaks goes from 47.9 to 43.7, and the overall error stays at 16.8. The price is a slightly worse result in the busy months just below the peaks. Weighting both sides changes even less.</p>
-<p>So it helps a little, but it doesn’t solve the problem. The weights can tell the network that peaks matter, but they can’t add information about when a spike will come.</p>
+<p>At first sight, giving extra weight to the active years works: the error at the peaks goes from 47.9 to 43.7, and the overall error stays at 16.8. But when I ran the same code on an NVIDIA GPU, with the same seeds, it only went from 47.6 to 46.6. With just 14 peak months, <strong>most of that gain was probably luck</strong>.</p>
+<p>So weighting the loss doesn’t solve the problem. The weights can tell the network that peaks matter, but they can’t add information about when a spike will come.</p>
 </section>
 </section>
 <section id="sec-uncertainty" class="level2" data-number="8">
@@ -1363,16 +1363,8 @@ network, weighted above       16.8   |   14.2   15.7   16.6   18.7</code></pre>
 <h2 data-number="9" class="anchored" data-anchor-id="conclusion-which-method-works-best"><span class="header-section-number">9</span> Conclusion: Which Method Works Best?</h2>
 <section id="all-methods-side-by-side" class="level3" data-number="9.1">
 <h3 data-number="9.1" class="anchored" data-anchor-id="all-methods-side-by-side"><span class="header-section-number">9.1</span> All Methods Side by Side</h3>
-<p>Average error in sunspots over the test years (1999 to 2021), with the best result of each column in bold:</p>
+<p>Average error in sunspots over the test years (1999 to 2021). The best result of each column is in bold, leaving out the last row, because its gain at the peaks mostly disappeared in a second run:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Method</th>
@@ -1414,23 +1406,23 @@ network, weighted above       16.8   |   14.2   15.7   16.6   18.7</code></pre>
 <td style="text-align: right;"><strong>14.3</strong></td>
 <td style="text-align: right;">19.5</td>
 <td style="text-align: right;">19.1</td>
-<td style="text-align: right;">45.0</td>
+<td style="text-align: right;"><strong>45.0</strong></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Network</td>
 <td style="text-align: right;"><strong>16.8</strong></td>
 <td style="text-align: right;"><strong>14.3</strong></td>
 <td style="text-align: right;"><strong>18.8</strong></td>
-<td style="text-align: right;">18.8</td>
+<td style="text-align: right;"><strong>18.8</strong></td>
 <td style="text-align: right;">47.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Network, extra weight above average</td>
-<td style="text-align: right;"><strong>16.8</strong></td>
+<td style="text-align: right;">16.8</td>
 <td style="text-align: right;">–</td>
 <td style="text-align: right;">–</td>
-<td style="text-align: right;"><strong>18.5</strong></td>
-<td style="text-align: right;"><strong>43.7</strong></td>
+<td style="text-align: right;">18.5</td>
+<td style="text-align: right;">43.7</td>
 </tr>
 </tbody>
 </table>
@@ -2644,161 +2636,163 @@ SILSO World Data Center. n.d. <span>“Sunspot Number and Long-Term Solar Observ
 <span id="cb38-739"><a href="#cb38-739"></a>score_table([<span class="st">'network'</span>, <span class="op">*</span>training_weights])</span>
 <span id="cb38-740"><a href="#cb38-740"></a><span class="in">```</span></span>
 <span id="cb38-741"><a href="#cb38-741"></a></span>
-<span id="cb38-742"><a href="#cb38-742"></a>Giving extra weight to the active years does what we asked: the error at the peaks goes from</span>
-<span id="cb38-743"><a href="#cb38-743"></a>47.9 to 43.7, and the overall error stays at 16.8. The price is a slightly worse result</span>
-<span id="cb38-744"><a href="#cb38-744"></a>in the busy months just below the peaks. Weighting both sides changes even less.</span>
-<span id="cb38-745"><a href="#cb38-745"></a></span>
-<span id="cb38-746"><a href="#cb38-746"></a>So it helps a little, but it doesn't solve the problem. The weights can tell the network</span>
-<span id="cb38-747"><a href="#cb38-747"></a>that peaks matter, but they can't add information about when a spike will come.</span>
-<span id="cb38-748"><a href="#cb38-748"></a></span>
-<span id="cb38-749"><a href="#cb38-749"></a><span class="fu">## How Sure Is the Model? {#sec-uncertainty}</span></span>
-<span id="cb38-750"><a href="#cb38-750"></a></span>
-<span id="cb38-751"><a href="#cb38-751"></a>So far the model gives a single number per month. But a forecast of "80 sunspots" is much</span>
-<span id="cb38-752"><a href="#cb38-752"></a>more useful if we also know whether it means 80 ± 5 or 80 ± 50. We want a band that</span>
-<span id="cb38-753"><a href="#cb38-753"></a>contains the real value 90% of the time.</span>
-<span id="cb38-754"><a href="#cb38-754"></a></span>
-<span id="cb38-755"><a href="#cb38-755"></a><span class="fu">### Monte Carlo Dropout</span></span>
-<span id="cb38-756"><a href="#cb38-756"></a></span>
-<span id="cb38-757"><a href="#cb38-757"></a>If we run the **same** input through a network many times with dropout on, a different</span>
-<span id="cb38-758"><a href="#cb38-758"></a>random part is switched off each time, and we get slightly different answers. Their</span>
-<span id="cb38-759"><a href="#cb38-759"></a>spread tells us how unsure the network is. This is called **Monte Carlo dropout**</span>
-<span id="cb38-760"><a href="#cb38-760"></a><span class="co">[</span><span class="ot">@gal2016dropout</span><span class="co">]</span>.</span>
-<span id="cb38-761"><a href="#cb38-761"></a></span>
-<span id="cb38-764"><a href="#cb38-764"></a><span class="in">```{python}</span></span>
-<span id="cb38-765"><a href="#cb38-765"></a><span class="co">#| echo: true</span></span>
-<span id="cb38-766"><a href="#cb38-766"></a><span class="kw">def</span> coverage(low, high):</span>
-<span id="cb38-767"><a href="#cb38-767"></a>    inside <span class="op">=</span> (actual <span class="op">&gt;=</span> low) <span class="op">&amp;</span> (actual <span class="op">&lt;=</span> high)</span>
-<span id="cb38-768"><a href="#cb38-768"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>inside<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss"> of months inside (month 1: </span><span class="sc">{</span>inside[:, <span class="dv">0</span>]<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">, month 12: </span><span class="sc">{</span>inside[:, <span class="op">-</span><span class="dv">1</span>]<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">)"</span></span>
-<span id="cb38-769"><a href="#cb38-769"></a></span>
-<span id="cb38-770"><a href="#cb38-770"></a>passes <span class="op">=</span> np.stack([network(x_test, training<span class="op">=</span><span class="va">True</span>).numpy() <span class="cf">for</span> network <span class="kw">in</span> networks <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>)])</span>
-<span id="cb38-771"><a href="#cb38-771"></a>passes <span class="op">=</span> to_sunspots(passes <span class="op">+</span> recent[test_now][:, <span class="va">None</span>])</span>
-<span id="cb38-772"><a href="#cb38-772"></a>dropout_low, dropout_high <span class="op">=</span> np.quantile(passes, [<span class="fl">0.05</span>, <span class="fl">0.95</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb38-773"><a href="#cb38-773"></a><span class="bu">print</span>(<span class="st">'Monte Carlo dropout:'</span>, coverage(dropout_low, dropout_high))</span>
-<span id="cb38-774"><a href="#cb38-774"></a><span class="in">```</span></span>
-<span id="cb38-775"><a href="#cb38-775"></a></span>
-<span id="cb38-776"><a href="#cb38-776"></a>:::: {.callout-tip}</span>
-<span id="cb38-777"><a href="#cb38-777"></a><span class="fu">## Turn dropout on explicitly</span></span>
-<span id="cb38-778"><a href="#cb38-778"></a><span class="in">`model.predict(x)`</span> is for clean predictions, with dropout off. <span class="in">`model(x, training=True)`</span></span>
-<span id="cb38-779"><a href="#cb38-779"></a>keeps it on, so every pass is different. Don't fix <span class="in">`training=True`</span> inside the layer</span>
-<span id="cb38-780"><a href="#cb38-780"></a>instead: <span class="in">`predict`</span> ignored it in Keras 3.13 but obeys it in Keras 3.16, which adds random</span>
-<span id="cb38-781"><a href="#cb38-781"></a>noise to every prediction and to the validation error.</span>
-<span id="cb38-782"><a href="#cb38-782"></a>::::</span>
-<span id="cb38-783"><a href="#cb38-783"></a></span>
-<span id="cb38-784"><a href="#cb38-784"></a>The band should contain 90% of the real values and it contains **31%**. That is far too</span>
-<span id="cb38-785"><a href="#cb38-785"></a>confident. Dropout measures how much the *network* doubts its own answer. It knows nothing</span>
-<span id="cb38-786"><a href="#cb38-786"></a>about the noise in the Sun itself, which is most of the error here.</span>
-<span id="cb38-787"><a href="#cb38-787"></a></span>
-<span id="cb38-788"><a href="#cb38-788"></a><span class="fu">### Learning from Past Mistakes</span></span>
-<span id="cb38-789"><a href="#cb38-789"></a></span>
-<span id="cb38-790"><a href="#cb38-790"></a>There is a more direct way: look at how wrong the forecasts were in the **validation**</span>
-<span id="cb38-791"><a href="#cb38-791"></a>years, and assume future mistakes will be similar. For each month ahead we take the range</span>
-<span id="cb38-792"><a href="#cb38-792"></a>that held 90% of those errors, and add it to the forecast. We do it on the square root</span>
-<span id="cb38-793"><a href="#cb38-793"></a>scale, so the band gets wider when activity is high.</span>
-<span id="cb38-794"><a href="#cb38-794"></a></span>
-<span id="cb38-797"><a href="#cb38-797"></a><span class="in">```{python}</span></span>
-<span id="cb38-798"><a href="#cb38-798"></a><span class="co">#| echo: true</span></span>
-<span id="cb38-799"><a href="#cb38-799"></a>to_root <span class="op">=</span> <span class="kw">lambda</span> s: np.sqrt(s) <span class="op">/</span> <span class="dv">10</span></span>
-<span id="cb38-800"><a href="#cb38-800"></a>val_forecast <span class="op">=</span> np.mean([network_forecast(n, x_val, val_now) <span class="cf">for</span> n <span class="kw">in</span> networks], axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb38-801"><a href="#cb38-801"></a>val_errors <span class="op">=</span> y_val <span class="op">-</span> to_root(val_forecast)</span>
-<span id="cb38-802"><a href="#cb38-802"></a>error_low, error_high <span class="op">=</span> np.quantile(val_errors, [<span class="fl">0.05</span>, <span class="fl">0.95</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb38-803"><a href="#cb38-803"></a></span>
-<span id="cb38-804"><a href="#cb38-804"></a>band_low <span class="op">=</span> to_sunspots(to_root(forecasts[<span class="st">'network'</span>]) <span class="op">+</span> error_low)</span>
-<span id="cb38-805"><a href="#cb38-805"></a>band_high <span class="op">=</span> to_sunspots(to_root(forecasts[<span class="st">'network'</span>]) <span class="op">+</span> error_high)</span>
-<span id="cb38-806"><a href="#cb38-806"></a><span class="bu">print</span>(<span class="st">'Bands from past errors:'</span>, coverage(band_low, band_high))</span>
-<span id="cb38-807"><a href="#cb38-807"></a><span class="in">```</span></span>
-<span id="cb38-808"><a href="#cb38-808"></a></span>
-<span id="cb38-811"><a href="#cb38-811"></a><span class="in">```{python}</span></span>
-<span id="cb38-812"><a href="#cb38-812"></a><span class="co">#| echo: true</span></span>
-<span id="cb38-813"><a href="#cb38-813"></a><span class="co">#| fig-width: 14</span></span>
-<span id="cb38-814"><a href="#cb38-814"></a><span class="co">#| fig-height: 9</span></span>
-<span id="cb38-815"><a href="#cb38-815"></a><span class="co">#| out-width: "100%"</span></span>
-<span id="cb38-816"><a href="#cb38-816"></a><span class="co">#| fig-align: center</span></span>
-<span id="cb38-817"><a href="#cb38-817"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb38-818"><a href="#cb38-818"></a><span class="co">#| code-summary: "Plot both bands for the 12-month forecast"</span></span>
-<span id="cb38-819"><a href="#cb38-819"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">9</span>), sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb38-820"><a href="#cb38-820"></a>bands <span class="op">=</span> {<span class="st">'Monte Carlo dropout'</span>: (dropout_low, dropout_high), <span class="st">'past errors'</span>: (band_low, band_high)}</span>
-<span id="cb38-821"><a href="#cb38-821"></a>target_dates <span class="op">=</span> dates[test_now <span class="op">+</span> horizon]</span>
-<span id="cb38-822"><a href="#cb38-822"></a><span class="cf">for</span> ax, (name, (low, high)) <span class="kw">in</span> <span class="bu">zip</span>(axes, bands.items()):</span>
-<span id="cb38-823"><a href="#cb38-823"></a>    ax.plot(target_dates, actual[:, <span class="op">-</span><span class="dv">1</span>], label<span class="op">=</span><span class="st">'real'</span>)</span>
-<span id="cb38-824"><a href="#cb38-824"></a>    ax.plot(target_dates, forecasts[<span class="st">'network'</span>][:, <span class="op">-</span><span class="dv">1</span>], label<span class="op">=</span><span class="st">'forecast made 12 months earlier'</span>)</span>
-<span id="cb38-825"><a href="#cb38-825"></a>    ax.fill_between(target_dates, low[:, <span class="op">-</span><span class="dv">1</span>], high[:, <span class="op">-</span><span class="dv">1</span>], color<span class="op">=</span><span class="st">'b'</span>, alpha<span class="op">=</span><span class="fl">.15</span>, label<span class="op">=</span><span class="st">'90% band'</span>)</span>
-<span id="cb38-826"><a href="#cb38-826"></a>    ax.set_title(name)<span class="op">;</span> ax.set_ylabel(<span class="st">'sunspots'</span>)<span class="op">;</span> ax.grid(<span class="va">True</span>)</span>
-<span id="cb38-827"><a href="#cb38-827"></a>axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">12</span>)</span>
-<span id="cb38-828"><a href="#cb38-828"></a>plt.tight_layout()<span class="op">;</span></span>
-<span id="cb38-829"><a href="#cb38-829"></a><span class="in">```</span></span>
-<span id="cb38-830"><a href="#cb38-830"></a></span>
-<span id="cb38-831"><a href="#cb38-831"></a>Now **92%** of the real values fall inside, very close to the 90% we asked for, and it works</span>
-<span id="cb38-832"><a href="#cb38-832"></a>for the first month as well as for the twelfth. It took no extra training.</span>
-<span id="cb38-833"><a href="#cb38-833"></a></span>
-<span id="cb38-834"><a href="#cb38-834"></a>The band is honest, and also wide: around the 2014 maximum, it goes from roughly 40 to</span>
-<span id="cb38-835"><a href="#cb38-835"></a>more than 150 sunspots. That is what we really know a year ahead. Its clearest failure is</span>
-<span id="cb38-836"><a href="#cb38-836"></a>the end of 2011, when activity rose much faster than expected.</span>
-<span id="cb38-837"><a href="#cb38-837"></a></span>
-<span id="cb38-838"><a href="#cb38-838"></a>This method assumes that the future will be about as hard to predict as the validation</span>
-<span id="cb38-839"><a href="#cb38-839"></a>years. If the Sun changed its behavior, the band would be wrong too.</span>
-<span id="cb38-840"><a href="#cb38-840"></a></span>
-<span id="cb38-841"><a href="#cb38-841"></a><span class="fu">## Conclusion: Which Method Works Best?</span></span>
-<span id="cb38-842"><a href="#cb38-842"></a></span>
-<span id="cb38-843"><a href="#cb38-843"></a><span class="fu">### All Methods Side by Side</span></span>
-<span id="cb38-844"><a href="#cb38-844"></a></span>
-<span id="cb38-845"><a href="#cb38-845"></a>Average error in sunspots over the test years (1999 to 2021), with the best result of each</span>
-<span id="cb38-846"><a href="#cb38-846"></a>column in bold:</span>
-<span id="cb38-847"><a href="#cb38-847"></a></span>
-<span id="cb38-848"><a href="#cb38-848"></a><span class="pp">|</span> Method <span class="pp">|</span> All 12 months <span class="pp">|</span> Month 1 <span class="pp">|</span> Month 12 <span class="pp">|</span> Weighted <span class="pp">|</span> Peaks <span class="pp">|</span></span>
-<span id="cb38-849"><a href="#cb38-849"></a><span class="pp">|:---|---:|---:|---:|---:|---:|</span></span>
-<span id="cb38-850"><a href="#cb38-850"></a><span class="pp">|</span> One cycle ago <span class="pp">|</span> 38.3 <span class="pp">|</span> 38.9 <span class="pp">|</span> 37.5 <span class="pp">|</span> – <span class="pp">|</span> – <span class="pp">|</span></span>
-<span id="cb38-851"><a href="#cb38-851"></a><span class="pp">|</span> Repeating the last month <span class="pp">|</span> 22.0 <span class="pp">|</span> 15.2 <span class="pp">|</span> 28.3 <span class="pp">|</span> 23.6 <span class="pp">|</span> 50.1 <span class="pp">|</span></span>
-<span id="cb38-852"><a href="#cb38-852"></a><span class="pp">|</span> 3-month average <span class="pp">|</span> 21.2 <span class="pp">|</span> 14.9 <span class="pp">|</span> 27.7 <span class="pp">|</span> 22.6 <span class="pp">|</span> 46.8 <span class="pp">|</span></span>
-<span id="cb38-853"><a href="#cb38-853"></a><span class="pp">|</span> Linear model <span class="pp">|</span> 17.0 <span class="pp">|</span> **14.3** <span class="pp">|</span> 19.5 <span class="pp">|</span> 19.1 <span class="pp">|</span> 45.0 <span class="pp">|</span></span>
-<span id="cb38-854"><a href="#cb38-854"></a><span class="pp">|</span> Network <span class="pp">|</span> **16.8** | **14.3** | **18.8** <span class="pp">|</span> 18.8 <span class="pp">|</span> 47.9 <span class="pp">|</span></span>
-<span id="cb38-855"><a href="#cb38-855"></a><span class="pp">|</span> Network, extra weight above average <span class="pp">|</span> **16.8** | – | – | **18.5** | **43.7** <span class="pp">|</span></span>
-<span id="cb38-856"><a href="#cb38-856"></a></span>
-<span id="cb38-857"><a href="#cb38-857"></a><span class="fu">### What Made the Difference</span></span>
+<span id="cb38-742"><a href="#cb38-742"></a>At first sight, giving extra weight to the active years works: the error at the peaks goes</span>
+<span id="cb38-743"><a href="#cb38-743"></a>from 47.9 to 43.7, and the overall error stays at 16.8. But when I ran the same code on an</span>
+<span id="cb38-744"><a href="#cb38-744"></a>NVIDIA GPU, with the same seeds, it only went from 47.6 to 46.6. With just 14 peak months,</span>
+<span id="cb38-745"><a href="#cb38-745"></a>**most of that gain was probably luck**.</span>
+<span id="cb38-746"><a href="#cb38-746"></a></span>
+<span id="cb38-747"><a href="#cb38-747"></a>So weighting the loss doesn't solve the problem. The weights can tell the network that</span>
+<span id="cb38-748"><a href="#cb38-748"></a>peaks matter, but they can't add information about when a spike will come.</span>
+<span id="cb38-749"><a href="#cb38-749"></a></span>
+<span id="cb38-750"><a href="#cb38-750"></a><span class="fu">## How Sure Is the Model? {#sec-uncertainty}</span></span>
+<span id="cb38-751"><a href="#cb38-751"></a></span>
+<span id="cb38-752"><a href="#cb38-752"></a>So far the model gives a single number per month. But a forecast of "80 sunspots" is much</span>
+<span id="cb38-753"><a href="#cb38-753"></a>more useful if we also know whether it means 80 ± 5 or 80 ± 50. We want a band that</span>
+<span id="cb38-754"><a href="#cb38-754"></a>contains the real value 90% of the time.</span>
+<span id="cb38-755"><a href="#cb38-755"></a></span>
+<span id="cb38-756"><a href="#cb38-756"></a><span class="fu">### Monte Carlo Dropout</span></span>
+<span id="cb38-757"><a href="#cb38-757"></a></span>
+<span id="cb38-758"><a href="#cb38-758"></a>If we run the **same** input through a network many times with dropout on, a different</span>
+<span id="cb38-759"><a href="#cb38-759"></a>random part is switched off each time, and we get slightly different answers. Their</span>
+<span id="cb38-760"><a href="#cb38-760"></a>spread tells us how unsure the network is. This is called **Monte Carlo dropout**</span>
+<span id="cb38-761"><a href="#cb38-761"></a><span class="co">[</span><span class="ot">@gal2016dropout</span><span class="co">]</span>.</span>
+<span id="cb38-762"><a href="#cb38-762"></a></span>
+<span id="cb38-765"><a href="#cb38-765"></a><span class="in">```{python}</span></span>
+<span id="cb38-766"><a href="#cb38-766"></a><span class="co">#| echo: true</span></span>
+<span id="cb38-767"><a href="#cb38-767"></a><span class="kw">def</span> coverage(low, high):</span>
+<span id="cb38-768"><a href="#cb38-768"></a>    inside <span class="op">=</span> (actual <span class="op">&gt;=</span> low) <span class="op">&amp;</span> (actual <span class="op">&lt;=</span> high)</span>
+<span id="cb38-769"><a href="#cb38-769"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>inside<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss"> of months inside (month 1: </span><span class="sc">{</span>inside[:, <span class="dv">0</span>]<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">, month 12: </span><span class="sc">{</span>inside[:, <span class="op">-</span><span class="dv">1</span>]<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss">)"</span></span>
+<span id="cb38-770"><a href="#cb38-770"></a></span>
+<span id="cb38-771"><a href="#cb38-771"></a>passes <span class="op">=</span> np.stack([network(x_test, training<span class="op">=</span><span class="va">True</span>).numpy() <span class="cf">for</span> network <span class="kw">in</span> networks <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>)])</span>
+<span id="cb38-772"><a href="#cb38-772"></a>passes <span class="op">=</span> to_sunspots(passes <span class="op">+</span> recent[test_now][:, <span class="va">None</span>])</span>
+<span id="cb38-773"><a href="#cb38-773"></a>dropout_low, dropout_high <span class="op">=</span> np.quantile(passes, [<span class="fl">0.05</span>, <span class="fl">0.95</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb38-774"><a href="#cb38-774"></a><span class="bu">print</span>(<span class="st">'Monte Carlo dropout:'</span>, coverage(dropout_low, dropout_high))</span>
+<span id="cb38-775"><a href="#cb38-775"></a><span class="in">```</span></span>
+<span id="cb38-776"><a href="#cb38-776"></a></span>
+<span id="cb38-777"><a href="#cb38-777"></a>:::: {.callout-tip}</span>
+<span id="cb38-778"><a href="#cb38-778"></a><span class="fu">## Turn dropout on explicitly</span></span>
+<span id="cb38-779"><a href="#cb38-779"></a><span class="in">`model.predict(x)`</span> is for clean predictions, with dropout off. <span class="in">`model(x, training=True)`</span></span>
+<span id="cb38-780"><a href="#cb38-780"></a>keeps it on, so every pass is different. Don't fix <span class="in">`training=True`</span> inside the layer</span>
+<span id="cb38-781"><a href="#cb38-781"></a>instead: <span class="in">`predict`</span> ignored it in Keras 3.13 but obeys it in Keras 3.16, which adds random</span>
+<span id="cb38-782"><a href="#cb38-782"></a>noise to every prediction and to the validation error.</span>
+<span id="cb38-783"><a href="#cb38-783"></a>::::</span>
+<span id="cb38-784"><a href="#cb38-784"></a></span>
+<span id="cb38-785"><a href="#cb38-785"></a>The band should contain 90% of the real values and it contains **31%**. That is far too</span>
+<span id="cb38-786"><a href="#cb38-786"></a>confident. Dropout measures how much the *network* doubts its own answer. It knows nothing</span>
+<span id="cb38-787"><a href="#cb38-787"></a>about the noise in the Sun itself, which is most of the error here.</span>
+<span id="cb38-788"><a href="#cb38-788"></a></span>
+<span id="cb38-789"><a href="#cb38-789"></a><span class="fu">### Learning from Past Mistakes</span></span>
+<span id="cb38-790"><a href="#cb38-790"></a></span>
+<span id="cb38-791"><a href="#cb38-791"></a>There is a more direct way: look at how wrong the forecasts were in the **validation**</span>
+<span id="cb38-792"><a href="#cb38-792"></a>years, and assume future mistakes will be similar. For each month ahead we take the range</span>
+<span id="cb38-793"><a href="#cb38-793"></a>that held 90% of those errors, and add it to the forecast. We do it on the square root</span>
+<span id="cb38-794"><a href="#cb38-794"></a>scale, so the band gets wider when activity is high.</span>
+<span id="cb38-795"><a href="#cb38-795"></a></span>
+<span id="cb38-798"><a href="#cb38-798"></a><span class="in">```{python}</span></span>
+<span id="cb38-799"><a href="#cb38-799"></a><span class="co">#| echo: true</span></span>
+<span id="cb38-800"><a href="#cb38-800"></a>to_root <span class="op">=</span> <span class="kw">lambda</span> s: np.sqrt(s) <span class="op">/</span> <span class="dv">10</span></span>
+<span id="cb38-801"><a href="#cb38-801"></a>val_forecast <span class="op">=</span> np.mean([network_forecast(n, x_val, val_now) <span class="cf">for</span> n <span class="kw">in</span> networks], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb38-802"><a href="#cb38-802"></a>val_errors <span class="op">=</span> y_val <span class="op">-</span> to_root(val_forecast)</span>
+<span id="cb38-803"><a href="#cb38-803"></a>error_low, error_high <span class="op">=</span> np.quantile(val_errors, [<span class="fl">0.05</span>, <span class="fl">0.95</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb38-804"><a href="#cb38-804"></a></span>
+<span id="cb38-805"><a href="#cb38-805"></a>band_low <span class="op">=</span> to_sunspots(to_root(forecasts[<span class="st">'network'</span>]) <span class="op">+</span> error_low)</span>
+<span id="cb38-806"><a href="#cb38-806"></a>band_high <span class="op">=</span> to_sunspots(to_root(forecasts[<span class="st">'network'</span>]) <span class="op">+</span> error_high)</span>
+<span id="cb38-807"><a href="#cb38-807"></a><span class="bu">print</span>(<span class="st">'Bands from past errors:'</span>, coverage(band_low, band_high))</span>
+<span id="cb38-808"><a href="#cb38-808"></a><span class="in">```</span></span>
+<span id="cb38-809"><a href="#cb38-809"></a></span>
+<span id="cb38-812"><a href="#cb38-812"></a><span class="in">```{python}</span></span>
+<span id="cb38-813"><a href="#cb38-813"></a><span class="co">#| echo: true</span></span>
+<span id="cb38-814"><a href="#cb38-814"></a><span class="co">#| fig-width: 14</span></span>
+<span id="cb38-815"><a href="#cb38-815"></a><span class="co">#| fig-height: 9</span></span>
+<span id="cb38-816"><a href="#cb38-816"></a><span class="co">#| out-width: "100%"</span></span>
+<span id="cb38-817"><a href="#cb38-817"></a><span class="co">#| fig-align: center</span></span>
+<span id="cb38-818"><a href="#cb38-818"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb38-819"><a href="#cb38-819"></a><span class="co">#| code-summary: "Plot both bands for the 12-month forecast"</span></span>
+<span id="cb38-820"><a href="#cb38-820"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">9</span>), sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb38-821"><a href="#cb38-821"></a>bands <span class="op">=</span> {<span class="st">'Monte Carlo dropout'</span>: (dropout_low, dropout_high), <span class="st">'past errors'</span>: (band_low, band_high)}</span>
+<span id="cb38-822"><a href="#cb38-822"></a>target_dates <span class="op">=</span> dates[test_now <span class="op">+</span> horizon]</span>
+<span id="cb38-823"><a href="#cb38-823"></a><span class="cf">for</span> ax, (name, (low, high)) <span class="kw">in</span> <span class="bu">zip</span>(axes, bands.items()):</span>
+<span id="cb38-824"><a href="#cb38-824"></a>    ax.plot(target_dates, actual[:, <span class="op">-</span><span class="dv">1</span>], label<span class="op">=</span><span class="st">'real'</span>)</span>
+<span id="cb38-825"><a href="#cb38-825"></a>    ax.plot(target_dates, forecasts[<span class="st">'network'</span>][:, <span class="op">-</span><span class="dv">1</span>], label<span class="op">=</span><span class="st">'forecast made 12 months earlier'</span>)</span>
+<span id="cb38-826"><a href="#cb38-826"></a>    ax.fill_between(target_dates, low[:, <span class="op">-</span><span class="dv">1</span>], high[:, <span class="op">-</span><span class="dv">1</span>], color<span class="op">=</span><span class="st">'b'</span>, alpha<span class="op">=</span><span class="fl">.15</span>, label<span class="op">=</span><span class="st">'90% band'</span>)</span>
+<span id="cb38-827"><a href="#cb38-827"></a>    ax.set_title(name)<span class="op">;</span> ax.set_ylabel(<span class="st">'sunspots'</span>)<span class="op">;</span> ax.grid(<span class="va">True</span>)</span>
+<span id="cb38-828"><a href="#cb38-828"></a>axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb38-829"><a href="#cb38-829"></a>plt.tight_layout()<span class="op">;</span></span>
+<span id="cb38-830"><a href="#cb38-830"></a><span class="in">```</span></span>
+<span id="cb38-831"><a href="#cb38-831"></a></span>
+<span id="cb38-832"><a href="#cb38-832"></a>Now **92%** of the real values fall inside, very close to the 90% we asked for, and it works</span>
+<span id="cb38-833"><a href="#cb38-833"></a>for the first month as well as for the twelfth. It took no extra training.</span>
+<span id="cb38-834"><a href="#cb38-834"></a></span>
+<span id="cb38-835"><a href="#cb38-835"></a>The band is honest, and also wide: around the 2014 maximum, it goes from roughly 40 to</span>
+<span id="cb38-836"><a href="#cb38-836"></a>more than 150 sunspots. That is what we really know a year ahead. Its clearest failure is</span>
+<span id="cb38-837"><a href="#cb38-837"></a>the end of 2011, when activity rose much faster than expected.</span>
+<span id="cb38-838"><a href="#cb38-838"></a></span>
+<span id="cb38-839"><a href="#cb38-839"></a>This method assumes that the future will be about as hard to predict as the validation</span>
+<span id="cb38-840"><a href="#cb38-840"></a>years. If the Sun changed its behavior, the band would be wrong too.</span>
+<span id="cb38-841"><a href="#cb38-841"></a></span>
+<span id="cb38-842"><a href="#cb38-842"></a><span class="fu">## Conclusion: Which Method Works Best?</span></span>
+<span id="cb38-843"><a href="#cb38-843"></a></span>
+<span id="cb38-844"><a href="#cb38-844"></a><span class="fu">### All Methods Side by Side</span></span>
+<span id="cb38-845"><a href="#cb38-845"></a></span>
+<span id="cb38-846"><a href="#cb38-846"></a>Average error in sunspots over the test years (1999 to 2021). The best result of each column</span>
+<span id="cb38-847"><a href="#cb38-847"></a>is in bold, leaving out the last row, because its gain at the peaks mostly disappeared in a</span>
+<span id="cb38-848"><a href="#cb38-848"></a>second run:</span>
+<span id="cb38-849"><a href="#cb38-849"></a></span>
+<span id="cb38-850"><a href="#cb38-850"></a><span class="pp">|</span> Method <span class="pp">|</span> All 12 months <span class="pp">|</span> Month 1 <span class="pp">|</span> Month 12 <span class="pp">|</span> Weighted <span class="pp">|</span> Peaks <span class="pp">|</span></span>
+<span id="cb38-851"><a href="#cb38-851"></a><span class="pp">|:---|---:|---:|---:|---:|---:|</span></span>
+<span id="cb38-852"><a href="#cb38-852"></a><span class="pp">|</span> One cycle ago <span class="pp">|</span> 38.3 <span class="pp">|</span> 38.9 <span class="pp">|</span> 37.5 <span class="pp">|</span> – <span class="pp">|</span> – <span class="pp">|</span></span>
+<span id="cb38-853"><a href="#cb38-853"></a><span class="pp">|</span> Repeating the last month <span class="pp">|</span> 22.0 <span class="pp">|</span> 15.2 <span class="pp">|</span> 28.3 <span class="pp">|</span> 23.6 <span class="pp">|</span> 50.1 <span class="pp">|</span></span>
+<span id="cb38-854"><a href="#cb38-854"></a><span class="pp">|</span> 3-month average <span class="pp">|</span> 21.2 <span class="pp">|</span> 14.9 <span class="pp">|</span> 27.7 <span class="pp">|</span> 22.6 <span class="pp">|</span> 46.8 <span class="pp">|</span></span>
+<span id="cb38-855"><a href="#cb38-855"></a><span class="pp">|</span> Linear model <span class="pp">|</span> 17.0 <span class="pp">|</span> **14.3** | 19.5 | 19.1 | **45.0** <span class="pp">|</span></span>
+<span id="cb38-856"><a href="#cb38-856"></a><span class="pp">|</span> Network <span class="pp">|</span> **16.8** | **14.3** | **18.8** | **18.8** <span class="pp">|</span> 47.9 <span class="pp">|</span></span>
+<span id="cb38-857"><a href="#cb38-857"></a><span class="pp">|</span> Network, extra weight above average <span class="pp">|</span> 16.8 <span class="pp">|</span> – <span class="pp">|</span> – <span class="pp">|</span> 18.5 <span class="pp">|</span> 43.7 <span class="pp">|</span></span>
 <span id="cb38-858"><a href="#cb38-858"></a></span>
-<span id="cb38-859"><a href="#cb38-859"></a><span class="ss">- </span>**The question.** One month ahead, nothing beat repeating the last value. One year ahead,</span>
-<span id="cb38-860"><a href="#cb38-860"></a>  a trained model cuts the error by almost a quarter.</span>
-<span id="cb38-861"><a href="#cb38-861"></a><span class="ss">- </span>**The history and the scale.** Both trained models see a full solar cycle and work with</span>
-<span id="cb38-862"><a href="#cb38-862"></a>  the square root of the counts. The linear model needs nothing else.</span>
-<span id="cb38-863"><a href="#cb38-863"></a><span class="ss">- </span>**Not the deep network.** With seven features, two LSTMs, and three training runs, it</span>
-<span id="cb38-864"><a href="#cb38-864"></a>  ends up level with a weighted sum.</span>
-<span id="cb38-865"><a href="#cb38-865"></a></span>
-<span id="cb38-866"><a href="#cb38-866"></a><span class="fu">### Which One Would I Use?</span></span>
+<span id="cb38-859"><a href="#cb38-859"></a><span class="fu">### What Made the Difference</span></span>
+<span id="cb38-860"><a href="#cb38-860"></a></span>
+<span id="cb38-861"><a href="#cb38-861"></a><span class="ss">- </span>**The question.** One month ahead, nothing beat repeating the last value. One year ahead,</span>
+<span id="cb38-862"><a href="#cb38-862"></a>  a trained model cuts the error by almost a quarter.</span>
+<span id="cb38-863"><a href="#cb38-863"></a><span class="ss">- </span>**The history and the scale.** Both trained models see a full solar cycle and work with</span>
+<span id="cb38-864"><a href="#cb38-864"></a>  the square root of the counts. The linear model needs nothing else.</span>
+<span id="cb38-865"><a href="#cb38-865"></a><span class="ss">- </span>**Not the deep network.** With seven features, two LSTMs, and three training runs, it</span>
+<span id="cb38-866"><a href="#cb38-866"></a>  ends up level with a weighted sum.</span>
 <span id="cb38-867"><a href="#cb38-867"></a></span>
-<span id="cb38-868"><a href="#cb38-868"></a>**The linear model**, with a band built from its past errors. It is as accurate as the</span>
-<span id="cb38-869"><a href="#cb38-869"></a>network, trains in milliseconds, and is much easier to explain. I would only move to the</span>
-<span id="cb38-870"><a href="#cb38-870"></a>network if I had more data to feed it, such as other measurements of the Sun.</span>
-<span id="cb38-871"><a href="#cb38-871"></a></span>
-<span id="cb38-872"><a href="#cb38-872"></a>::: {.callout-note}</span>
-<span id="cb38-873"><a href="#cb38-873"></a><span class="fu">## How far to trust these numbers</span></span>
-<span id="cb38-874"><a href="#cb38-874"></a>The test years cover two solar cycles, and I compared a few setups on them while</span>
-<span id="cb38-875"><a href="#cb38-875"></a>preparing this post. The big gap, trained models against simple forecasts, holds in 13 out</span>
-<span id="cb38-876"><a href="#cb38-876"></a>of 13 periods. Differences of a few tenths between models don't mean anything.</span>
-<span id="cb38-877"><a href="#cb38-877"></a>:::</span>
-<span id="cb38-878"><a href="#cb38-878"></a></span>
-<span id="cb38-879"><a href="#cb38-879"></a><span class="fu">## What's Next?</span></span>
+<span id="cb38-868"><a href="#cb38-868"></a><span class="fu">### Which One Would I Use?</span></span>
+<span id="cb38-869"><a href="#cb38-869"></a></span>
+<span id="cb38-870"><a href="#cb38-870"></a>**The linear model**, with a band built from its past errors. It is as accurate as the</span>
+<span id="cb38-871"><a href="#cb38-871"></a>network, trains in milliseconds, and is much easier to explain. I would only move to the</span>
+<span id="cb38-872"><a href="#cb38-872"></a>network if I had more data to feed it, such as other measurements of the Sun.</span>
+<span id="cb38-873"><a href="#cb38-873"></a></span>
+<span id="cb38-874"><a href="#cb38-874"></a>::: {.callout-note}</span>
+<span id="cb38-875"><a href="#cb38-875"></a><span class="fu">## How far to trust these numbers</span></span>
+<span id="cb38-876"><a href="#cb38-876"></a>The test years cover two solar cycles, and I compared a few setups on them while</span>
+<span id="cb38-877"><a href="#cb38-877"></a>preparing this post. The big gap, trained models against simple forecasts, holds in 13 out</span>
+<span id="cb38-878"><a href="#cb38-878"></a>of 13 periods. Differences of a few tenths between models don't mean anything.</span>
+<span id="cb38-879"><a href="#cb38-879"></a>:::</span>
 <span id="cb38-880"><a href="#cb38-880"></a></span>
-<span id="cb38-881"><a href="#cb38-881"></a>The recipe works for many other time series: find the rhythm, split by date, start with a</span>
-<span id="cb38-882"><a href="#cb38-882"></a>simple forecast, try a linear model, and only then a network. Some ideas to continue:</span>
-<span id="cb38-883"><a href="#cb38-883"></a></span>
-<span id="cb38-884"><a href="#cb38-884"></a><span class="ss">- </span>**Add new information.** All our features come from the same series. Measurements of the</span>
-<span id="cb38-885"><a href="#cb38-885"></a>  Sun's magnetic field near its poles are known to say something about the next cycle.</span>
-<span id="cb38-886"><a href="#cb38-886"></a><span class="ss">- </span>**Predict the range directly.** A network trained on quantiles could learn when to be</span>
-<span id="cb38-887"><a href="#cb38-887"></a>  more or less sure, instead of using the same past errors everywhere.</span>
-<span id="cb38-888"><a href="#cb38-888"></a><span class="ss">- </span>**Look further ahead.** Try two or five years, and see when the forecast stops being</span>
-<span id="cb38-889"><a href="#cb38-889"></a>  better than the average cycle.</span>
-<span id="cb38-890"><a href="#cb38-890"></a></span>
-<span id="cb38-891"><a href="#cb38-891"></a><span class="fu">## Acknowledgements {.unnumbered}</span></span>
+<span id="cb38-881"><a href="#cb38-881"></a><span class="fu">## What's Next?</span></span>
+<span id="cb38-882"><a href="#cb38-882"></a></span>
+<span id="cb38-883"><a href="#cb38-883"></a>The recipe works for many other time series: find the rhythm, split by date, start with a</span>
+<span id="cb38-884"><a href="#cb38-884"></a>simple forecast, try a linear model, and only then a network. Some ideas to continue:</span>
+<span id="cb38-885"><a href="#cb38-885"></a></span>
+<span id="cb38-886"><a href="#cb38-886"></a><span class="ss">- </span>**Add new information.** All our features come from the same series. Measurements of the</span>
+<span id="cb38-887"><a href="#cb38-887"></a>  Sun's magnetic field near its poles are known to say something about the next cycle.</span>
+<span id="cb38-888"><a href="#cb38-888"></a><span class="ss">- </span>**Predict the range directly.** A network trained on quantiles could learn when to be</span>
+<span id="cb38-889"><a href="#cb38-889"></a>  more or less sure, instead of using the same past errors everywhere.</span>
+<span id="cb38-890"><a href="#cb38-890"></a><span class="ss">- </span>**Look further ahead.** Try two or five years, and see when the forecast stops being</span>
+<span id="cb38-891"><a href="#cb38-891"></a>  better than the average cycle.</span>
 <span id="cb38-892"><a href="#cb38-892"></a></span>
-<span id="cb38-893"><a href="#cb38-893"></a>This tutorial was researched, written, and illustrated by <span class="co">[</span><span class="ot">Miguel Chitiva Diaz</span><span class="co">](https://github.com/miguelalexanderdiaz)</span>. <span class="co">[</span><span class="ot">Claude</span><span class="co">](https://claude.ai)</span> assisted with code iteration, copyediting, and diagram refinement.</span>
+<span id="cb38-893"><a href="#cb38-893"></a><span class="fu">## Acknowledgements {.unnumbered}</span></span>
 <span id="cb38-894"><a href="#cb38-894"></a></span>
-<span id="cb38-895"><a href="#cb38-895"></a><span class="fu">### Key References {.unnumbered}</span></span>
+<span id="cb38-895"><a href="#cb38-895"></a>This tutorial was researched, written, and illustrated by <span class="co">[</span><span class="ot">Miguel Chitiva Diaz</span><span class="co">](https://github.com/miguelalexanderdiaz)</span>. <span class="co">[</span><span class="ot">Claude</span><span class="co">](https://claude.ai)</span> assisted with code iteration, copyediting, and diagram refinement.</span>
 <span id="cb38-896"><a href="#cb38-896"></a></span>
-<span id="cb38-897"><a href="#cb38-897"></a>The data comes from SILSO <span class="co">[</span><span class="ot">@silso</span><span class="co">]</span>. The network uses Long Short-Term Memory</span>
-<span id="cb38-898"><a href="#cb38-898"></a><span class="co">[</span><span class="ot">@hochreiter1997long</span><span class="co">]</span>, and the uncertainty estimate is based on Monte Carlo dropout</span>
-<span id="cb38-899"><a href="#cb38-899"></a><span class="co">[</span><span class="ot">@gal2016dropout</span><span class="co">]</span>.</span>
-<span id="cb38-900"><a href="#cb38-900"></a></span>
-<span id="cb38-901"><a href="#cb38-901"></a>::: {#refs}</span>
-<span id="cb38-902"><a href="#cb38-902"></a>:::</span>
+<span id="cb38-897"><a href="#cb38-897"></a><span class="fu">### Key References {.unnumbered}</span></span>
+<span id="cb38-898"><a href="#cb38-898"></a></span>
+<span id="cb38-899"><a href="#cb38-899"></a>The data comes from SILSO <span class="co">[</span><span class="ot">@silso</span><span class="co">]</span>. The network uses Long Short-Term Memory</span>
+<span id="cb38-900"><a href="#cb38-900"></a><span class="co">[</span><span class="ot">@hochreiter1997long</span><span class="co">]</span>, and the uncertainty estimate is based on Monte Carlo dropout</span>
+<span id="cb38-901"><a href="#cb38-901"></a><span class="co">[</span><span class="ot">@gal2016dropout</span><span class="co">]</span>.</span>
+<span id="cb38-902"><a href="#cb38-902"></a></span>
+<span id="cb38-903"><a href="#cb38-903"></a>::: {#refs}</span>
+<span id="cb38-904"><a href="#cb38-904"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
