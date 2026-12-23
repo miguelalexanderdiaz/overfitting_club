@@ -25,7 +25,7 @@ uv run --project blog/posts/multivariate_regression jupyter notebook multivariat
 ## Dependencies
 
 All dependencies are defined in `pyproject.toml`:
-- TensorFlow 2.20.0+
+- Python 3.13 and TensorFlow 2.22+ (CPU on macOS, NVIDIA GPU on Linux and Colab)
 - Kagglehub for dataset download
 - Pandas, NumPy for data manipulation
 - Matplotlib, Seaborn for visualization
@@ -47,4 +47,4 @@ multivariate_regression/
 
 ## Results
 
-The model achieves a validation MAE of approximately 13.17 sunspots on the original scale, demonstrating effective prediction of solar activity patterns with uncertainty quantification.
+The model achieves a validation MAE of about 10.8 sunspots, roughly the same as repeating the previous month (10.6). The post explains why, and looks at the errors and uncertainty in more detail.
