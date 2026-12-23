@@ -4,12 +4,12 @@
   <defs>
     <style>
       .ca-title { font-size: 15px; font-weight: 700; fill: #334155; text-anchor: middle; }
-      .ca-label { font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .ca-label { font-size: 12px; fill: #64748b; text-anchor: middle; }
       .ca-axis  { stroke: #cbd5e1; stroke-width: 1; }
       .ca-annot { font-size: 10px; fill: #475569; font-weight: 600; text-anchor: middle; }
       .ca-legend-text { font-size: 10px; fill: #475569; }
-      .ca-mu { font-size: 11px; font-weight: 700; text-anchor: middle; }
-      .ca-formula { font-size: 10px; fill: #334155; text-anchor: middle; font-style: italic;
+      .ca-mu { font-size: 13px; font-weight: 700; text-anchor: middle; }
+      .ca-formula { font-size: 13px; fill: #334155; text-anchor: middle; font-style: italic;
                     font-family: 'Times New Roman', 'Georgia', serif; }
       @keyframes ca-pulse {
         0%, 100% { r: 3.5; opacity: 1; }
@@ -133,27 +133,27 @@
   <!-- Class 0 mean -->
   <line x1="133" y1="104" x2="147" y2="118" stroke="#f43f5e" stroke-width="2.5"/>
   <line x1="147" y1="104" x2="133" y2="118" stroke="#f43f5e" stroke-width="2.5"/>
-  <text x="100" y="72" class="ca-mu" fill="#f43f5e">&#x3BC;&#x2080;</text>
+  <text x="217" y="114" class="ca-mu" fill="#f43f5e">&#x3BC;&#x2080;</text>
 
   <!-- Class 1 mean -->
   <line x1="413" y1="93" x2="427" y2="107" stroke="#3b82f6" stroke-width="2.5"/>
   <line x1="427" y1="93" x2="413" y2="107" stroke="#3b82f6" stroke-width="2.5"/>
-  <text x="455" y="74" class="ca-mu" fill="#3b82f6">&#x3BC;&#x2081;</text>
+  <text x="487" y="104" class="ca-mu" fill="#3b82f6">&#x3BC;&#x2081;</text>
 
   <!-- Class 2 mean -->
   <line x1="133" y1="273" x2="147" y2="287" stroke="#10b981" stroke-width="2.5"/>
   <line x1="147" y1="273" x2="133" y2="287" stroke="#10b981" stroke-width="2.5"/>
-  <text x="100" y="258" class="ca-mu" fill="#10b981">&#x3BC;&#x2082;</text>
+  <text x="212" y="284" class="ca-mu" fill="#10b981">&#x3BC;&#x2082;</text>
 
   <!-- Class 3 mean -->
   <line x1="433" y1="293" x2="447" y2="307" stroke="#f59e0b" stroke-width="2.5"/>
   <line x1="447" y1="293" x2="433" y2="307" stroke="#f59e0b" stroke-width="2.5"/>
-  <text x="478" y="280" class="ca-mu" fill="#f59e0b">&#x3BC;&#x2083;</text>
+  <text x="507" y="304" class="ca-mu" fill="#f59e0b">&#x3BC;&#x2083;</text>
 
   <!-- Class 4 mean -->
   <line x1="283" y1="193" x2="297" y2="207" stroke="#6366f1" stroke-width="2.5"/>
   <line x1="297" y1="193" x2="283" y2="207" stroke="#6366f1" stroke-width="2.5"/>
-  <text x="325" y="178" class="ca-mu" fill="#6366f1">&#x3BC;&#x2084;</text>
+  <text x="373" y="204" class="ca-mu" fill="#6366f1">&#x3BC;&#x2084;</text>
 
   <!-- ===== New samples (pulsing stars) ===== -->
   <!-- Samples from class 0 -->
@@ -178,10 +178,10 @@
 
   <!-- ===== Annotation: formula ===== -->
   <rect x="160" y="420" width="280" height="24" rx="5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="0.7"/>
-  <text x="300" y="436" class="ca-formula" font-size="11">z ~ N(&#x3BC;_c , &#x3A3;_c)  &#x2014; sample where class c lives</text>
+  <text x="300" y="436" class="ca-formula" font-size="11">z ~ N(&#x3BC;<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3">​</tspan>, &#x3A3;<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3">​</tspan>)  &#x2014; sample where class c lives</text>
 
   <!-- ===== Legend (class colors) ===== -->
-  <g transform="translate(65, 390)">
+  <g transform="translate(65, 392)">
     <circle cx="0"  cy="0" r="4" fill="#f43f5e"/> <text x="8"  y="4" class="ca-legend-text">0</text>
     <circle cx="30" cy="0" r="4" fill="#3b82f6"/> <text x="38" y="4" class="ca-legend-text">1</text>
     <circle cx="60" cy="0" r="4" fill="#10b981"/> <text x="68" y="4" class="ca-legend-text">2</text>
@@ -190,15 +190,15 @@
   </g>
 
   <!-- Legend: symbol key (bottom-right, below plot area) -->
-  <g transform="translate(310, 390)">
+  <g transform="translate(290, 392)">
     <circle cx="0" cy="0" r="3.5" fill="#94a3b8" opacity="0.5"/>
-    <text x="10" y="4" font-size="9" fill="#64748b">Encoded data</text>
+    <text x="10" y="4" font-size="10.5" fill="#64748b">Encoded data</text>
     <circle cx="100" cy="0" r="4" fill="#94a3b8" stroke="white" stroke-width="1.5"/>
-    <text x="110" y="4" font-size="9" fill="#64748b">New sample</text>
+    <text x="110" y="4" font-size="10.5" fill="#64748b">New sample</text>
     <g transform="translate(200, 0)">
       <line x1="-5" y1="-5" x2="5" y2="5" stroke="#94a3b8" stroke-width="2"/>
       <line x1="5" y1="-5" x2="-5" y2="5" stroke="#94a3b8" stroke-width="2"/>
-      <text x="10" y="4" font-size="9" fill="#64748b">Class mean</text>
+      <text x="10" y="4" font-size="10.5" fill="#64748b">Class mean</text>
     </g>
   </g>
 </svg>

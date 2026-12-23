@@ -1,6 +1,6 @@
 ```{=html}
 <div style="margin:1.5rem 0;">
-<svg id="group-norm-anim" viewBox="0 0 900 490" xmlns="http://www.w3.org/2000/svg"
+<svg id="group-norm-anim" viewBox="0 0 900 456" xmlns="http://www.w3.org/2000/svg"
      style="width:100%;max-width:900px;display:block;margin:auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
     <style>
@@ -36,27 +36,27 @@
 
       /* Text fades for 3-step annotation */
       @keyframes gnFade1 {
-        0%, 15% { opacity: 1; } 20%, 100% { opacity: 0; }
+        0%, 20% { opacity: 1; } 24%, 95% { opacity: 0; } 100% { opacity: 1; }
       }
       @keyframes gnFade2 {
-        0%, 30% { opacity: 0; } 35%, 55% { opacity: 1; } 60%, 100% { opacity: 0; }
+        0%, 26% { opacity: 0; } 30%, 58% { opacity: 1; } 62%, 100% { opacity: 0; }
       }
       @keyframes gnFade3 {
-        0%, 70% { opacity: 0; } 75%, 90% { opacity: 1; } 95%, 100% { opacity: 0; }
+        0%, 64% { opacity: 0; } 68%, 91% { opacity: 1; } 95%, 100% { opacity: 0; }
       }
 
-      .gn-c1 { animation: gnCurve1 12s ease-in-out infinite; }
-      .gn-c2 { animation: gnCurve2 12s ease-in-out infinite; }
-      .gn-c3 { animation: gnCurve3 12s ease-in-out infinite; }
-      .gn-c4 { animation: gnCurve4 12s ease-in-out infinite; }
-      .gn-step1 { animation: gnFade1 12s ease-in-out infinite; }
-      .gn-step2 { animation: gnFade2 12s ease-in-out infinite; }
-      .gn-step3 { animation: gnFade3 12s ease-in-out infinite; }
+      #group-norm-anim .gn-c1 { animation: gnCurve1 12s ease-in-out infinite; }
+      #group-norm-anim .gn-c2 { animation: gnCurve2 12s ease-in-out infinite; }
+      #group-norm-anim .gn-c3 { animation: gnCurve3 12s ease-in-out infinite; }
+      #group-norm-anim .gn-c4 { animation: gnCurve4 12s ease-in-out infinite; }
+      #group-norm-anim .gn-step1 { animation: gnFade1 12s ease-in-out infinite; }
+      #group-norm-anim .gn-step2 { animation: gnFade2 12s ease-in-out infinite; }
+      #group-norm-anim .gn-step3 { animation: gnFade3 12s ease-in-out infinite; }
     </style>
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="900" height="490" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="0" y="0" width="900" height="456" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
   <!-- Title -->
   <text x="450" y="25" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">
@@ -64,13 +64,13 @@
   </text>
 
   <!-- Dynamic step labels — below the plot x-axis (y=400 area) -->
-  <text x="450" y="410" class="gn-step1" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#ef4444;text-anchor:middle;">
+  <text x="450" y="376" class="gn-step1" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#ef4444;text-anchor:middle;">
     1. Unnormalized: Each group has different mean (μ) and variance (σ²)
   </text>
-  <text x="450" y="410" class="gn-step2" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#10b981;text-anchor:middle;">
+  <text x="450" y="376" class="gn-step2" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#10b981;text-anchor:middle;">
     2. Standardized per group: μ = 0, σ² = 1 within each group independently
   </text>
-  <text x="450" y="410" class="gn-step3" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#8b5cf6;text-anchor:middle;">
+  <text x="450" y="376" class="gn-step3" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#8b5cf6;text-anchor:middle;">
     3. Scaled &amp; Shifted: Per-channel learned γ and β fine-tune the distribution
   </text>
 
@@ -118,7 +118,7 @@
   <!-- ═══════════════════════════════════════════════════════ -->
   <!--  GAUSSIAN ANIMATION — one curve per group              -->
   <!-- ═══════════════════════════════════════════════════════ -->
-  <g transform="translate(450, 370)">
+  <g transform="translate(450, 336)">
     <!-- Grid -->
     <line x1="-350" y1="-40" x2="350" y2="-40" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
     <line x1="-350" y1="-80" x2="350" y2="-80" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
@@ -144,34 +144,34 @@
     <!-- Group 1 curve (rose) -->
     <g class="gn-c1">
       <path d="M -130,0 C -65,0 -39,-130 0,-130 C 39,-130 65,0 130,0"
-            fill="#ffe4e6" fill-opacity="0.4" stroke="#f43f5e" stroke-width="2.5"/>
-      <line x1="0" y1="0" x2="0" y2="-130" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3"/>
+            fill="#ffe4e6" fill-opacity="0.4" stroke="#f43f5e" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      <line x1="0" y1="0" x2="0" y2="-130" vector-effect="non-scaling-stroke" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3,3"/>
     </g>
 
     <!-- Group 2 curve (amber) -->
     <g class="gn-c2">
       <path d="M -130,0 C -65,0 -39,-130 0,-130 C 39,-130 65,0 130,0"
-            fill="#fef3c7" fill-opacity="0.4" stroke="#d97706" stroke-width="2.5"/>
-      <line x1="0" y1="0" x2="0" y2="-130" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,3"/>
+            fill="#fef3c7" fill-opacity="0.4" stroke="#d97706" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      <line x1="0" y1="0" x2="0" y2="-130" vector-effect="non-scaling-stroke" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,3"/>
     </g>
 
     <!-- Group 3 curve (blue) -->
     <g class="gn-c3">
       <path d="M -130,0 C -65,0 -39,-130 0,-130 C 39,-130 65,0 130,0"
-            fill="#dbeafe" fill-opacity="0.4" stroke="#3b82f6" stroke-width="2.5"/>
-      <line x1="0" y1="0" x2="0" y2="-130" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3,3"/>
+            fill="#dbeafe" fill-opacity="0.4" stroke="#3b82f6" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      <line x1="0" y1="0" x2="0" y2="-130" vector-effect="non-scaling-stroke" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3,3"/>
     </g>
 
     <!-- Group 4 curve (emerald) -->
     <g class="gn-c4">
       <path d="M -130,0 C -65,0 -39,-130 0,-130 C 39,-130 65,0 130,0"
-            fill="#d1fae5" fill-opacity="0.4" stroke="#10b981" stroke-width="2.5"/>
-      <line x1="0" y1="0" x2="0" y2="-130" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3"/>
+            fill="#d1fae5" fill-opacity="0.4" stroke="#10b981" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      <line x1="0" y1="0" x2="0" y2="-130" vector-effect="non-scaling-stroke" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3,3"/>
     </g>
   </g>
 
   <!-- Legend -->
-  <g transform="translate(20, 175)">
+  <g transform="translate(20, 146)">
     <rect x="0" y="0" width="100" height="100" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
     <line x1="10" y1="20" x2="25" y2="20" stroke="#f43f5e" stroke-width="3"/>
     <text x="35" y="24" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;">Group 1</text>
@@ -184,17 +184,17 @@
   </g>
 
   <!-- Equation boxes -->
-  <rect x="20" y="430" width="200" height="48" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="120" y="449" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Standardize per group:</text>
-  <text x="120" y="468" style="font:400 12px/1 monospace;fill:#3b82f6;text-anchor:middle;">ẑ = (x - μ_g) / σ_g</text>
+  <rect x="20" y="396" width="200" height="48" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="120" y="415" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Standardize per group:</text>
+  <text x="120" y="434" style="font:400 12px/1 monospace;fill:#3b82f6;text-anchor:middle;">ẑ = (x - μ<tspan dy="3" font-size="75%">g</tspan><tspan dy="-3">​</tspan>) / σ<tspan dy="3" font-size="75%">g</tspan><tspan dy="-3">​</tspan></text>
 
-  <rect x="350" y="430" width="200" height="48" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="450" y="449" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Scale &amp; Shift (per channel):</text>
-  <text x="450" y="468" style="font:400 12px/1 monospace;fill:#8b5cf6;text-anchor:middle;">y = γ_c * ẑ + β_c</text>
+  <rect x="350" y="396" width="200" height="48" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="450" y="415" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Scale &amp; Shift (per channel):</text>
+  <text x="450" y="434" style="font:400 12px/1 monospace;fill:#8b5cf6;text-anchor:middle;">y = γ<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3">​</tspan> * ẑ + β<tspan dy="3" font-size="75%">c</tspan><tspan dy="-3">​</tspan></text>
 
-  <rect x="680" y="430" width="200" height="48" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="780" y="449" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Key difference:</text>
-  <text x="780" y="468" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">stats per group, affine per channel</text>
+  <rect x="680" y="396" width="200" height="48" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="780" y="415" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Key difference:</text>
+  <text x="780" y="434" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">stats per group, affine per channel</text>
 
 </svg>
 </div>

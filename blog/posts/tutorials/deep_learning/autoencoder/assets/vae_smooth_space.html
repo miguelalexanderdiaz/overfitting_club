@@ -1,12 +1,12 @@
 ```{=html}
-<svg id="vae-smooth-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450"
+<svg id="vae-smooth-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 474"
      style="max-width:600px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
   <defs>
     <style>
       .vs-title { font-size: 15px; font-weight: 700; fill: #334155; text-anchor: middle; }
-      .vs-label { font-size: 10px; fill: #64748b; text-anchor: middle; }
+      .vs-label { font-size: 12px; fill: #64748b; text-anchor: middle; }
       .vs-axis  { stroke: #cbd5e1; stroke-width: 1; }
-      .vs-annot { font-size: 10px; fill: #047857; font-weight: 600; text-anchor: middle; }
+      .vs-annot { font-size: 12px; fill: #047857; font-weight: 600; text-anchor: middle; }
     </style>
     <!-- Smooth radial gradients for class blobs -->
     <radialGradient id="blob0" cx="50%" cy="50%" r="50%">
@@ -32,7 +32,7 @@
   </defs>
 
   <!-- Background -->
-  <rect width="600" height="450" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect width="600" height="474" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
   <!-- Title -->
   <text x="300" y="28" class="vs-title">VAE Latent Space — Smooth &amp; Continuous</text>
@@ -40,12 +40,12 @@
   <!-- Axes -->
   <line x1="50" y1="390" x2="560" y2="390" class="vs-axis"/>
   <line x1="50" y1="45" x2="50" y2="390" class="vs-axis"/>
-  <text x="305" y="408" class="vs-label">z&#x2081;</text>
+  <text x="305" y="412" class="vs-label">z&#x2081;</text>
   <text x="28" y="218" class="vs-label" transform="rotate(-90,28,218)">z&#x2082;</text>
 
   <!-- Smooth background blobs (overlapping for continuity) -->
-  <circle cx="160" cy="130" r="90" fill="url(#blob0)"/>
-  <circle cx="400" cy="110" r="85" fill="url(#blob1)"/>
+  <circle cx="158" cy="126" r="84" fill="url(#blob0)"/>
+  <circle cx="403" cy="110" r="68" fill="url(#blob1)"/>
   <circle cx="130" cy="290" r="80" fill="url(#blob2)"/>
   <circle cx="420" cy="310" r="85" fill="url(#blob3)"/>
   <circle cx="280" cy="220" r="95" fill="url(#blob4)"/>
@@ -119,11 +119,8 @@
   </g>
 
   <!-- "Decoded output" preview box -->
-  <rect x="470" y="415" width="110" height="25" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="525" y="432" font-size="9" fill="#64748b" text-anchor="middle">Decoded preview</text>
+  <text x="515" y="461" font-size="11" fill="#64748b" text-anchor="middle">Decoded preview</text>
 
-  <rect id="vs-preview-box" x="470" y="370" width="110" height="42" rx="6" stroke="#cbd5e1" stroke-width="1">
-  </rect>
   <!-- Gradient fill for the preview (updated dynamically) -->
   <defs>
     <linearGradient id="previewGrad" x1="0" y1="0" x2="1" y2="1">
@@ -132,22 +129,22 @@
       <stop id="pg-stop3" offset="100%" stop-color="#818cf8"/>
     </linearGradient>
   </defs>
-  <rect x="470" y="370" width="110" height="42" rx="6" fill="url(#previewGrad)" opacity="0.8"/>
+  <rect id="vs-preview-box" x="460" y="402" width="110" height="44" rx="6" fill="url(#previewGrad)" stroke="#fff" stroke-width="2"/>
 
   <!-- Annotation -->
-  <rect x="90" y="418" width="280" height="22" rx="4" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="0.5"/>
-  <text x="230" y="433" class="vs-annot">Nearby points &#8594; similar outputs</text>
+  <rect x="65" y="428" width="280" height="26" rx="4" fill="#ecfdf5" stroke="#bbf7d0" stroke-width="0.5"/>
+  <text x="205" y="445" class="vs-annot">Nearby points &#8594; similar outputs</text>
 
   <!-- Annotation arrow from crosshair to preview -->
-  <line id="vs-link-line" x1="290" y1="180" x2="470" y2="391" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+  <line id="vs-link-line" x1="290" y1="180" x2="515" y2="402" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
 
   <!-- Legend -->
-  <g transform="translate(65, 403)">
-    <circle cx="0"  cy="0" r="4" fill="#f43f5e"/> <text x="8"  y="4" font-size="9" fill="#475569">0</text>
-    <circle cx="30" cy="0" r="4" fill="#3b82f6"/> <text x="38" y="4" font-size="9" fill="#475569">1</text>
-    <circle cx="60" cy="0" r="4" fill="#10b981"/> <text x="68" y="4" font-size="9" fill="#475569">2</text>
-    <circle cx="90" cy="0" r="4" fill="#f59e0b"/> <text x="98" y="4" font-size="9" fill="#475569">3</text>
-    <circle cx="120" cy="0" r="4" fill="#6366f1"/> <text x="128" y="4" font-size="9" fill="#475569">4</text>
+  <g transform="translate(65, 410)">
+    <circle cx="0"  cy="0" r="4" fill="#f43f5e"/> <text x="8"  y="4" font-size="11" fill="#475569">0</text>
+    <circle cx="30" cy="0" r="4" fill="#3b82f6"/> <text x="38" y="4" font-size="11" fill="#475569">1</text>
+    <circle cx="60" cy="0" r="4" fill="#10b981"/> <text x="68" y="4" font-size="11" fill="#475569">2</text>
+    <circle cx="90" cy="0" r="4" fill="#f59e0b"/> <text x="98" y="4" font-size="11" fill="#475569">3</text>
+    <circle cx="120" cy="0" r="4" fill="#6366f1"/> <text x="128" y="4" font-size="11" fill="#475569">4</text>
   </g>
 
   <script type="text/javascript">
@@ -223,6 +220,21 @@
         stop2.setAttribute('stop-color', 'rgb(' + c2.join(',') + ')');
         stop3.setAttribute('stop-color', 'rgb(' + c3.join(',') + ')');
       }
+
+      // Drift through the latent space until the reader takes over
+      var hovering = false, t0 = null;
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function drift(ts) {
+        if (t0 === null) t0 = ts;
+        if (!hovering) {
+          var a = (ts - t0) / 1000 * 0.45;
+          moveTo(280 + 150 * Math.sin(a), 212 + 95 * Math.sin(2 * a + 0.6));
+        }
+        requestAnimationFrame(drift);
+      }
+      if (!still) requestAnimationFrame(drift);
+      svg.addEventListener('mouseenter', function() { hovering = true; });
+      svg.addEventListener('mouseleave', function() { hovering = false; });
 
       // Follow mouse movement across the SVG
       svg.style.cursor = 'crosshair';

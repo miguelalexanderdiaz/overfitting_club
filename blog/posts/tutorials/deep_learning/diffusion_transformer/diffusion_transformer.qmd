@@ -4,7 +4,7 @@ subtitle: "Building a Diffusion Transformer from Scratch for Image Generation"
 author: "Miguel Chitiva Diaz"
 date: "2026-02-24"
 categories: [diffusion, transformer, deep-learning, generative-models]
-# image: assets/thumb.svg  # TODO: author thumbnail for the DiT post
+image: assets/thumb.svg
 format:
   html:
     toc: true
@@ -39,6 +39,8 @@ In this post we close the loop: we take the DDPM training loop from Part 4 and
 swap the U-Net denoiser for a full Diffusion Transformer [@peebles2023scalable].
 The result is a class-conditional generative model on FashionMNIST that
 produces noticeably sharper samples and scales more cleanly.
+
+![](assets/thumb.svg)
 
 ## Why DiT? {#sec-motivation}
 

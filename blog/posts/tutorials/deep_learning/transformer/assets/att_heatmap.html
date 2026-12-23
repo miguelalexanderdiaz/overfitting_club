@@ -1,21 +1,16 @@
 ```{=html}
-<svg id="att-heatmap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440"
+<svg id="att-heatmap" xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 800 462"
      style="max-width:800px;width:100%;height:auto;display:block;margin:1em auto;">
   <defs>
     <style>
-      /* --- Heatmap: row-by-row glow sweep, everything always visible (12s cycle) --- */
-      /* Each row gets a brief brightness boost as the "scan line" passes through */
-      @keyframes ahScan0  { 0%,2%  { filter:brightness(1) } 5%  { filter:brightness(1.4) } 10% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan1  { 0%,6%  { filter:brightness(1) } 9%  { filter:brightness(1.4) } 14% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan2  { 0%,10% { filter:brightness(1) } 13% { filter:brightness(1.4) } 18% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan3  { 0%,14% { filter:brightness(1) } 17% { filter:brightness(1.4) } 22% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan4  { 0%,18% { filter:brightness(1) } 21% { filter:brightness(1.4) } 26% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan5  { 0%,22% { filter:brightness(1) } 25% { filter:brightness(1.4) } 30% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan6  { 0%,26% { filter:brightness(1) } 29% { filter:brightness(1.4) } 34% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan7  { 0%,30% { filter:brightness(1) } 33% { filter:brightness(1.5) } 38% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan8  { 0%,34% { filter:brightness(1) } 37% { filter:brightness(1.4) } 42% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan9  { 0%,38% { filter:brightness(1) } 41% { filter:brightness(1.4) } 46% { filter:brightness(1) } 100% { filter:brightness(1) } }
-      @keyframes ahScan10 { 0%,42% { filter:brightness(1) } 45% { filter:brightness(1.4) } 50% { filter:brightness(1) } 100% { filter:brightness(1) } }
+      /* --- Heatmap: a frame steps down row by row (12s cycle); cell colours never change --- */
+      @keyframes ahScan {
+        0%        { transform:translateY(0);     opacity:1; animation-timing-function:steps(10,end) }
+        48%       { transform:translateY(320px); opacity:1 }
+        52%, 95%  { transform:translateY(320px); opacity:0 }
+        96%       { transform:translateY(0);     opacity:0 }
+        100%      { transform:translateY(0);     opacity:1 }
+      }
       /* "it" row highlight border pulses after scan passes */
       @keyframes ahHlPulse {
         0%,30%   { stroke-opacity:0.2; stroke-width:1.5 }
@@ -25,26 +20,16 @@
         70%,100% { stroke-opacity:0.3; stroke-width:1.5 }
       }
 
-      #att-heatmap .ah-row0  { animation: ahScan0  12s ease infinite; }
-      #att-heatmap .ah-row1  { animation: ahScan1  12s ease infinite; }
-      #att-heatmap .ah-row2  { animation: ahScan2  12s ease infinite; }
-      #att-heatmap .ah-row3  { animation: ahScan3  12s ease infinite; }
-      #att-heatmap .ah-row4  { animation: ahScan4  12s ease infinite; }
-      #att-heatmap .ah-row5  { animation: ahScan5  12s ease infinite; }
-      #att-heatmap .ah-row6  { animation: ahScan6  12s ease infinite; }
-      #att-heatmap .ah-row7  { animation: ahScan7  12s ease infinite; }
-      #att-heatmap .ah-row8  { animation: ahScan8  12s ease infinite; }
-      #att-heatmap .ah-row9  { animation: ahScan9  12s ease infinite; }
-      #att-heatmap .ah-row10 { animation: ahScan10 12s ease infinite; }
+      #att-heatmap .ah-scan { animation: ahScan 12s ease-in-out infinite; }
       #att-heatmap .ah-hl    { animation: ahHlPulse 12s ease infinite; }
     </style>
   </defs>
 
   <!-- Background -->
-  <rect x="0" y="0" width="800" height="440" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="0" y="-14" width="800" height="462" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
 
   <!-- Title -->
-  <text x="400" y="24" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">
+  <text x="400" y="10" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">
     Attention Weight Heatmap (11 × 11)
   </text>
 
@@ -56,30 +41,30 @@
   -->
 
   <!-- Column headers (keys) — always visible -->
-  <text x="197"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,197,50)">The</text>
-  <text x="251"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#ea580c;text-anchor:middle;" transform="rotate(-45,251,50)">animal</text>
-  <text x="305"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,305,50)">didn't</text>
-  <text x="359"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,359,50)">cross</text>
-  <text x="413"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,413,50)">the</text>
-  <text x="467"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,467,50)">street</text>
-  <text x="521"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,521,50)">because</text>
-  <text x="575"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#7c3aed;text-anchor:middle;" transform="rotate(-45,575,50)">it</text>
-  <text x="629"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,629,50)">was</text>
-  <text x="683"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,683,50)">too</text>
-  <text x="737"  y="50" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;" transform="rotate(-45,737,50)">tired</text>
+  <text x="195" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,195,60)">The</text>
+  <text x="249" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#ea580c;text-anchor:start;" transform="rotate(-40,249,60)">animal</text>
+  <text x="303" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,303,60)">didn't</text>
+  <text x="357" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,357,60)">cross</text>
+  <text x="411" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,411,60)">the</text>
+  <text x="465" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,465,60)">street</text>
+  <text x="519" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,519,60)">because</text>
+  <text x="573" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#7c3aed;text-anchor:start;" transform="rotate(-40,573,60)">it</text>
+  <text x="627" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,627,60)">was</text>
+  <text x="681" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,681,60)">too</text>
+  <text x="735" y="60" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:start;" transform="rotate(-40,735,60)">tired</text>
 
   <!-- Row labels (queries) — always visible -->
-  <text x="162" y="82"  style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">The</text>
-  <text x="162" y="114" style="font:700 10px/1 'Segoe UI',system-ui,sans-serif;fill:#ea580c;text-anchor:end;">animal</text>
-  <text x="162" y="146" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">didn't</text>
-  <text x="162" y="178" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">cross</text>
-  <text x="162" y="210" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">the</text>
-  <text x="162" y="242" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">street</text>
-  <text x="162" y="274" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">because</text>
-  <text x="162" y="306" style="font:700 10px/1 'Segoe UI',system-ui,sans-serif;fill:#7c3aed;text-anchor:end;">it</text>
-  <text x="162" y="338" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">was</text>
-  <text x="162" y="370" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">too</text>
-  <text x="162" y="402" style="font:600 10px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">tired</text>
+  <text x="162" y="82"  style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">The</text>
+  <text x="162" y="114" style="font:700 12px/1 'Segoe UI',system-ui,sans-serif;fill:#ea580c;text-anchor:end;">animal</text>
+  <text x="162" y="146" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">didn't</text>
+  <text x="162" y="178" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">cross</text>
+  <text x="162" y="210" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">the</text>
+  <text x="162" y="242" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">street</text>
+  <text x="162" y="274" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">because</text>
+  <text x="162" y="306" style="font:700 12px/1 'Segoe UI',system-ui,sans-serif;fill:#7c3aed;text-anchor:end;">it</text>
+  <text x="162" y="338" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">was</text>
+  <text x="162" y="370" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">too</text>
+  <text x="162" y="402" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:end;">tired</text>
 
   <!-- Grid lines (always visible) -->
   <g stroke="#e2e8f0" stroke-width="0.5">
@@ -288,12 +273,15 @@
     <rect x="710" y="386" width="54" height="32" fill="#a855f7"/>
   </g>
 
+  <!-- Scan frame -->
+  <rect class="ah-scan" x="170" y="66" width="594" height="32" fill="none" stroke="#475569" stroke-width="2" opacity="0"/>
+
   <!-- "it" row highlight border (pulses after all rows appear) -->
   <rect class="ah-hl" x="170" y="290" width="594" height="32" rx="0"
         fill="none" stroke="#7c3aed" stroke-width="2"/>
 
   <!-- Legend -->
-  <text x="400" y="435" style="font:italic 400 10px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">
+  <text x="400" y="438" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">
     Darker = higher attention weight · Row "it" highlights: strongest cell is "animal" (confirming Section 1)
   </text>
 </svg>

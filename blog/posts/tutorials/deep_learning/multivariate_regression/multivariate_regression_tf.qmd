@@ -4,6 +4,7 @@ subtitle: "Prediction of the Amount of Sun Spots Using a Multivariate Time Serie
 author: "Miguel Chitiva Diaz"
 date: "2021-06-19"
 categories: [time-series, tensorflow, machine-learning]
+image: assets/sunspots_thumbnail.svg
 format:
   html:
     toc: true
@@ -15,6 +16,8 @@ format:
 {{< colab-btn href="https://colab.research.google.com/github/miguelalexanderdiaz/quarto_blog/blob/main/blog/posts/tutorials/deep_learning/multivariate_regression/multivariate_regression_tf.ipynb" >}}
 
 In this post, we will explore how to perform multivariate regression with TensorFlow to predict sunspot activity. We'll use a comprehensive approach that includes feature engineering, time series analysis, and deep learning to forecast sunspot counts.
+
+![](assets/sunspots_thumbnail.svg)
 
 ## Configuration
 

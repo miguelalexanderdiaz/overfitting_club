@@ -1,249 +1,77 @@
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370"
-     style="max-width:1200px;width:100%;height:auto;display:block;margin:1.5em auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<div style="margin:1.5rem 0;">
+<svg id="spatial-concat-enc" viewBox="0 0 880 392" xmlns="http://www.w3.org/2000/svg"
+     style="width:100%;max-width:880px;height:auto;display:block;margin:auto;">
   <defs>
     <style>
-      @keyframes pulseGlow {
-        0%, 100% { filter: drop-shadow(0 0 0px transparent); }
-        50% { filter: drop-shadow(0 0 6px rgba(99,102,241,0.3)); }
-      }
-      .sc-title { font-size:15px; font-weight:700; fill:#334155; text-anchor:middle; }
-      .sc-label { font-size:12px; fill:#475569; text-anchor:middle; font-weight:600; }
-      .sc-dim { font-size:10px; fill:#64748b; text-anchor:middle; }
-      .sc-axis { font-size:9px; fill:#94a3b8; text-anchor:middle; font-style:italic; }
-      .sc-note { font-size:10px; fill:#64748b; text-anchor:middle; }
-      .sc-op { font-size:14px; fill:#334155; text-anchor:middle; font-weight:700; }
-      .sc-conv { font-size:10px; fill:#475569; text-anchor:middle; font-weight:600; }
-      .sc-result { animation: pulseGlow 2.5s ease-in-out infinite; }
+      @keyframes sceGlow { 0%,100% { filter:none } 50% { filter:drop-shadow(0 0 7px rgba(99,102,241,.55)) } }
+      #spatial-concat-enc .sce-result { animation:sceGlow 2.5s ease-in-out infinite }
+      @media (prefers-reduced-motion: reduce) { #spatial-concat-enc * { animation: none !important; } }
     </style>
-    <marker id="sce-arr" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
-      <polygon points="0,0 7,2.5 0,5" fill="#94a3b8"/>
-    </marker>
+    <marker id="sce-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#94a3b8"/></marker>
   </defs>
 
-  <rect x="1" y="1" width="1198" height="368" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="600" y="28" class="sc-title">Encoder — Spatial Concat Before µ/σ Projection</text>
-
-  <!-- ======= Feature map h (128×7×7) ======= -->
-  <g transform="translate(135, 210)">
-    <!-- Left face (W×H) — indigo -->
-    <polygon points="0,0 -63,-31.5 -63,-94.5 0,-63" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.2" opacity="0.5"/>
-    <line x1="0" y1="-9" x2="-63" y2="-40.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-18" x2="-63" y2="-49.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-27" x2="-63" y2="-58.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-36" x2="-63" y2="-67.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-45" x2="-63" y2="-76.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-54" x2="-63" y2="-85.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-9" y1="-4.5" x2="-9" y2="-67.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-18" y1="-9" x2="-18" y2="-72" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-27" y1="-13.5" x2="-27" y2="-76.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-36" y1="-18" x2="-36" y2="-81" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-45" y1="-22.5" x2="-45" y2="-85.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-54" y1="-27" x2="-54" y2="-90" stroke="#a5b4fc" stroke-width="0.3"/>
-
-    <!-- Top face (W×C) — indigo, thick (60px along C) -->
-    <polygon points="0,-63 -63,-94.5 -3,-124.5 60,-93" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.2"/>
-
-    <!-- Front face (C×H) — indigo, thick -->
-    <polygon points="0,0 60,-30 60,-93 0,-63" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2"/>
-    <line x1="0" y1="-9" x2="60" y2="-39" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-18" x2="60" y2="-48" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-27" x2="60" y2="-57" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-36" x2="60" y2="-66" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-45" x2="60" y2="-75" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-54" x2="60" y2="-84" stroke="#a5b4fc" stroke-width="0.3"/>
-
-    <!-- Axis labels -->
-    <text x="-30" y="-82" class="sc-axis">H</text>
-    <text x="-72" y="-32" class="sc-axis">W</text>
-    <text x="66" y="-2" class="sc-axis">C = 128</text>
-
-    <!-- Label -->
-    <text x="0" y="28" class="sc-label" fill="#4338ca">feature map h</text>
-    <text x="0" y="41" class="sc-dim">(128 × 7 × 7)</text>
+  <rect x="0.5" y="0.5" width="879" height="391" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="440" y="28" text-anchor="middle" style="font:700 15px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">Encoder — Spatial Concat Before μ/σ Projection</text>
+  <polygon points="96,156 46,131 46,77 96,102" fill="#dfe3ff"/>
+  <polygon points="96,156 146,131 146,77 96,102" fill="#eef0ff"/>
+  <polygon points="96,102 46,77 96,52 146,77" fill="#eef2ff"/>
+  <path d="M96,148.29 L46,123.29M88.86,152.43 L88.86,98.43M96,148.29 L146,123.29M96,140.57 L46,115.57M81.71,148.86 L81.71,94.86M96,140.57 L146,115.57M96,132.86 L46,107.86M74.57,145.29 L74.57,91.29M96,132.86 L146,107.86M96,125.14 L46,100.14M67.43,141.71 L67.43,87.71M96,125.14 L146,100.14M96,117.43 L46,92.43M60.29,138.14 L60.29,84.14M96,117.43 L146,92.43M96,109.71 L46,84.71M53.14,134.57 L53.14,80.57M96,109.71 L146,84.71" stroke="#a5b4fc" stroke-width="0.6" fill="none"/>
+  <path d="M96,156 L46,131 V77 L96,52 L146,77 V131 Z M96,156 V102 M46,77 L96,102 L146,77" stroke="#6366f1" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <text x="37" y="110" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">W</text>
+  <text x="64" y="60" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">H</text>
+  <text x="130" y="154" text-anchor="start" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">C = 128</text>
+  <text x="96" y="178" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#4338ca">feature map h</text>
+  <text x="96" y="194" text-anchor="middle" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">(128 × 7 × 7)</text>
+  <polygon points="116.5,317.75 66.5,292.75 66.5,238.75 116.5,263.75" fill="#ffdfe3"/>
+  <polygon points="116.5,317.75 125.5,313.25 125.5,259.25 116.5,263.75" fill="#ffeff1"/>
+  <polygon points="116.5,263.75 66.5,238.75 75.5,234.25 125.5,259.25" fill="#fff1f2"/>
+  <path d="M116.5,310.04 L66.5,285.04M109.36,314.18 L109.36,260.18M116.5,310.04 L125.5,305.54M116.5,302.32 L66.5,277.32M102.21,310.61 L102.21,256.61M116.5,302.32 L125.5,297.82M116.5,294.61 L66.5,269.61M95.07,307.04 L95.07,253.04M116.5,294.61 L125.5,290.11M116.5,286.89 L66.5,261.89M87.93,303.46 L87.93,249.46M116.5,286.89 L125.5,282.39M116.5,279.18 L66.5,254.18M80.79,299.89 L80.79,245.89M116.5,279.18 L125.5,274.68M116.5,271.46 L66.5,246.46M73.64,296.32 L73.64,242.32M116.5,271.46 L125.5,266.96" stroke="#fda4af" stroke-width="0.6" fill="none"/>
+  <path d="M116.5,317.75 L66.5,292.75 V238.75 L75.5,234.25 L125.5,259.25 V313.25 Z M116.5,317.75 V263.75 M66.5,238.75 L116.5,263.75 L125.5,259.25" stroke="#f43f5e" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <text x="132.5" y="322.75" text-anchor="start" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">C = 1</text>
+  <text x="96" y="338" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#be123c">class map y</text>
+  <text x="96" y="354" text-anchor="middle" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">(1 × 7 × 7)</text>
+  <path d="M154,104 H236 V166" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#sce-arr)"/>
+  <path d="M133.5,276 H236 V214" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#sce-arr)"/>
+  <circle cx="236" cy="190" r="20" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="236" y="194.5" text-anchor="middle" style="font:700 13px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">cat</text>
+  <path d="M260,190 H362" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#sce-arr)"/>
+  <polygon points="424,246 370,219 370,161 424,188" fill="#dfe3ff"/>
+  <polygon points="424,246 478,219 478,161 424,188" fill="#eef0ff"/>
+  <polygon points="424,188 370,161 424,134 478,161" fill="#eef2ff"/>
+  <path d="M424,237.71 L370,210.71M416.29,242.14 L416.29,184.14M424,237.71 L478,210.71M424,229.43 L370,202.43M408.57,238.29 L408.57,180.29M424,229.43 L478,202.43M424,221.14 L370,194.14M400.86,234.43 L400.86,176.43M424,221.14 L478,194.14M424,212.86 L370,185.86M393.14,230.57 L393.14,172.57M424,212.86 L478,185.86M424,204.57 L370,177.57M385.43,226.71 L385.43,168.71M424,204.57 L478,177.57M424,196.29 L370,169.29M377.71,222.86 L377.71,164.86M424,196.29 L478,169.29" stroke="#a5b4fc" stroke-width="0.6" fill="none"/>
+  <path d="M424,246 L370,219 V161 L424,134 L478,161 V219 Z M424,246 V188 M370,161 L424,188 L478,161" stroke="#6366f1" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+  <polygon points="478,219 488,214 488,156 478,161" fill="#ffeff1" stroke="#f43f5e" stroke-width="1.4"/>
+  <polygon points="478,161 424,134 434,129 488,156" fill="#ffdfe3" stroke="#f43f5e" stroke-width="1.4" stroke-linejoin="round"/>
+  <text x="451" y="207.5" text-anchor="middle" style="font:italic 600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#4338ca">h</text>
+  <text x="498" y="192" text-anchor="middle" style="font:italic 600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#e11d48">y</text>
+  <text x="430" y="266" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">[h ; y]</text>
+  <text x="430" y="282" text-anchor="middle" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">(129 × 7 × 7)</text>
+  <path d="M504,190 H556" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#sce-arr)"/>
+  <rect x="560" y="167" width="88" height="46" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="604" y="187" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">conv 1×1</text>
+  <text x="604" y="204" text-anchor="middle" style="font:italic 400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">129 → 2</text>
+  <path d="M650,190 H680 V102 H727" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#sce-arr)"/>
+  <path d="M680,190 V268 H727" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#sce-arr)"/>
+  <g class="sce-result">
+    <polygon points="773,134.5 735,115.5 735,73.5 773,92.5" fill="#c9f5e0"/>
+    <polygon points="773,134.5 781,130.5 781,88.5 773,92.5" fill="#def9ec"/>
+    <polygon points="773,92.5 735,73.5 743,69.5 781,88.5" fill="#ecfdf5"/>
+    <path d="M773,128.5 L735,109.5M767.57,131.79 L767.57,89.79M773,128.5 L781,124.5M773,122.5 L735,103.5M762.14,129.07 L762.14,87.07M773,122.5 L781,118.5M773,116.5 L735,97.5M756.71,126.36 L756.71,84.36M773,116.5 L781,112.5M773,110.5 L735,91.5M751.29,123.64 L751.29,81.64M773,110.5 L781,106.5M773,104.5 L735,85.5M745.86,120.93 L745.86,78.93M773,104.5 L781,100.5M773,98.5 L735,79.5M740.43,118.21 L740.43,76.21M773,98.5 L781,94.5" stroke="#6ee7b7" stroke-width="0.6" fill="none"/>
+    <path d="M773,134.5 L735,115.5 V73.5 L743,69.5 L781,88.5 V130.5 Z M773,134.5 V92.5 M735,73.5 L773,92.5 L781,88.5" stroke="#10b981" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
   </g>
-
-  <!-- ======= class map y (1×7×7) ======= -->
-  <g transform="translate(310, 210)">
-    <!-- Left face (W×H) — rose -->
-    <polygon points="0,0 -63,-31.5 -63,-94.5 0,-63" fill="#fecdd3" stroke="#f43f5e" stroke-width="1.2" opacity="0.5"/>
-    <line x1="0" y1="-9" x2="-63" y2="-40.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-18" x2="-63" y2="-49.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-27" x2="-63" y2="-58.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-36" x2="-63" y2="-67.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-45" x2="-63" y2="-76.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-54" x2="-63" y2="-85.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="-9" y1="-4.5" x2="-9" y2="-67.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="-18" y1="-9" x2="-18" y2="-72" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="-27" y1="-13.5" x2="-27" y2="-76.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="-36" y1="-18" x2="-36" y2="-81" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="-45" y1="-22.5" x2="-45" y2="-85.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="-54" y1="-27" x2="-54" y2="-90" stroke="#fda4af" stroke-width="0.3"/>
-
-    <!-- Top face (W×C) — rose, thin -->
-    <polygon points="0,-63 -63,-94.5 -48,-102 15,-70.5" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.2"/>
-
-    <!-- Front face (C×H) — rose, thin -->
-    <polygon points="0,0 15,-7.5 15,-70.5 0,-63" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.2"/>
-    <line x1="0" y1="-9" x2="15" y2="-16.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-18" x2="15" y2="-25.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-27" x2="15" y2="-34.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-36" x2="15" y2="-43.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-45" x2="15" y2="-52.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="0" y1="-54" x2="15" y2="-61.5" stroke="#fda4af" stroke-width="0.3"/>
-
-    <!-- Axis label -->
-    <text x="20" y="10" class="sc-axis">C = 1</text>
-
-    <!-- Label -->
-    <text x="-15" y="28" class="sc-label" fill="#be123c">class map y</text>
-    <text x="-15" y="41" class="sc-dim">(1 × 7 × 7)</text>
+  <text x="758" y="154" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#059669">μ</text>
+  <text x="758" y="170" text-anchor="middle" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">(1 × 7 × 7)</text>
+  <g class="sce-result">
+    <polygon points="773,300.5 735,281.5 735,239.5 773,258.5" fill="#ddd6fe"/>
+    <polygon points="773,300.5 781,296.5 781,254.5 773,258.5" fill="#ebe5ff"/>
+    <polygon points="773,258.5 735,239.5 743,235.5 781,254.5" fill="#f5f3ff"/>
+    <path d="M773,294.5 L735,275.5M767.57,297.79 L767.57,255.79M773,294.5 L781,290.5M773,288.5 L735,269.5M762.14,295.07 L762.14,253.07M773,288.5 L781,284.5M773,282.5 L735,263.5M756.71,292.36 L756.71,250.36M773,282.5 L781,278.5M773,276.5 L735,257.5M751.29,289.64 L751.29,247.64M773,276.5 L781,272.5M773,270.5 L735,251.5M745.86,286.93 L745.86,244.93M773,270.5 L781,266.5M773,264.5 L735,245.5M740.43,284.21 L740.43,242.21M773,264.5 L781,260.5" stroke="#c4b5fd" stroke-width="0.6" fill="none"/>
+    <path d="M773,300.5 L735,281.5 V239.5 L743,235.5 L781,254.5 V296.5 Z M773,300.5 V258.5 M735,239.5 L773,258.5 L781,254.5" stroke="#7c3aed" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
   </g>
-
-  <!-- ======= Concat operator ======= -->
-  <line x1="340" y1="180" x2="395" y2="180" stroke="#94a3b8" stroke-width="2" marker-end="url(#sce-arr)"/>
-  <circle cx="420" cy="180" r="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
-  <text x="420" y="187" class="sc-op" font-size="18">+</text>
-  <line x1="444" y1="180" x2="500" y2="180" stroke="#94a3b8" stroke-width="2" marker-end="url(#sce-arr)"/>
-
-  <!-- ======= Combined [h; y] (129×7×7) ======= -->
-  <g transform="translate(575, 220)">
-
-    <!-- Left face (W×H) — indigo -->
-    <polygon points="0,0 -63,-31.5 -63,-94.5 0,-63" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.2" opacity="0.5"/>
-    <line x1="0" y1="-9" x2="-63" y2="-40.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-18" x2="-63" y2="-49.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-27" x2="-63" y2="-58.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-36" x2="-63" y2="-67.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-45" x2="-63" y2="-76.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-54" x2="-63" y2="-85.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-9" y1="-4.5" x2="-9" y2="-67.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-18" y1="-9" x2="-18" y2="-72" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-27" y1="-13.5" x2="-27" y2="-76.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-36" y1="-18" x2="-36" y2="-81" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-45" y1="-22.5" x2="-45" y2="-85.5" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="-54" y1="-27" x2="-54" y2="-90" stroke="#a5b4fc" stroke-width="0.3"/>
-
-    <!-- Top face (W×C=129) — two-tone -->
-    <polygon points="0,-63 -63,-94.5 -3,-124.5 60,-93" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
-    <polygon points="60,-93 -3,-124.5 12,-132 75,-100.5" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1"/>
-    <line x1="60" y1="-93" x2="-3" y2="-124.5" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,2"/>
-
-    <!-- Front face (C×H) — two strips -->
-    <polygon points="0,0 60,-30 60,-93 0,-63" fill="#eef2ff" stroke="#6366f1" stroke-width="1"/>
-    <line x1="0" y1="-9" x2="60" y2="-39" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-18" x2="60" y2="-48" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-27" x2="60" y2="-57" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-36" x2="60" y2="-66" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-45" x2="60" y2="-75" stroke="#a5b4fc" stroke-width="0.3"/>
-    <line x1="0" y1="-54" x2="60" y2="-84" stroke="#a5b4fc" stroke-width="0.3"/>
-    <polygon points="60,-30 75,-37.5 75,-100.5 60,-93" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.2"/>
-    <line x1="60" y1="-39" x2="75" y2="-46.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="60" y1="-48" x2="75" y2="-55.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="60" y1="-57" x2="75" y2="-64.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="60" y1="-66" x2="75" y2="-73.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="60" y1="-75" x2="75" y2="-82.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="60" y1="-84" x2="75" y2="-91.5" stroke="#fda4af" stroke-width="0.3"/>
-    <line x1="60" y1="-30" x2="60" y2="-93" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
-
-    <!-- Channel annotations -->
-    <text x="30" y="-58" class="sc-axis" font-size="9" fill="#4338ca">h</text>
-    <text x="67" y="-62" class="sc-axis" font-size="9" fill="#f43f5e">y</text>
-
-    <!-- Label -->
-    <text x="10" y="28" class="sc-label" fill="#475569">[h ; y]</text>
-    <text x="10" y="41" class="sc-dim">(129 × 7 × 7)</text>
-  </g>
-
-  <!-- ======= Arrow to conv_out ======= -->
-  <line x1="665" y1="180" x2="725" y2="180" stroke="#94a3b8" stroke-width="2" marker-end="url(#sce-arr)"/>
-
-  <!-- ======= conv_out box ======= -->
-  <rect x="733" y="163" width="70" height="34" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="768" y="177" class="sc-conv">conv 1×1</text>
-  <text x="768" y="190" class="sc-axis" font-size="8">129 → 2</text>
-
-  <!-- ======= Arrow from conv_out ======= -->
-  <line x1="805" y1="180" x2="845" y2="180" stroke="#94a3b8" stroke-width="2"/>
-
-  <!-- ======= µ tensor (1×7×7) ======= -->
-  <g transform="translate(930, 165)" class="sc-result">
-    <!-- Left face (W×H) — emerald -->
-    <polygon points="0,0 -45,-22.5 -45,-67.5 0,-45" fill="#a7f3d0" stroke="#10b981" stroke-width="1.2" opacity="0.5"/>
-    <line x1="0" y1="-6.4" x2="-45" y2="-28.9" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-12.9" x2="-45" y2="-35.4" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-19.3" x2="-45" y2="-41.8" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-25.7" x2="-45" y2="-48.2" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-32.1" x2="-45" y2="-54.6" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-38.6" x2="-45" y2="-61.1" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="-6.4" y1="-3.2" x2="-6.4" y2="-48.2" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="-12.9" y1="-6.4" x2="-12.9" y2="-51.4" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="-19.3" y1="-9.6" x2="-19.3" y2="-54.6" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="-25.7" y1="-12.9" x2="-25.7" y2="-57.9" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="-32.1" y1="-16.1" x2="-32.1" y2="-61.1" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="-38.6" y1="-19.3" x2="-38.6" y2="-64.3" stroke="#6ee7b7" stroke-width="0.3"/>
-
-    <!-- Top face (W×C) — thin -->
-    <polygon points="0,-45 -45,-67.5 -34,-73.0 11,-50.5" fill="#d1fae5" stroke="#10b981" stroke-width="1.2"/>
-
-    <!-- Front face (C×H) — thin -->
-    <polygon points="0,0 11,-5.5 11,-50.5 0,-45" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
-    <line x1="0" y1="-6.4" x2="11" y2="-11.9" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-12.9" x2="11" y2="-18.4" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-19.3" x2="11" y2="-24.8" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-25.7" x2="11" y2="-31.2" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-32.1" x2="11" y2="-37.6" stroke="#6ee7b7" stroke-width="0.3"/>
-    <line x1="0" y1="-38.6" x2="11" y2="-44.1" stroke="#6ee7b7" stroke-width="0.3"/>
-
-    <!-- Label -->
-    <text x="-10" y="18" class="sc-label" fill="#059669">µ</text>
-    <text x="-10" y="31" class="sc-dim">(1 × 7 × 7)</text>
-  </g>
-
-  <!-- ======= log σ² tensor (1×7×7) ======= -->
-  <g transform="translate(930, 275)" class="sc-result">
-    <!-- Left face (W×H) — violet -->
-    <polygon points="0,0 -45,-22.5 -45,-67.5 0,-45" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1.2" opacity="0.5"/>
-    <line x1="0" y1="-6.4" x2="-45" y2="-28.9" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-12.9" x2="-45" y2="-35.4" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-19.3" x2="-45" y2="-41.8" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-25.7" x2="-45" y2="-48.2" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-32.1" x2="-45" y2="-54.6" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-38.6" x2="-45" y2="-61.1" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="-6.4" y1="-3.2" x2="-6.4" y2="-48.2" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="-12.9" y1="-6.4" x2="-12.9" y2="-51.4" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="-19.3" y1="-9.6" x2="-19.3" y2="-54.6" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="-25.7" y1="-12.9" x2="-25.7" y2="-57.9" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="-32.1" y1="-16.1" x2="-32.1" y2="-61.1" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="-38.6" y1="-19.3" x2="-38.6" y2="-64.3" stroke="#a78bfa" stroke-width="0.3"/>
-
-    <!-- Top face (W×C) — thin -->
-    <polygon points="0,-45 -45,-67.5 -34,-73.0 11,-50.5" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.2"/>
-
-    <!-- Front face (C×H) — thin -->
-    <polygon points="0,0 11,-5.5 11,-50.5 0,-45" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
-    <line x1="0" y1="-6.4" x2="11" y2="-11.9" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-12.9" x2="11" y2="-18.4" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-19.3" x2="11" y2="-24.8" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-25.7" x2="11" y2="-31.2" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-32.1" x2="11" y2="-37.6" stroke="#a78bfa" stroke-width="0.3"/>
-    <line x1="0" y1="-38.6" x2="11" y2="-44.1" stroke="#a78bfa" stroke-width="0.3"/>
-
-    <!-- Label -->
-    <text x="-10" y="18" class="sc-label" fill="#7c3aed">log σ²</text>
-    <text x="-10" y="31" class="sc-dim">(1 × 7 × 7)</text>
-  </g>
-
-  <!-- ======= Forking arrows from conv_out to µ and log σ² ======= -->
-  <!-- Vertical spine -->
-  <line x1="845" y1="142" x2="845" y2="252" stroke="#94a3b8" stroke-width="2"/>
-  <!-- Branch up to µ — left face back corner is at (885, 142.5) -->
-  <line x1="845" y1="142" x2="878" y2="142" stroke="#94a3b8" stroke-width="2" marker-end="url(#sce-arr)"/>
-  <!-- Branch down to log σ² — left face back corner is at (885, 252.5) -->
-  <line x1="845" y1="252" x2="878" y2="252" stroke="#94a3b8" stroke-width="2" marker-end="url(#sce-arr)"/>
-
-  <!-- Bottom note -->
-  <text x="600" y="340" class="sc-note">The encoder concatenates the class map, then a 1×1 conv projects to 2 channels — split into µ and log σ² spatial maps</text>
-
+  <text x="758" y="320" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#7c3aed">log σ²</text>
+  <text x="758" y="336" text-anchor="middle" style="font:400 11px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">(1 × 7 × 7)</text>
+  <text x="440" y="376" text-anchor="middle" style="font:400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">The encoder concatenates the class map, then a 1×1 conv projects to 2 channels — split into μ and log σ² spatial maps</text>
 </svg>
+</div>
 ```

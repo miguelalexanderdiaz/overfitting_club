@@ -1,154 +1,81 @@
 ```{=html}
 <div style="margin:1.5rem 0;">
-<svg id="mha-overview" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg"
-     style="width:100%;max-width:900px;display:block;margin:auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="mha-overview" viewBox="0 0 900 348" xmlns="http://www.w3.org/2000/svg"
+     style="width:100%;max-width:900px;height:auto;display:block;margin:auto;">
   <defs>
     <style>
-      /* ---- wave-glow keyframes (left→right, 12s) ---- */
-      @keyframes mhaGlowIn {
-        0%,0%   { filter:drop-shadow(0 0 0px transparent) }
-        4%      { filter:drop-shadow(0 0 10px #6366f1) }
-        12%     { filter:drop-shadow(0 0 0px transparent) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-      @keyframes mhaGlowH1 {
-        0%,10%  { filter:drop-shadow(0 0 0px transparent) }
-        18%     { filter:drop-shadow(0 0 8px #f43f5e) }
-        30%     { filter:drop-shadow(0 0 0px transparent) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-      @keyframes mhaGlowH2 {
-        0%,26%  { filter:drop-shadow(0 0 0px transparent) }
-        34%     { filter:drop-shadow(0 0 8px #d97706) }
-        46%     { filter:drop-shadow(0 0 0px transparent) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-      @keyframes mhaGlowH3 {
-        0%,42%  { filter:drop-shadow(0 0 0px transparent) }
-        50%     { filter:drop-shadow(0 0 8px #3b82f6) }
-        62%     { filter:drop-shadow(0 0 0px transparent) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-      @keyframes mhaGlowConcat {
-        0%,58%  { filter:drop-shadow(0 0 0px transparent) }
-        66%     { filter:drop-shadow(0 0 8px #6366f1) }
-        78%     { filter:drop-shadow(0 0 0px transparent) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-      @keyframes mhaGlowWo {
-        0%,74%  { filter:drop-shadow(0 0 0px transparent) }
-        82%     { filter:drop-shadow(0 0 8px #334155) }
-        92%     { filter:drop-shadow(0 0 0px transparent) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-      @keyframes mhaGlowOut {
-        0%,84%  { filter:drop-shadow(0 0 0px transparent) }
-        92%     { filter:drop-shadow(0 0 10px #6366f1) }
-        100%    { filter:drop-shadow(0 0 0px transparent) }
-      }
-
-      #mha-overview .mha-input  { animation: mhaGlowIn     12s ease infinite; }
-      #mha-overview .mha-head1  { animation: mhaGlowH1     12s ease infinite; }
-      #mha-overview .mha-head2  { animation: mhaGlowH2     12s ease infinite; }
-      #mha-overview .mha-head3  { animation: mhaGlowH3     12s ease infinite; }
-      #mha-overview .mha-concat { animation: mhaGlowConcat  12s ease infinite; }
-      #mha-overview .mha-wo     { animation: mhaGlowWo     12s ease infinite; }
-      #mha-overview .mha-out    { animation: mhaGlowOut    12s ease infinite; }
+      @keyframes mhaGlow { 0%,20%,100% { filter:none } 9% { filter:drop-shadow(0 0 7px var(--c)) } }
+      #mha-overview .mha { animation:mhaGlow 12s ease infinite backwards }
+      #mha-overview .mha-0 { --c:#6366f1; animation-delay:0s }
+      #mha-overview .mha-1 { --c:#f43f5e; animation-delay:1.2s }
+      #mha-overview .mha-2 { --c:#d97706; animation-delay:2.8s }
+      #mha-overview .mha-3 { --c:#3b82f6; animation-delay:4.4s }
+      #mha-overview .mha-4 { --c:#6366f1; animation-delay:6.4s }
+      #mha-overview .mha-5 { --c:#64748b; animation-delay:8s }
+      #mha-overview .mha-6 { --c:#6366f1; animation-delay:9.4s }
+      @media (prefers-reduced-motion: reduce) { #mha-overview * { animation: none !important; } }
     </style>
-    <marker id="mha-arrow" viewBox="0 0 10 7" refX="10" refY="3.5"
-            markerWidth="8" markerHeight="6" orient="auto-start-reverse">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
-    </marker>
+    <marker id="mha-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#64748b"/></marker>
   </defs>
 
-  <!-- Background -->
-  <rect x="0" y="0" width="900" height="220" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-
-  <!-- Title -->
-  <text x="450" y="20" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">
-    Multi-Head Attention Overview (h = 3)
-  </text>
-
-  <!-- ===== Input X ===== -->
-  <g class="mha-input">
-    <rect x="16" y="72" width="60" height="76" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-    <text x="46" y="106" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">X</text>
-    <text x="46" y="122" style="font:italic 400 9px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">n×d</text>
+  <rect x="0.5" y="0.5" width="899" height="347" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="450" y="26" text-anchor="middle" style="font:600 14px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">Multi-Head Attention Overview (h = 3)</text>
+  <path d="M94,160 L145,84" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M94,180 L145,180" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M94,200 L145,276" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M424,84 L489,162" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M424,180 L489,180" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M424,276 L489,198" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M598,180 H637" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <path d="M722,180 H761" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+  <g class="mha mha-0">
+    <rect x="24" y="136" width="70" height="88" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="59" y="180" text-anchor="middle" style="font:700 19px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">X</text>
+    <text x="59" y="200" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">n×d</text>
   </g>
-
-  <!-- Arrows from X to heads -->
-  <line x1="76" y1="88"  x2="120" y2="68"  stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-  <line x1="76" y1="110" x2="120" y2="110" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-  <line x1="76" y1="132" x2="120" y2="152" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-
-  <!-- ===== Head 1 (rose) ===== -->
-  <g class="mha-head1">
-    <rect x="122" y="30" width="170" height="70" rx="8"
-          fill="#fff1f2" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1" stroke-dasharray="5,3"/>
-    <text x="207" y="44" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#f43f5e;text-anchor:middle;">Head 1</text>
-    <text x="170" y="64" style="font:400 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">W_q, W_k, W_v</text>
-    <rect x="145" y="72" width="70" height="22" rx="4" fill="#fff1f2" stroke="#f43f5e" stroke-width="1"/>
-    <text x="180" y="87" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#f43f5e;text-anchor:middle;">Attention</text>
-    <text x="250" y="64" style="font:italic 400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">n×d_k</text>
+  <g class="mha mha-1">
+    <rect x="148" y="42" width="276" height="84" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="286" y="62" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#f43f5e">Head 1</text>
+    <text x="200" y="96" text-anchor="middle" style="font:400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">W<tspan dy="3.64" font-size="9.36">q</tspan><tspan dy="-3.64">,</tspan> W<tspan dy="3.64" font-size="9.36">k</tspan><tspan dy="-3.64">,</tspan> W<tspan dy="3.64" font-size="9.36">v</tspan><tspan dy="-3.64">​</tspan></text>
+    <path d="M250,92 H270" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+    <rect x="274" y="76" width="84" height="32" rx="5" fill="#fff" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="316" y="96.5" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#f43f5e">Attention</text>
+    <text x="392" y="96" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">n×d<tspan dy="3.36" font-size="8.64">k</tspan><tspan dy="-3.36">​</tspan></text>
   </g>
-
-  <!-- ===== Head 2 (amber) ===== -->
-  <g class="mha-head2">
-    <rect x="122" y="105" width="170" height="70" rx="8"
-          fill="#fffbeb" fill-opacity="0.4" stroke="#d97706" stroke-width="1" stroke-dasharray="5,3"/>
-    <text x="207" y="119" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#d97706;text-anchor:middle;">Head 2</text>
-    <text x="170" y="139" style="font:400 9px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">W_q, W_k, W_v</text>
-    <rect x="145" y="147" width="70" height="22" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
-    <text x="180" y="162" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#d97706;text-anchor:middle;">Attention</text>
-    <text x="250" y="139" style="font:italic 400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">n×d_k</text>
+  <g class="mha mha-2">
+    <rect x="148" y="138" width="276" height="84" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="286" y="158" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#d97706">Head 2</text>
+    <text x="200" y="192" text-anchor="middle" style="font:400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">W<tspan dy="3.64" font-size="9.36">q</tspan><tspan dy="-3.64">,</tspan> W<tspan dy="3.64" font-size="9.36">k</tspan><tspan dy="-3.64">,</tspan> W<tspan dy="3.64" font-size="9.36">v</tspan><tspan dy="-3.64">​</tspan></text>
+    <path d="M250,188 H270" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+    <rect x="274" y="172" width="84" height="32" rx="5" fill="#fff" stroke="#d97706" stroke-width="1.5"/>
+    <text x="316" y="192.5" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#d97706">Attention</text>
+    <text x="392" y="192" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">n×d<tspan dy="3.36" font-size="8.64">k</tspan><tspan dy="-3.36">​</tspan></text>
   </g>
-
-  <!-- ===== Head 3 (blue) ===== -->
-  <g class="mha-head3">
-    <rect x="122" y="180" width="170" height="35" rx="8"
-          fill="#eff6ff" fill-opacity="0.4" stroke="#3b82f6" stroke-width="1" stroke-dasharray="5,3"/>
-    <text x="207" y="194" style="font:600 9px/1 'Segoe UI',system-ui,sans-serif;fill:#3b82f6;text-anchor:middle;">Head 3</text>
-    <text x="155" y="210" style="font:400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">W_q, W_k, W_v → Attention</text>
-    <text x="260" y="210" style="font:italic 400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">n×d_k</text>
+  <g class="mha mha-3">
+    <rect x="148" y="234" width="276" height="84" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="286" y="254" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#3b82f6">Head 3</text>
+    <text x="200" y="288" text-anchor="middle" style="font:400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">W<tspan dy="3.64" font-size="9.36">q</tspan><tspan dy="-3.64">,</tspan> W<tspan dy="3.64" font-size="9.36">k</tspan><tspan dy="-3.64">,</tspan> W<tspan dy="3.64" font-size="9.36">v</tspan><tspan dy="-3.64">​</tspan></text>
+    <path d="M250,284 H270" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#mha-arrow)"/>
+    <rect x="274" y="268" width="84" height="32" rx="5" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="316" y="288.5" text-anchor="middle" style="font:600 13px/1 'Segoe UI',system-ui,sans-serif;fill:#3b82f6">Attention</text>
+    <text x="392" y="288" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">n×d<tspan dy="3.36" font-size="8.64">k</tspan><tspan dy="-3.36">​</tspan></text>
   </g>
-
-  <!-- Arrows from heads to Concat -->
-  <line x1="292" y1="68"  x2="340" y2="100" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-  <line x1="292" y1="140" x2="340" y2="115" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-  <line x1="292" y1="198" x2="340" y2="130" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-
-  <!-- ===== Concat box ===== -->
-  <g class="mha-concat">
-    <rect x="342" y="80" width="80" height="60" rx="8"
-          fill="#eef2ff" fill-opacity="0.4" stroke="#6366f1" stroke-width="1" stroke-dasharray="5,3"/>
-    <text x="382" y="105" style="font:600 11px/1 'Segoe UI',system-ui,sans-serif;fill:#6366f1;text-anchor:middle;">Concat</text>
-    <text x="382" y="120" style="font:italic 400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">n × (h·d_k)</text>
+  <g class="mha mha-4">
+    <rect x="492" y="140" width="106" height="80" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="545" y="177" text-anchor="middle" style="font:600 15px/1 'Segoe UI',system-ui,sans-serif;fill:#6366f1">Concat</text>
+    <text x="545" y="198" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">n × (h·d<tspan dy="3.36" font-size="8.64">k</tspan><tspan dy="-3.36">)</tspan></text>
   </g>
-
-  <!-- Arrow Concat → W_O -->
-  <line x1="422" y1="110" x2="460" y2="110" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-
-  <!-- ===== W_O box ===== -->
-  <g class="mha-wo">
-    <rect x="462" y="85" width="68" height="50" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
-    <text x="496" y="108" style="font:700 13px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">W_O</text>
-    <text x="496" y="124" style="font:italic 400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">d × d</text>
+  <g class="mha mha-5">
+    <rect x="640" y="144" width="82" height="72" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+    <text x="681" y="177" text-anchor="middle" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">W<tspan dy="4.48" font-size="11.52">O</tspan><tspan dy="-4.48">​</tspan></text>
+    <text x="681" y="198" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">d × d</text>
   </g>
-
-  <!-- Arrow W_O → Output -->
-  <line x1="530" y1="110" x2="568" y2="110" stroke="#64748b" stroke-width="1" marker-end="url(#mha-arrow)"/>
-
-  <!-- ===== Output box ===== -->
-  <g class="mha-out">
-    <rect x="570" y="80" width="80" height="60" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-    <text x="610" y="107" style="font:700 13px/1 'Segoe UI',system-ui,sans-serif;fill:#6366f1;text-anchor:middle;">Output</text>
-    <text x="610" y="124" style="font:italic 400 8px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">n × d</text>
+  <g class="mha mha-6">
+    <rect x="764" y="140" width="106" height="80" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+    <text x="817" y="177" text-anchor="middle" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#6366f1">Output</text>
+    <text x="817" y="198" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">n × d</text>
   </g>
-
-  <!-- Legend -->
-  <text x="450" y="210" style="font:italic 400 10px/1 'Segoe UI',system-ui,sans-serif;fill:#94a3b8;text-anchor:middle;">
-    Each head applies its own Q, K, V projections · Outputs are concatenated then projected by W_O
-  </text>
+  <text x="450" y="334" text-anchor="middle" style="font:italic 400 12px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Each head applies its own Q, K, V projections · Outputs are concatenated then projected by W<tspan dy="3.36" font-size="8.64">O</tspan><tspan dy="-3.36">​</tspan></text>
 </svg>
 </div>
 ```

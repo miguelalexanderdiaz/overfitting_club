@@ -3,8 +3,9 @@ title: "Welcome To My Blog"
 author: "Miguel Chitiva Diaz"
 date: "2025-10-22"
 categories: [news]
+image: gpu_tree.svg
 ---
 
 This is the first test post for my blog. Welcome!
 
-![](gpu_tree.png)
+![](gpu_tree.svg)

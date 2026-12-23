@@ -1,149 +1,77 @@
 ```{=html}
 <div style="margin:1.5rem 0;">
-<svg id="static-vs-dynamic" viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg"
-     style="width:100%;max-width:900px;display:block;margin:auto;font-family:'Segoe UI',system-ui,sans-serif;">
+<svg id="static-vs-dynamic" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg"
+     style="width:100%;max-width:900px;height:auto;display:block;margin:auto;">
   <defs>
     <style>
-      @keyframes dynamicFlow {
-        0%, 100% { stroke-width: 1.5; stroke-opacity: 0.3; filter: drop-shadow(0 0 0px transparent); }
-        50% { stroke-width: 3; stroke-opacity: 1; filter: drop-shadow(0 0 6px #6366f1); }
-      }
-      @keyframes dynamicFlow2 {
-        0%, 100% { stroke-width: 1.5; stroke-opacity: 0.3; filter: drop-shadow(0 0 0px transparent); }
-        50% { stroke-width: 3; stroke-opacity: 1; filter: drop-shadow(0 0 6px #f43f5e); }
-      }
-      @keyframes dynamicFlow3 {
-        0%, 100% { stroke-width: 1.5; stroke-opacity: 0.3; filter: drop-shadow(0 0 0px transparent); }
-        50% { stroke-width: 3; stroke-opacity: 1; filter: drop-shadow(0 0 6px #10b981); }
-      }
-      
-      .static-line { stroke: #94a3b8; stroke-width: 2; }
-      
-      .dyn-line-1 { animation: dynamicFlow 4s ease-in-out infinite; stroke: #818cf8; }
-      .dyn-line-2 { animation: dynamicFlow2 4s ease-in-out infinite 1.33s; stroke: #fb7185; }
-      .dyn-line-3 { animation: dynamicFlow3 4s ease-in-out infinite 2.66s; stroke: #34d399; }
+      @keyframes svdSource { 0%,45%,100% { opacity:.3; filter:none } 10%,32% { opacity:1; filter:drop-shadow(0 0 4px var(--c)) } }
+      #static-vs-dynamic .svd-src { opacity:.55; animation:svdSource 6s ease-in-out infinite backwards; }
+      #static-vs-dynamic .svd-s1 { --c:#818cf8 }
+      #static-vs-dynamic .svd-s2 { --c:#fb7185; animation-delay:2s }
+      #static-vs-dynamic .svd-s3 { --c:#34d399; animation-delay:4s }
+      @media (prefers-reduced-motion: reduce) { #static-vs-dynamic * { animation: none !important; } }
     </style>
-    <marker id="arrow-static" viewBox="0 0 10 7" refX="8" refY="3.5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
-    </marker>
-    <marker id="arrow-dyn1" viewBox="0 0 10 7" refX="8" refY="3.5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#818cf8"/>
-    </marker>
-    <marker id="arrow-dyn2" viewBox="0 0 10 7" refX="8" refY="3.5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185"/>
-    </marker>
-    <marker id="arrow-dyn3" viewBox="0 0 10 7" refX="8" refY="3.5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
-    </marker>
+    <marker id="svd-a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#94a3b8"/></marker><marker id="svd-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#818cf8"/></marker><marker id="svd-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#fb7185"/></marker><marker id="svd-a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 Z" fill="#34d399"/></marker>
   </defs>
 
-  <!-- Background -->
-  <rect x="0" y="0" width="900" height="320" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  
-  <!-- Divider -->
-  <line x1="450" y1="30" x2="450" y2="290" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
-
-  <!-- ===== LEFT SIDE: DNN (Static) ===== -->
-  <text x="225" y="40" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Standard DNN (Static Weights)</text>
-  <text x="225" y="60" style="font:italic 400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">Connections are fixed after training</text>
-
-  <!-- Fixed Connections -->
-  <g transform="translate(100,0)">
-    <!-- to y1 -->
-    <line x1="0" y1="225" x2="0" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    <line x1="125" y1="225" x2="0" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    <line x1="250" y1="225" x2="0" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    
-    <!-- to y2 -->
-    <line x1="0" y1="225" x2="125" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    <line x1="125" y1="225" x2="125" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    <line x1="250" y1="225" x2="125" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-
-    <!-- to y3 -->
-    <line x1="0" y1="225" x2="250" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    <line x1="125" y1="225" x2="250" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-    <line x1="250" y1="225" x2="250" y2="115" class="static-line" marker-end="url(#arrow-static)"/>
-  </g>
-
-  <!-- Fixed Weight Matrix Box -->
+  <rect x="0.5" y="0.5" width="899" height="279" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <path d="M450,26 V254" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="225" y="38" text-anchor="middle" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">Standard DNN (Static Weights)</text>
+  <text x="225" y="60" text-anchor="middle" style="font:italic 400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Connections are fixed after training</text>
+  <path d="M100,219 L100,122" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M111.69,223.66 L212.62,117.07" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M115.03,228.06 L334.08,112.4" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M213.31,223.66 L112.38,117.07" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M225,219 L225,122" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M236.69,223.66 L337.62,117.07" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M334.97,228.06 L115.92,112.4" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M338.31,223.66 L237.38,117.07" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
+  <path d="M350,219 L350,122" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#svd-a0)"/>
   <rect x="150" y="150" width="150" height="40" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="225" y="174" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">Fixed Weights W</text>
-
-  <!-- Input Nodes -->
-  <g transform="translate(100, 240)">
-    <circle cx="0" cy="0" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <text x="0" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">x₁</text>
-    
-    <circle cx="125" cy="0" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <text x="125" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">x₂</text>
-    
-    <circle cx="250" cy="0" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <text x="250" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">x₃</text>
+  <text x="225" y="175" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">Fixed Weights W</text>
+  <circle cx="100" cy="236" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="100" y="240" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">x₁</text>
+  <circle cx="100" cy="104" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="100" y="108" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">y₁</text>
+  <circle cx="225" cy="236" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="225" y="240" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">x₂</text>
+  <circle cx="225" cy="104" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="225" y="108" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">y₂</text>
+  <circle cx="350" cy="236" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="350" y="240" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">x₃</text>
+  <circle cx="350" cy="104" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="350" y="108" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569">y₃</text>
+  <text x="675" y="38" text-anchor="middle" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155">Transformer (Dynamic Activations)</text>
+  <text x="675" y="60" text-anchor="middle" style="font:italic 400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b">Attention weights generated on-the-fly by inputs</text>
+  <g class="svd-src svd-s1">
+    <path d="M550,219 L550,122" fill="none" stroke="#818cf8" stroke-width="2.5" marker-end="url(#svd-a1)"/>
+    <path d="M561.69,223.66 L662.62,117.07" fill="none" stroke="#818cf8" stroke-width="2.5" marker-end="url(#svd-a1)"/>
+    <path d="M565.03,228.06 L784.08,112.4" fill="none" stroke="#818cf8" stroke-width="2.5" marker-end="url(#svd-a1)"/>
   </g>
-
-  <!-- Output Nodes -->
-  <g transform="translate(100, 100)">
-    <circle cx="0" cy="0" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <text x="0" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">y₁</text>
-    
-    <circle cx="125" cy="0" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <text x="125" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">y₂</text>
-    
-    <circle cx="250" cy="0" r="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-    <text x="250" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#475569;text-anchor:middle;">y₃</text>
+  <g class="svd-src svd-s2">
+    <path d="M663.31,223.66 L562.38,117.07" fill="none" stroke="#fb7185" stroke-width="2.5" marker-end="url(#svd-a2)"/>
+    <path d="M675,219 L675,122" fill="none" stroke="#fb7185" stroke-width="2.5" marker-end="url(#svd-a2)"/>
+    <path d="M686.69,223.66 L787.62,117.07" fill="none" stroke="#fb7185" stroke-width="2.5" marker-end="url(#svd-a2)"/>
   </g>
-
-
-  <!-- ===== RIGHT SIDE: Transformer (Dynamic) ===== -->
-  <text x="675" y="40" style="font:700 16px/1 'Segoe UI',system-ui,sans-serif;fill:#334155;text-anchor:middle;">Transformer (Dynamic Activations)</text>
-  <text x="675" y="60" style="font:italic 400 13px/1 'Segoe UI',system-ui,sans-serif;fill:#64748b;text-anchor:middle;">Attention weights generated on-the-fly by inputs</text>
-
-  <!-- Dynamic Connections -->
-  <g transform="translate(550,0)">
-    <!-- from x1 -->
-    <path d="M0,225 Q-40,170 0,115" fill="none" class="dyn-line-1" marker-end="url(#arrow-dyn1)"/>
-    <path d="M0,225 Q62.5,170 125,115" fill="none" class="dyn-line-1" marker-end="url(#arrow-dyn1)"/>
-    <path d="M0,225 Q125,170 250,115" fill="none" class="dyn-line-1" marker-end="url(#arrow-dyn1)"/>
-    
-    <!-- from x2 -->
-    <path d="M125,225 Q62.5,170 0,115" fill="none" class="dyn-line-2" marker-end="url(#arrow-dyn2)"/>
-    <path d="M125,225 Q165,170 125,115" fill="none" class="dyn-line-2" marker-end="url(#arrow-dyn2)"/>
-    <path d="M125,225 Q187.5,170 250,115" fill="none" class="dyn-line-2" marker-end="url(#arrow-dyn2)"/>
-
-    <!-- from x3 -->
-    <path d="M250,225 Q125,170 0,115" fill="none" class="dyn-line-3" marker-end="url(#arrow-dyn3)"/>
-    <path d="M250,225 Q187.5,170 125,115" fill="none" class="dyn-line-3" marker-end="url(#arrow-dyn3)"/>
-    <path d="M250,225 Q290,170 250,115" fill="none" class="dyn-line-3" marker-end="url(#arrow-dyn3)"/>
+  <g class="svd-src svd-s3">
+    <path d="M784.97,228.06 L565.92,112.4" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#svd-a3)"/>
+    <path d="M788.31,223.66 L687.38,117.07" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#svd-a3)"/>
+    <path d="M800,219 L800,122" fill="none" stroke="#34d399" stroke-width="2.5" marker-end="url(#svd-a3)"/>
   </g>
-
-  <!-- Attention Matrix Box -->
-  <rect x="600" y="150" width="150" height="40" rx="6" fill="#f8fafc" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,2"/>
-  <text x="675" y="174" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#4f46e5;text-anchor:middle;">Dynamic Attention A(X)</text>
-
-  <!-- Input Nodes -->
-  <g transform="translate(550, 240)">
-    <circle cx="0" cy="0" r="15" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-    <text x="0" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#4f46e5;text-anchor:middle;">x₁</text>
-    
-    <circle cx="125" cy="0" r="15" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
-    <text x="125" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#e11d48;text-anchor:middle;">x₂</text>
-    
-    <circle cx="250" cy="0" r="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-    <text x="250" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#059669;text-anchor:middle;">x₃</text>
-  </g>
-
-  <!-- Output Nodes -->
-  <g transform="translate(550, 100)">
-    <circle cx="0" cy="0" r="15" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-    <text x="0" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#4f46e5;text-anchor:middle;">h₁</text>
-    
-    <circle cx="125" cy="0" r="15" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
-    <text x="125" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#e11d48;text-anchor:middle;">h₂</text>
-    
-    <circle cx="250" cy="0" r="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-    <text x="250" y="4" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#059669;text-anchor:middle;">h₃</text>
-  </g>
-
+  <rect x="582" y="150" width="186" height="40" rx="6" fill="#f8fafc" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="675" y="175" text-anchor="middle" style="font:700 14px/1 'Segoe UI',system-ui,sans-serif;fill:#4f46e5">Dynamic Attention A(X)</text>
+  <circle cx="550" cy="236" r="15" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="550" y="240" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#4f46e5">x₁</text>
+  <circle cx="550" cy="104" r="15" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="550" y="108" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#4f46e5">h₁</text>
+  <circle cx="675" cy="236" r="15" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+  <text x="675" y="240" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#e11d48">x₂</text>
+  <circle cx="675" cy="104" r="15" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+  <text x="675" y="108" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#e11d48">h₂</text>
+  <circle cx="800" cy="236" r="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="800" y="240" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#059669">x₃</text>
+  <circle cx="800" cy="104" r="15" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="800" y="108" text-anchor="middle" style="font:600 12px/1 'Segoe UI',system-ui,sans-serif;fill:#059669">h₃</text>
 </svg>
 </div>
 ```
