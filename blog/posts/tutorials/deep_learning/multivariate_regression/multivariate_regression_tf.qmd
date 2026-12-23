@@ -9,6 +9,9 @@ format:
   html:
     toc: true
     toc-depth: 3
+    toc-location: left
+    toc-title: "Table of Contents"
+    number-sections: true
     code-fold: false
     code-tools: true
 bibliography: references.bib
@@ -38,6 +41,8 @@ activity peaks roughly every eleven years. But it is not a clean sine wave: some
 cycles are three times stronger than others, and individual months are noisy.
 A useful model has to pick up the rhythm without being fooled by the noise.
 
+### The Task
+
 Our task is simple to state: **given the last 60 months, predict the next one.**
 
 ::: {.callout-note}
@@ -47,7 +52,9 @@ We only predict one number, next month's sunspots. What makes the problem
 one. The first is the sunspot number itself, and we build the other six from it.
 :::
 
-## Configuration
+## Setup
+
+### Configuration
 
 Two numbers control the setup. `window_size` is how many past months the model
 sees before making a prediction (60 months, or five years), and `batch_size` is
@@ -59,7 +66,7 @@ window_size = 60
 batch_size = 256
 ```
 
-## Imports
+### Imports and Hardware
 
 ```{python}
 #| echo: true
@@ -112,7 +119,9 @@ post runs on the CPU. If two ways of running the same model disagree, find out w
 before trusting either one.
 :::
 
-## Download the Dataset
+## The Data
+
+### Download
 
 The data comes from Kaggle, which republishes the official series maintained by
 SILSO at the Royal Observatory of Belgium. Each row holds the monthly mean of the
@@ -130,7 +139,7 @@ df = kagglehub.dataset_load(
 df.head()
 ```
 
-## Data Preprocessing & Scaling
+### Scaling
 
 We drop the index column, sort by date, and give the columns shorter names. Then
 we rescale the counts to the range $[0, 1]$, because neural networks train more
@@ -164,7 +173,7 @@ maximum (May 1778) and the first zero fall inside the training period. It is
 still a good habit to fit it on the training split only.
 :::
 
-## Dataset Exploration
+### A First Look
 
 Before building anything, let's look at the series, first in its original units
 and then scaled. The shape is identical; only the axis changes.
@@ -180,7 +189,11 @@ graphs = df.plot(grid=True, figsize=(14,7), fontsize=10, subplots=True)
 [x.legend(prop={'size': 15}) for x in graphs];
 ```
 
-The cycle is obvious, and so is how much its strength varies. To measure that
+The cycle is obvious, and so is how much its strength varies.
+
+### Finding the Rhythm
+
+To measure that
 rhythm we use two classic tools:
 
 - The **autocorrelation function (ACF)** asks: how similar is the series to a copy
@@ -264,7 +277,7 @@ The network could, in principle, discover trends and cycles from the raw series
 alone. With fewer than 3,000 months to learn from, it helps to hand it that
 information directly.
 
-### Create Moving Averages
+### Moving Averages
 
 A moving average smooths out monthly noise by averaging the most recent values.
 Short windows follow the signal closely; long ones show the slow trend. We use
@@ -281,7 +294,7 @@ df['MA(t-60)_sunspots'] = df['normalized_sunspots'].rolling(window=61).mean()
 df.tail()
 ```
 
-### Remove Seasonality and Create New Features
+### Comparing with the Last Cycle
 
 The other two features compare each month with the same point in the cycle. Using
 $x_t$ for the scaled value at month $t$:
@@ -306,7 +319,7 @@ neg_season = df[0:len(df)-lag_neg_corr]['normalized_sunspots'].values - df[lag_n
 df['neg_season'] = np.concatenate([np.array([np.nan]*(len(df)-len(neg_season))), neg_season])
 ```
 
-## Split Train/Validation Dataset
+### Splitting by Date
 
 With most datasets we would shuffle the rows and split them at random. With a time
 series that would be cheating: the model could train on March and May, then be
@@ -330,7 +343,7 @@ print(f"Validation set size: {len(val_df)}")
 train_df.head()
 ```
 
-### Check Multivariate Features
+### All Seven Features Together
 
 Here are all seven inputs over the validation period. The averages get smoother as
 their window grows, and they also **lag behind** the real signal: the longest one
@@ -346,7 +359,7 @@ is still falling when the next cycle has already begun.
 val_df[val_df.columns[-7:]].plot(figsize=(14,7), fontsize=10, grid=True).legend(prop={'size': 15});
 ```
 
-## Naïve Predictions using only the created features
+## A Baseline to Beat
 
 A model's error means nothing on its own. Is missing by 10 sunspots good or bad? To
 answer that, we need simple forecasts to compare against. We measure them with the
@@ -379,9 +392,9 @@ at all. Notice how the longer averages do worse, because they react too slowly.
 The two seasonal features are not in the list since they are differences, not
 sunspot levels, so they can't be used as a forecast by themselves.
 
-## Create TensorFlow Model and Dataset
+## The Model
 
-### Create Windowed Dataset
+### From One Series to Many Examples
 
 A neural network needs examples: an input and the answer that goes with it. We get
 them by sliding a window along the series. Each window of 60 months is an input,
@@ -422,7 +435,7 @@ val_ds = windowed_ds(val_ds, window_size).batch(batch_size).cache()
 about 110 steps instead of 11. Shuffling the windows is safe here, unlike
 shuffling the split: every window keeps its own months in order.
 
-### Create the model (CNN + RNN)
+### The Network: CNN + LSTM
 
 The model combines three kinds of layers, each with its own job:
 
@@ -449,7 +462,9 @@ model.summary()
 Most of the 245,153 parameters are in the two LSTMs. The `Dropout(0.7)` layer
 randomly switches off 70% of the values it receives, but only during training, so
 the network can't rely too much on any single one. We will turn it back on later,
-on purpose, to measure uncertainty in the [error analysis](#sec-error-analysis).
+on purpose, to measure uncertainty in the [uncertainty section](#sec-uncertainty).
+
+### Training
 
 We train with the **Huber loss**, which behaves like a squared error for small
 mistakes and like an absolute error for large ones, so a few extreme months don't
@@ -473,6 +488,10 @@ checkpoint = callbacks.ModelCheckpoint(f'models/sunspots.model.keras', monitor='
 ```{python}
 history = model.fit(train_ds, validation_data=val_ds, epochs=100, callbacks=[early_stop, checkpoint], verbose=0)
 ```
+
+## Results
+
+### Average Error
 
 With the best weights restored, we predict every validation month and convert the
 results back to sunspots, so the error is easy to interpret.
@@ -532,6 +551,8 @@ ax1.xaxis.set_tick_params(labelsize=10)
 ax1.yaxis.set_tick_params(labelsize=10)
 ax2.xaxis.set_tick_params(labelsize=10)
 ```
+
+### Reading the Predictions
 
 The top plot shows what the network learned. It follows the cycle closely but
 draws a smoother line than reality, missing the sharp peaks of 2011 and 2014. That
@@ -648,10 +669,12 @@ repeating last month is still better there. Weights tell the network which month
 matter, but they can't add information about when a sudden jump will come. With only 9
 peak months and three seeds, the size of the improvement is also uncertain.
 
-## Error Analysis {#sec-error-analysis}
+## How Sure Is the Model? {#sec-uncertainty}
 
 So far the model gives a single number per month. But a forecast of "80 sunspots"
 is much more useful if we also know whether it means 80 ± 5 or 80 ± 50.
+
+### Monte Carlo Dropout
 
 This is where the dropout trick pays off. If we run the **same** input through the
 network many times with dropout on, a different random part is switched off each
@@ -732,6 +755,8 @@ ax1.yaxis.set_tick_params(labelsize=10)
 ax2.xaxis.set_tick_params(labelsize=10)
 ```
 
+### Reading the Bands
+
 The dark band holds the middle 50% of the answers and the light band the middle
 90%. If they were well calibrated, about 50% and 90% of the real values would fall
 inside. We get **51% and 74%**: the wide band is overconfident.
@@ -748,15 +773,55 @@ doesn't measure how noisy the Sun is. Those are different things, and a useful
 forecast interval needs both.
 :::
 
-## What's Next?
+## Conclusion: Which Method Works Best?
 
-We went from a raw list of monthly counts to a forecast with uncertainty bands. The
-steps work for many other time series: explore the rhythm, turn it into features,
-split by date, compare with a simple forecast, and check the uncertainty.
+### All Methods Side by Side
+
+Here is every method side by side, on the same 205 validation months. Each number is
+the average error in sunspots, and the best one in each column is in bold. The groups
+are the ones we used for the weighted errors, and the network rows are averages of
+three random seeds.
+
+| Method | All | Weighted | Quietest | Ordinary | Busy | Peaks |
+|:---|---:|---:|---:|---:|---:|---:|
+| Repeating last month | 10.6 | 10.9 | **3.2** | 10.7 | 15.5 | **19.3** |
+| 5-month average | 11.3 | 12.2 | 3.7 | 11.0 | 12.7 | 35.7 |
+| 11-month average | 13.1 | 13.8 | 5.1 | 13.4 | 10.0 | 42.5 |
+| 21-month average | 19.3 | 20.0 | 8.3 | 20.1 | 16.4 | 51.6 |
+| Network, normal loss | 10.6 | 11.4 | 5.7 | 10.5 | 8.9 | 33.1 |
+| Network, extra weight on both sides | **10.2** | **10.7** | 6.1 | **10.3** | **8.7** | 27.1 |
+| Network, extra weight above average | 10.6 | 10.8 | 6.6 | 10.9 | 9.1 | 22.3 |
+
+### What Each Method Is Good At
+
+No method wins everywhere:
+
+- **Repeating last month** is best at the extremes. In the quietest months almost
+  nothing changes, and at the peaks it reacts at once instead of smoothing.
+- **Moving averages** never come first. The longer the window, the later they react.
+- **The network** is best in the busy months, where it cuts the error of the simple
+  forecast almost in half. It separates the trend from the noise, and pays for it by
+  missing the peaks.
+- **Weighting the loss** gives the best overall network, but its lead over repeating
+  last month is only 0.4 sunspots. That is about as much as changing the random seed,
+  so it isn't a clear win.
+
+### Which One Would I Use?
+
+To predict **one month ahead, repeating last month**: it is
+just as good overall and costs nothing. The network earns its place if the busy months
+matter most to you, or if you want an uncertainty band, as long as you remember that
+ours is too narrow.
 
 The main lesson is that **predicting one month ahead is too easy a test here**. This
 month already says most of what there is to know about the next one, so a complex
-model has little room to shine. Some ideas to take it further:
+model has little room to shine.
+
+## What's Next?
+
+The steps in this post work for many other time series: explore the rhythm, turn it
+into features, split by date, compare with a simple forecast, and check the
+uncertainty. Some ideas to take it further:
 
 - **Forecast further ahead.** Repeating the last value should get much worse at 12 or
   24 months, and that is where knowing the cycle could pay off.
